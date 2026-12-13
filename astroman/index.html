@@ -1131,6 +1131,7 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
   table.ordt td:nth-child(8){grid-area:st;text-align:right}
   table.ordt td:nth-child(9),table.ordt td.nocust{display:none}
   table.ordt tr.void td{text-decoration:none}
+  table.ordt tr.dayh{display:block;padding:0;border:0}table.ordt tr.dayh td{display:block;border-radius:8px;margin-top:8px}
   /* customers: card per person */
   table.custt thead{display:none}
   table.custt,table.custt tbody{display:block}
@@ -1152,6 +1153,19 @@ body:has(.wcs) .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));
 }
 /* ---------- open online orders (Orders page, first block) ---------- */
 .oopen{margin-bottom:14px;padding:12px 14px}
+.ostock{gap:10px;flex-wrap:wrap;margin-bottom:14px;border-color:var(--accent)}
+.ordlist{margin-bottom:22px}
+table.ordt td:last-child{white-space:nowrap}
+.olhd{display:grid;gap:8px;margin-bottom:10px}
+.olt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.olt h2{margin:0;flex:1 1 auto;font-size:15px;display:flex;align-items:baseline;gap:8px;border:0;padding:0}
+.olt .input{flex:0 1 340px;min-width:200px}
+.olf{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.olhd{position:sticky;top:57px;z-index:4;background:var(--surface);margin:-12px -14px 10px;padding:12px 14px 10px;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+@media (max-width:860px){.olhd{position:static;margin:0 0 10px;padding:0;border:0;background:none}}
+table.ordt tr.dayh td{background:var(--surface-2);padding:7px 10px;font-size:12.5px;border-top:1px solid var(--line)}
+table.ordt tr.dayh td b{font-size:13px}table.ordt tr.dayh td>span{float:right}
+table.ordt tr.dayh:first-child td{border-top:0}
+h2.osec{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:6px 2px 10px;font-weight:600}
 .oopen.none{display:flex;align-items:baseline;gap:12px}
 .oopen h2{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
 .oohd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
@@ -4521,16 +4535,15 @@ function customers(){
 function vOrders(){
   const T=S.ord.tab;const m=S.month;
   const C=customers();const L=monthOrders(m);
-  const tabs=[['list','Orders'],['new','+ New order'],['customers','Customers · '+fmt(C.M.size)],['pay','Payment check'],['import','Import from sheet']];
+  const tabs=[['list','Orders · '+fmt(L.filter(o=>o.status!=='void').length)],['new','+ New order'],['customers','Customers · '+fmt(C.M.size)],['pay','Payment check'],['import','Import from sheet']];
   const head=`<div class="pagehead"><div><div class="eyebrow">${esc(mLabel(m))} · შეკვეთები</div><h1>Orders</h1><p>Every order in one place — shop, delivery, Wolt, Glovo and Extra.ge — with the customer's phone and address. Orders typed here show up on the register for the consultants.</p></div><div class="actions"><button class="btn primary" data-act="or_tab" data-v="new">+ New order</button></div></div>
   <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${T===k}" data-act="or_tab" data-v="${k}">${t}</button>`).join('')}</div>`;
   const body=T==='new'?ordNew():T==='customers'?ordCustomers():T==='pay'?ordPayCheck():T==='import'?ordImport():ordList(L);
   return loadingOr(head+body);
 }
-// open online orders (delivery and Extra, any month): the first thing on the Orders page, packed first-to-go
+// open online orders (delivery and Extra, any month): the first thing on the Orders page, newest first
 function openOnline(){
-  const rank={new:0,ready:1,out:2};
-  const L=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)).sort((a,b)=>(rank[a.dl.st]??3)-(rank[b.dl.st]??3)||String(a.at).localeCompare(String(b.at)));
+  const L=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)).sort(newestFirst);
   if(!L.length)return `<div class="panel oopen none"><h2>Open online orders</h2><span class="muted small">None — every delivery is done.</span></div>`;
   const days=o=>(Date.now()-Date.parse(o.at))/864e5,age=o=>Math.max(0,Math.floor(days(o)));
   const late=L.filter(o=>days(o)>2).length;
@@ -4542,7 +4555,11 @@ function openOnline(){
       <span class="mn num"><b>${gel(+o.total||0)}</b><small class="${due?'due':''}">${chChip(chOf(o))}${due?' to collect':''}</small></span></button>`};
   return `<div class="panel oopen"><div class="oohd"><h2>Open online orders <span class="chip">${L.length}</span>${late?` <span class="chip bad">${late} older than 2 days</span>`:''}</h2></div><div class="oogrid">${L.map(row).join('')}</div></div>`;
 }
-function monthOrders(m){return [...S.pos.values()].filter(o=>o&&o.lines&&String(o.day||'').startsWith(m)).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
+const newestFirst=(a,b)=>String(b.day||'').localeCompare(String(a.day||''))||String(b.at).localeCompare(String(a.at));
+function monthOrders(m){return [...S.pos.values()].filter(o=>o&&o.lines&&String(o.day||'').startsWith(m)).sort(newestFirst)}
+function ordStockBar(){const unl=[...S.pos.values()].filter(o=>o.day>=(S.cfg.regFrom||'2026-11')+'-01').flatMap(o=>unlinkedOf(o).map(x=>({o,...x})));if(!unl.length)return '';const no=new Set(unl.map(x=>x.o.id)).size;
+  return `<div class="panel row stockbar ostock"><span class="chip warn">Stock</span><span>${unl.length} product line${unl.length===1?'':'s'} in ${no} order${no===1?'':'s'} ${unl.length===1?"isn't":"aren't"} linked to a product, so ${unl.length===1?"it didn't":"they didn't"} come off the store count.</span><span class="spacer"></span><button class="btn amber" data-act="or_linkold">Link them</button></div>`}
+function dayHead(d){const t=today();return d===t?'Today':d===addDays(t,-1)?'Yesterday':new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}
 
 function ordDash(L,m){
   const live=L.filter(o=>o.status!=='void');const tot=live.reduce((a,o)=>a+(+o.total||0),0);
@@ -4567,8 +4584,7 @@ function ordDash(L,m){
   const tp=[...topP.values()].sort((a,b)=>b.a-a.a).slice(0,6);const tpMax=Math.max(1,...tp.map(x=>x.a));
   const topC=new Map();live.forEach(o=>{const c=custOf(o);if(!c||!c.phone)return;const x=topC.get(c.phone)||{n:c.name,p:c.phone,a:0,k:0};x.a+=+o.total||0;x.k++;topC.set(c.phone,x)});
   const tc=[...topC.values()].sort((a,b)=>b.a-a.a).slice(0,6);
-  const unl=[...S.pos.values()].filter(o=>o.day>=(S.cfg.regFrom||'2026-11')+'-01').flatMap(o=>unlinkedOf(o).map(x=>({o,...x})));
-  return `${unl.length?`<div class="panel row stockbar" style="gap:10px;flex-wrap:wrap;margin-bottom:14px;border-color:var(--accent)"><span class="chip warn">Stock</span><span>${unl.length} product line${unl.length===1?'':'s'} in ${new Set(unl.map(x=>x.o.id)).size} order${new Set(unl.map(x=>x.o.id)).size===1?'':'s'} ${unl.length===1?"isn't":"aren't"} linked to a product, so ${unl.length===1?"it didn't":"they didn't"} come off the store count.</span><span class="spacer"></span><button class="btn amber" data-act="or_linkold">Link them</button></div>`:''}<div class="kpis"><div class="kpi"><div class="lbl">Orders · ${esc(mLabel(m))}</div><div class="val num">${fmt(live.length)}</div><div class="delta">${gel(tot)}${(()=>{const M=metrics(m);const pf=live.reduce((a,o)=>a+platFee(o),0);return M.accurate?' · profit <b>'+gel(M.gross-pf)+'</b>'+(pf?' <span class="muted">after '+gel(pf)+' to Wolt/Glovo/Extra</span>':''):''})()}</div></div>
+  return `<h2 class="osec">${esc(mLabel(m))} in numbers</h2><div class="kpis"><div class="kpi"><div class="lbl">Orders · ${esc(mLabel(m))}</div><div class="val num">${fmt(live.length)}</div><div class="delta">${gel(tot)}${(()=>{const M=metrics(m);const pf=live.reduce((a,o)=>a+platFee(o),0);return M.accurate?' · profit <b>'+gel(M.gross-pf)+'</b>'+(pf?' <span class="muted">after '+gel(pf)+' to Wolt/Glovo/Extra</span>':''):''})()}</div></div>
    <div class="kpi"><div class="lbl">Average order</div><div class="val num">${live.length?gel(tot/live.length):'—'}</div><div class="delta">${dl.length} delivery & Extra orders</div></div>
    <div class="kpi"><div class="lbl">Still to be paid</div><div class="val num ${un.length?'neg':''}">${gel(un.reduce((a,o)=>a+(+o.total||0),0))}</div><div class="delta">${un.length} order${un.length===1?'':'s'}${un.length?' · <button class="linkbtn" data-act="or_fst" data-v="unpaid">see them →</button>':''}</div></div>
    ${(()=>{const op=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)),lt=op.filter(o=>(Date.now()-Date.parse(o.at))/864e5>2).length;return `<div class="kpi"><div class="lbl">Deliveries not finished</div><div class="val num ${lt?'neg':''}">${op.length}</div><div class="delta">${lt?lt+' older than 2 days':'none late'}</div></div>`})()}</div>
@@ -4583,17 +4599,21 @@ function ordDash(L,m){
 function ordList(L){
   const F=S.ord.f;const q=(F.q||'').toLowerCase();
   const live=L.filter(o=>o.status!=='void');
-  const by={};live.forEach(o=>{const c=chOf(o);by[c]=(by[c]||0)+(+o.total||0)});
   const un=live.filter(unpaid),op=live.filter(openDl);
   const rows=L.filter(o=>(F.ch==='all'||chOf(o)===F.ch)&&(F.st==='all'||(F.st==='unpaid'?unpaid(o):F.st==='open'?openDl(o):F.st==='void'?o.status==='void':F.st.startsWith('st:')?(o.dl&&o.dl.st===F.st.slice(3)):true))&&(F.st==='void'||o.status!=='void'||F.showVoid)&&(!q||[custOf(o)?.name,custOf(o)?.phone,custOf(o)?.addr,o.lines.map(l=>l.n).join(' '),o.note,PAYS[o.pay]].join(' ').toLowerCase().includes(q)));
-  const kp=ordDash(L,S.month);
-  const fl=`<div class="toolbar"><input class="input grow" id="orQ" placeholder="Search name, phone, address, product…" value="${esc(F.q||'')}"><div class="pills">${[['all','All'],...CHS.map(c=>[c[0],c[1]+' '+c[2]])].map(([k,t])=>`<button data-act="or_fch" data-v="${k}" aria-pressed="${F.ch===k}">${esc(t)}</button>`).join('')}</div><div class="pills">${[['all','Any'],['open','Not delivered'],['unpaid','Unpaid'],['void','Cancelled'],...(F.st.startsWith('st:')?[[F.st,OSTN[F.st.slice(3)]]]:[])].map(([k,t])=>`<button data-act="or_fst" data-v="${k}" aria-pressed="${F.st===k}">${t}</button>`).join('')}</div></div>`;
-  const tr=o=>{const c=chOf(o),cu=custOf(o);return `<tr class="click ${o.status==='void'?'void':''}" data-act="or_open" data-id="${esc(o.id)}"><td class="num">${esc(dShort(o.day))}<div class="small muted">${o.src==='sheet'?'':tOf(o.at)}</div></td><td>${chChip(c)}</td>
+  const nCh=k=>live.filter(o=>chOf(o)===k).length;
+  const fl=`<div class="olhd"><div class="olt"><h2>All orders · ${esc(mLabel(S.month))} <span class="muted small">${F.ch==='all'&&F.st==='all'&&!q?'newest first':rows.length+' shown'}</span></h2><input class="input" id="orQ" placeholder="Search name, phone, address, product…" value="${esc(F.q||'')}"></div>
+   <div class="olf"><div class="pills">${[['all','All',live.length],...CHS.map(c=>[c[0],c[1]+' '+c[2],nCh(c[0])])].filter(x=>x[0]==='all'||x[2]||F.ch===x[0]).map(([k,t,n])=>`<button data-act="or_fch" data-v="${k}" aria-pressed="${F.ch===k}">${esc(t)} <b>${n}</b></button>`).join('')}</div>
+   <div class="pills">${[['all','Any',''],['open','Not delivered',op.length],['unpaid','Unpaid',un.length?un.length+' · '+gel(un.reduce((a,o)=>a+(+o.total||0),0)):0],['void','Cancelled',L.length-live.length],...(F.st.startsWith('st:')?[[F.st,OSTN[F.st.slice(3)],'']]:[])].map(([k,t,n])=>`<button data-act="or_fst" data-v="${k}" aria-pressed="${F.st===k}" class="${k==='unpaid'&&un.length||k==='open'&&op.length?'warn':''}">${t}${n!==''?` <b>${n}</b>`:''}</button>`).join('')}</div></div></div>`;
+  const tr=o=>{const c=chOf(o),cu=custOf(o);return `<tr class="click ${o.status==='void'?'void':''}" data-act="or_open" data-id="${esc(o.id)}"><td class="num">${o.src==='sheet'?'<span class="muted">sheet</span>':tOf(o.at)}</td><td>${chChip(c)}</td>
    <td${cu?'':' class="nocust"'}>${cu?`<b>${esc(cu.name||'—')}</b><div class="small muted num">${esc(fmtPh(cu.phone))}</div>`:'<span class="muted">—</span>'}</td><td class="small hm">${o.dl&&o.dl.pick?'🛍 Picks up in store':cu&&cu.addr?esc(cu.addr):''}</td>
    <td class="small">${o.lines.map(l=>esc((l.q>1?l.q+'× ':'')+l.n)+priceNote(l)).join(', ')}</td><td class="small">${esc(payLabel(o))}${unpaid(o)?' <span class="chip bad">unpaid</span>':''}</td>
    <td class="r num"><b>${gel(o.total)}</b>${o.ship?`<div class="small muted">incl. ${gel(o.ship)} delivery</div>`:''}</td><td>${o.status==='void'?'<span class="chip bad">cancelled</span>':o.dl&&o.dl.st?`<span class="chip ${o.dl.st==='done'?'good':'warn'}">${stLbl(o,o.dl.st)}</span>${o.dl.seen?`<div class="small muted">✓ ${esc(o.dl.seen.by)}</div>`:o.src==='mars'?'<div class="small muted">not seen yet</div>':''}`:''}</td><td class="small muted hm">${srcOf(o)}${o.no?' №'+o.no:''}</td></tr>`};
-  return openOnline()+kp+fl+(rows.length?`<div class="panel"><div class="tablewrap"><table class="ordt"><thead><tr><th>Day</th><th>Type</th><th>Customer</th><th class="hm">Address</th><th>Products</th><th>Payment</th><th class="r">Amount</th><th>Status</th><th class="hm">From</th></tr></thead><tbody>${rows.slice(0,S.ord.all?2000:200).map(tr).join('')}</tbody></table></div>${rows.length>200&&!S.ord.all?`<div class="row mt"><button class="btn" data-act="or_all">Show all ${rows.length}</button></div>`:''}</div>`
-   :`<div class="panel empty"><b>No orders here</b>${L.length?'Nothing matches the filters.':'Orders rung on the register or typed here appear in this list.'}</div>`);
+  const shown=rows.slice(0,S.ord.all?2000:200);let body='',d=null;
+  shown.forEach(o=>{if(o.day!==d){d=o.day;const D=rows.filter(x=>x.day===d&&x.status!=='void');body+=`<tr class="dayh"><td colspan="9"><b>${esc(dayHead(d))}</b><span class="muted">${D.length} order${D.length===1?'':'s'} · <b class="num">${gel(D.reduce((a,x)=>a+(+x.total||0),0))}</b></span></td></tr>`}body+=tr(o)});
+  const list=`<div class="panel ordlist novbox">${fl}${rows.length?`<div class="tablewrap"><table class="ordt"><thead><tr><th>Time</th><th>Type</th><th>Customer</th><th class="hm">Address</th><th>Products</th><th>Payment</th><th class="r">Amount</th><th>Status</th><th class="hm">From</th></tr></thead><tbody>${body}</tbody></table></div>${rows.length>200&&!S.ord.all?`<div class="row mt"><button class="btn" data-act="or_all">Show all ${rows.length}</button></div>`:''}`
+   :`<div class="empty"><b>No orders here</b>${L.length?'Nothing matches the filters.':'Orders rung on the register or typed here appear in this list.'}</div>`}</div>`;
+  return openOnline()+ordStockBar()+list+ordDash(L,S.month);
 }
 /* ---------- new order ---------- */
 // Order lines come off the store count through their barcode (catLive subtracts every sale after the last count, so the
@@ -5749,7 +5769,7 @@ function tidyTall(){const m=$('#main');if(!m)return;const H=innerHeight,ph=PHONE
   const els=[...m.querySelectorAll(ph?'.pgrid,.sclist,.sccheck,.flow,.elist,.bars,.tablewrap,.recent,.panel':'.tablewrap,.panel,.recent,.grid>.stack,.grid>div:not(.panel):not(.kpi)')].filter(e=>!e.closest('.modal')&&!e.classList.contains('vbox'));
   const depth=e=>{let d=0;for(let x=e;x&&x!==m;x=x.parentElement)d++;return d};
   const all=[...m.querySelectorAll('.pgrid,.sclist,.sccheck,.flow,.elist,.bars,.tablewrap,.panel,.recent,.grid>*')];
-  els.sort((a,b)=>ph?depth(b)-depth(a):depth(a)-depth(b)).forEach(e=>{if(e.closest('.vbox')||e.querySelector('.vbox'))return;if(e.scrollHeight<H*(ph?1.1:1.25))return;
+  els.sort((a,b)=>ph?depth(b)-depth(a):depth(a)-depth(b)).forEach(e=>{if(e.closest('.vbox,.novbox')||e.querySelector('.vbox'))return;if(e.scrollHeight<H*(ph?1.1:1.25))return;
     const key=S.view+':'+all.indexOf(e);
     e.classList.add('vbox');if(tidyOpen.has(key))e.classList.add('vall');
     const n=e.querySelectorAll('tbody tr,.scrow,.pcard,.orow,.erow,.row,li').length;
@@ -5760,7 +5780,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-03-receipts2';
+const BUILD='2026-12-13-orders';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

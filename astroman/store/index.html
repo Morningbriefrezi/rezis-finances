@@ -359,6 +359,11 @@ header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;ga
 .ords .btn.sm,.dl .btn.sm{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:10px}
 .ords{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px max(18px,calc((100% - 980px)/2)) 60px;display:flex;flex-direction:column;gap:10px;width:100%}
 .ords>*{flex:none}
+.ordtabs{position:sticky;top:-14px;z-index:5;background:var(--bg);margin:-14px 0 0;padding:14px 0 8px;align-items:center}
+.odayh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 4px 0;font-size:13.5px;color:var(--ink-2)}.odayh b{color:var(--ink)}
+.ord .oprod{min-height:62px;padding:4px 10px 4px 4px}.ord .opi{width:54px;height:54px}
+@media (min-width:1360px){.ord .acts{gap:6px}.ords .ord .btn.sm{padding:5px 10px;font-size:13px;min-height:32px}.ord .stp button{padding:3px 8px}}
+@media (min-width:1360px){.ords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;padding:14px 24px 60px}.ords>.ordtabs,.ords>.odayh,.ords>.empty{grid-column:1/-1}.ord{grid-template-columns:minmax(0,1fr) minmax(220px,1fr) auto}}
 .ordtabs{display:flex;gap:6px;flex-wrap:wrap}.ordtabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
 .ordtabs button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .ord{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
@@ -969,7 +974,9 @@ function checkNewOrders(){
   if(!fresh.length)return;P.unseen=[...(P.unseen||[]),...fresh.map(o=>o.id)];
   const busy=document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(!busy&&!$('#scrim'))render();
 }
-function openOrders(){return [...P.pos.values()].filter(isOpenOrder).sort((a,b)=>String(a.at).localeCompare(String(b.at)))}
+function openOrders(){return [...P.pos.values()].filter(isOpenOrder).sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
+function dayHd(d){const t=today(),y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+pad2(y.getMonth()+1)+'-'+pad2(y.getDate());return d===t?'დღეს':d===ys?'გუშინ':(+d.slice(8))+' '+KA_M[+d.slice(5,7)-1]}
+function byDay(L,card){let d=null,h='';L.forEach(o=>{const k=String(o.day||o.at||'').slice(0,10);if(k!==d){d=k;const D=L.filter(x=>String(x.day||x.at||'').slice(0,10)===k&&x.status!=='void');h+=`<div class="odayh"><b>${esc(dayHd(k))}</b><span>${D.length} შეკვეთა · <b class="num">${gel(D.reduce((a,x)=>a+(+x.total||0),0))}</b></span></div>`}h+=card(o)});return h}
 // late: not delivered two days after the order, or still unpaid five days after
 function isLate(o){const age=(Date.now()-Date.parse(o.at))/864e5;return (o.dl.st!=='done'&&age>2)||(o.paid===false&&age>5)}
 function courierText(o){return [o.dl.name,fmtPhone(o.dl.phone),o.dl.addr,o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '),o.paid?'გადახდილია':'ჩამოსართმევი: '+fmt(o.total,2)+' ₾'].filter(Boolean).join('\n')}
@@ -1001,7 +1008,7 @@ function vOrders(){
       ${v?'':`${nx?`<button class="btn primary sm" data-act="dlStep" data-id="${esc(o.id)}" data-st="${nx[0]}">→ ${nx[1]}</button>`:''}${o.paid===false?`<button class="btn sm" data-act="dlPaid" data-id="${esc(o.id)}">თანხა მივიღეთ</button>`:''}<button class="btn sm" data-act="dlCopy" data-id="${esc(o.id)}">კოპირება</button>${adm?`<button class="btn sm" data-act="dlEdit" data-id="${esc(o.id)}">✎ რედაქტირება</button>`:''}${o.dl.st!=='done'||adm?`<button class="btn sm" data-act="dlVoid" data-id="${esc(o.id)}" style="color:var(--bad)">გაუქმება</button>`:''}`}</div></div>`};
   return header()+`<div class="backbar"><button class="ibtn" data-act="back">${svg(I.back,20)}</button><h2>🛵 ონლაინ შეკვეთები</h2><span class="spacer"></span><span class="muted">${unpaid.length?`გადასახდელი: <b style="color:var(--bad)">${gel(unpaid.reduce((a,o)=>a+(+o.total||0),0))}</b>`:''}</span></div>
   <div class="ords"><div class="ordtabs">${[['open','ღია',openOrders().length],['unpaid','გადასახდელი',unpaid.length],['all','ყველა',null]].map(([k,n,c])=>`<button data-otab="${k}" aria-pressed="${t===k}">${n}${c!=null?' · '+c:''}</button>`).join('')}<input class="input ordsearch" id="oq" placeholder="ძებნა: სახელი, ტელეფონი, მისამართი…" value="${esc(P.ord.q||'')}"><span class="spacer"></span><button class="btn sm primary" data-act="dlNew">+ ახალი შეკვეთა</button></div>
-  ${L.length?L.map(card).join(''):`<div class="empty" style="padding:40px;text-align:center"><div>${q?'ვერაფერი მოიძებნა':'აქ ცარიელია ✨'}</div><div class="small muted">ახალი ონლაინ შეკვეთა: აირჩიე პროდუქტი → გადახდა → „მიწოდება“.</div></div>`}</div>`;
+  ${L.length?byDay(L,card):`<div class="empty" style="padding:40px;text-align:center"><div>${q?'ვერაფერი მოიძებნა':'აქ ცარიელია ✨'}</div><div class="small muted">ახალი ონლაინ შეკვეთა: აირჩიე პროდუქტი → გადახდა → „მიწოდება“.</div></div>`}</div>`;
 }
 function bindOrders(){document.querySelectorAll('[data-otab]').forEach(b=>b.onclick=()=>{P.ord.tab=b.dataset.otab;render()});const q=$('#oq');if(q)q.oninput=()=>{P.ord.q=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{render();const n=$('#oq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)}}
 function dlUpdate(id,ch,msg){const o=P.pos.get(id);if(!o)return;const at=new Date().toISOString();const n={...o,...ch,dl:{...o.dl,...(ch.dl||{}),log:[...(o.dl.log||[]),{st:(ch.dl&&ch.dl.st)||(ch.paid?'paid':'edit'),at,by:P.user.name}]}};if(ch.paid)n.paidAt=at;push('pos',id,n);render();if(msg)toast(msg)}
@@ -1504,7 +1511,7 @@ document.addEventListener('keydown',e=>{
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();P.install=e});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
-const BUILD='2026-11-27-ord2';
+const BUILD='2026-12-13-orders';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
