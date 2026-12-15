@@ -91,110 +91,6 @@ body.marsHome #tabbar{border:1px solid #ffffff25;border-radius:24px;background:l
 @media(min-width:861px){.marsDash{padding-top:4px}.marsTop{padding-top:18px}body.marsHome #main{padding-left:28px;padding-right:28px}}
 @media(max-width:650px){.marsTop{padding:20px 0}.marsLogo{font-size:20px;gap:5px}.marsLogo img{width:36px;height:36px}.marsTopActions{gap:7px}.marsTopActions button{height:34px;width:34px;font-size:15px}.marsControls{gap:8px;flex-wrap:wrap}.marsMonth{min-width:220px}.marsMonth label{font-size:14px}.marsModes{flex:1;justify-content:space-around}.marsModes button{padding:7px 17px}.marsCompare{border-radius:15px;margin-bottom:16px;justify-content:start;gap:8px}.marsCompare>span{font-size:10px}.marsCompare .marsBadge{font-size:11px;padding:3px 7px}.marsCompare>div{width:100%}.marsCompare input{flex:1;max-width:none}.marsCard{padding:16px;border-radius:16px;margin-bottom:13px}.marsHero{padding:18px 16px;grid-template-columns:1.1fr .9fr;gap:12px}.marsCard h1{font-size:17px;gap:7px}.marsCard h1 svg{width:22px}.marsBig{font-size:40px;letter-spacing:-1.5px}.marsHero>div>div:last-child small{display:block;font-size:10px;margin-top:7px}.marsHeroAside{padding-left:13px;padding-right:0;gap:14px;min-height:130px}.marsHeroAside b{font-size:18px}.marsHeroAside small{font-size:10px}.marsMini{display:none}.marsDuo{gap:10px;grid-template-columns:1.1fr 1fr}.marsDuo .marsCard{height:calc(100% - 13px);padding:13px}.marsCard h2{font-size:12px;gap:6px;margin-bottom:13px}.marsCard h2 svg{width:18px}.marsValue{font-size:25px;letter-spacing:-.7px}.marsBadge{font-size:11px;padding:4px 8px}.marsCard small{font-size:10px}.marsMonthly{display:block}.marsRing{height:70px;width:70px;padding:6px;float:left;margin:0 9px 9px 0}.marsRing b{font-size:19px}.marsRing small{font-size:8px}.marsMonthly .marsValue{clear:both;padding-top:3px}.marsMonthly h2{min-height:60px;margin-bottom:5px}.marsMonthly p,.marsFoot{font-size:10px}.marsOrderStats{grid-template-columns:.6fr 1fr;gap:12px}.marsOrderStats strong{font-size:38px}.marsOrderStats a{grid-column:1/-1;border-left:0;text-align:right;padding-left:0}.marsOrderStats a br{display:none}.marsSectionHead h2{font-size:15px}.marsPill{font-size:11px}.marsOrder small{max-width:180px}.marsBottom{grid-template-columns:1fr}.marsBottom .marsCard{height:auto}.marsFinance{font-size:12px}.marsBottom h2{font-size:15px}.marsHero .marsBig{white-space:normal;overflow-wrap:anywhere}.marsOrder>span:last-child small{max-width:126px;white-space:normal}}
 
-
-/* Mars clarity: readable figures, distinct surfaces, consistent navigation. */
-:root{--mgBase:#101522;--mgPanel:#1b2538;--mgRaised:#27354c;--mgLine:#465571;--mgText:#f4f7ff;--mgSoft:#c1cde0;--mgAccent:#c2b4ff;--mgV:#b5a0ff;--mgB:#83bcff;--mgT:#72dfc3;--mgG:#ffd18b;--mgRed:#ff9eae;--mgGlow:0 4px 16px #0000001c,inset 0 1px 0 #ffffff0a;--readFocus:#b5a0ff}
-:root[data-theme="light"]{--mgBase:#f2f4f8;--mgPanel:#fff;--mgRaised:#edf1f8;--mgLine:#d4dce8;--mgText:#142238;--mgSoft:#44556d;--mgAccent:#4f35a3;--mgV:#6246bb;--mgB:#2362b1;--mgT:#086b59;--mgG:#874a0b;--mgRed:#a52444;--mgGlow:0 3px 12px #182a4610,inset 0 1px 0 #fff;--readFocus:#6246bb}
-:root[data-theme="light"]{--bg:#f2f4f8;--surface:#fff;--surface-2:#edf1f8;--surface-3:#e2e8f2;--ink:#142238;--ink-2:#3f5069;--muted:#52627b;--line:#d4dce8;--line-2:#bbc7d8;--brand:#4f35a3;--brand-bg:#eee8fa;--good:#076b4f;--good-bg:#dcf4e9;--bad:#a52444;--bad-bg:#fde8ed;--warn:#874a0b;--warn-bg:#fff0d6;--accent:#6246bb;--accent-ink:#fff;--rail-bg:#fff;--rail-ink:#142238;--rail-muted:#52627b;--rail-line:#d4dce8;--glass:#fff}
-:root:not([data-theme="light"]){--ink:#f4f7ff;--ink-2:#c1cde0;--muted:#aebed5;--line:#465571;--line-2:#596a87;--good:#72dfc3;--bad:#ff9eae;--warn:#ffd18b;--glass:#1b2538;--surface:#1b2538;--surface-2:#27354c}
-body,.content,body.marsHome,body.marsHome .content{background:var(--mgBase)}
-#main{padding-top:24px!important}
-.rail{background:var(--mgPanel);border-right:1px solid var(--mgLine)}
-nav.menu{gap:3px}nav.menu button{min-height:39px;padding:9px 12px;color:var(--mgSoft);font-weight:550;border-radius:9px}
-nav.menu button svg{color:var(--mgSoft);opacity:.85}
-nav.menu button[aria-current="page"]{background:color-mix(in srgb,var(--mgV) 13%,var(--mgPanel));border-color:transparent;color:var(--mgAccent);box-shadow:inset 3px 0 var(--mgAccent);font-weight:700}
-nav.menu button[aria-current="page"] svg{color:var(--mgAccent);opacity:1}
-nav.menu .grp{font-size:11px;letter-spacing:0;color:var(--mgSoft);padding-top:8px}
-.mgDash .mgHeader{top:10px;padding:12px 16px;min-height:65px;margin:0 0 24px;border-radius:15px;background:var(--mgPanel);box-shadow:0 3px 14px #1422380c}
-.mgDash .mgHeader .marsLogo{font-size:18px;gap:9px}.mgDash .mgHeader .marsLogo img{width:32px;height:32px}
-.mgDash .mgDates{width:min(440px,62%);gap:10px}.mgDash .mgDate{min-height:39px}.mgDash .mgDate .marsDatePicker,.mgDash .mgDate label{font-size:13px}
-.mgDash .mgKpis{gap:16px;grid-template-columns:1.22fr 1fr 1fr;margin:0 0 22px}
-.mgDash .marsCard,#main.marsPage :is(.panel:not(.empty),.ownerHero,.shipcard,.kpi,.stage,.esum){background:var(--mgPanel);border:1px solid var(--mgLine);box-shadow:var(--mgGlow);border-radius:15px}
-.mgDash .marsCard{padding:19px 20px;margin-bottom:18px}
-.mgDash .mgKpis .marsCard{min-height:172px;border-top:3px solid var(--mgB);display:flex;flex-direction:column}
-.mgDash .mgKpis .mgDay{border-top-color:var(--mgV);background:var(--mgPanel)}
-.mgDash .mgKpis .mgImport{border-top-color:var(--mgT)}
-.mgDash .marsCard h1,.mgDash .marsCard h2{font-size:16px;font-weight:700;line-height:1.5;gap:10px;margin-bottom:13px;color:var(--mgText)}
-.mgIcon{width:29px;height:29px;border-radius:9px;background:color-mix(in srgb,currentColor 11%,var(--mgPanel));border:0}
-.mgDash .mgSum{font-size:clamp(28px,9cqi,39px);font-weight:760;letter-spacing:-.04em;line-height:1.2;color:var(--mgText);font-variant-numeric:tabular-nums}
-.mgDash .mgDaySum{font-size:clamp(34px,10cqi,49px);padding:0 0 10px}
-.mgDayMain{align-items:center}.mgSpark{height:42px;flex-basis:85px;gap:4px}.mgSpark i{opacity:1}
-.mgDayCompare{margin-top:auto;border-top:1px solid var(--mgLine);padding-top:10px;font-size:12px;line-height:1.65;gap:6px 14px}
-.mgMonthPrev,.mgGoal{font-size:12px;line-height:1.6;margin-top:7px}
-.mgBar{height:7px;margin-top:5px;background:var(--mgRaised)}.mgGoal{margin-top:auto;padding-top:8px}
-.mgStageLine{font-size:11px;line-height:1.6;gap:5px 12px;margin-top:8px}.mgStageLine b{font-weight:750}
-.mgImportNum{margin-top:0;margin-bottom:10px}.mgImport .mgTextBtn{margin-top:auto}
-.mgTextBtn{font-size:12px;line-height:1.5;color:var(--mgAccent);min-height:32px}
-.mgDash .mgSectionHead{margin-bottom:15px;gap:12px}.mgDash .mgSectionHead h2{margin:0}
-.mgDash .mgOrders{margin-top:3px;margin-bottom:20px}
-.mgOrderStats{gap:10px;margin-bottom:17px}
-.mgStat{padding:12px 14px;border:1px solid var(--mgLine);background:var(--mgRaised);border-radius:10px;min-height:72px}
-.mgStat b{font-size:25px;line-height:1.15;font-weight:750}.mgStat small{font-size:12px;line-height:1.6;margin-top:5px;color:var(--mgSoft)}
-.mgStat[aria-pressed=true]{border-color:var(--mgAccent);background:color-mix(in srgb,var(--mgV) 12%,var(--mgPanel));box-shadow:inset 0 0 0 1px var(--mgAccent)}
-.mgStat.late{background:color-mix(in srgb,var(--mgRed) 6%,var(--mgPanel))}.mgStat.pack{background:color-mix(in srgb,var(--mgG) 6%,var(--mgPanel))}.mgStat.pay{background:color-mix(in srgb,var(--mgB) 6%,var(--mgPanel))}
-.mgOrderGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.mgDash .mgOrderGrid .marsOrder{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;margin:0;padding:14px 15px;border:1px solid var(--mgLine);border-left:4px solid var(--mgB);border-radius:11px;background:var(--mgPanel);min-height:114px}
-.mgDash .mgOrderGrid .marsOrder.late{border-left-color:var(--mgRed)}.mgDash .mgOrderGrid .marsOrder.pack{border-left-color:var(--mgG)}
-.mgDash .marsOrder b{font-size:14px;line-height:1.6;color:var(--mgText)}.mgDash .marsOrder>span:last-child>b{font-size:18px}
-.mgDash .marsOrder small{font-size:12px;line-height:1.5;margin-top:3px;white-space:normal;max-width:none;color:var(--mgSoft)}
-.mgDash .marsOrderMeta{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;max-width:175px}
-.mgDash .marsOrderTag,.mgState{font-size:11px;font-weight:650;line-height:1.4;padding:4px 7px;border-radius:6px;background:var(--mgRaised);color:var(--mgText)}
-:root[data-theme="light"] .mgDash .marsOrderTag.late{background:#fde5ec;color:#a02141}
-:root[data-theme="light"] .mgDash .marsOrderTag.due{background:#fff0d6;color:#7d4406}
-:root[data-theme="light"] .mgDash .marsOrderTag.ready{background:#e1f2ed;color:#08664e}
-:root[data-theme="light"] .mgDash .marsOrderTag.out{background:#e3edfc;color:#205ba6}
-:root[data-theme="light"] .mgDash .marsOrderTag.new{background:#eee7fb;color:#53309b}
-:root:not([data-theme="light"]) .mgDash .marsOrderTag.late{background:#512b3a;color:#ffc0ce}
-:root:not([data-theme="light"]) .mgDash .marsOrderTag.due{background:#493c27;color:#ffdb9e}
-:root:not([data-theme="light"]) .mgDash .marsOrderTag.ready{background:#1c443e;color:#9af0d6}
-:root:not([data-theme="light"]) .mgDash .marsOrderTag.out{background:#253e61;color:#b1d5ff}
-:root:not([data-theme="light"]) .mgDash .marsOrderTag.new{background:#392d54;color:#d8baff}
-.mgSections{gap:18px;margin-top:8px;margin-bottom:18px}.mgSections .marsCard{min-height:210px}
-.mgShiftRow,.mgMiniRow,.mgBreakdown>div{padding:10px 0;border-color:var(--mgLine);line-height:1.5}
-.mgShiftWho,.mgMiniRow,.mgBreakdown>div{font-size:13px}
-.mgShiftTrack{gap:10px;margin-top:10px}.mgShiftTrack>div{padding:12px;background:var(--mgRaised);border-radius:9px}
-.mgShiftTrack small,.mgShiftTrack b{font-size:12px;line-height:1.6}.mgShiftTrack b{font-size:15px}
-.mgTrend svg[role=img]{max-height:185px;margin-top:8px}
-.mgDash .marsEmpty,.mgContext,.mgOrderDate label{font-size:12px;color:var(--mgSoft);line-height:1.6}
-.mgDash .marsModes button{min-height:31px;font-size:12px;padding:4px 9px}
-.mgDash .mgExpense .mgSum{margin:6px 0 13px}
-#main.marsPage{--mp-dim:var(--mgRaised);--mp-border:var(--mgLine);--mp-surface:var(--mgPanel);--mp-accent:var(--mgAccent);color:var(--mgText)}
-#main.marsPage>.toolbar,#main.marsPage>.quickline,#main.marsPage>.tabs{margin-bottom:18px}
-#main.marsPage .grid{gap:18px}#main.marsPage .panel{padding:19px 20px}
-#main.marsPage .panel h2{font-size:17px;line-height:1.5;margin-bottom:15px}
-#main.marsPage .kpis{gap:0;margin-bottom:20px;background:var(--mgPanel);border-color:var(--mgLine)}
-#main.marsPage .kpi{padding:18px 20px;border-radius:0;box-shadow:none}
-#main.marsPage .kpi .lbl{color:var(--mgSoft);font-size:12px;font-weight:650;line-height:1.5;margin-bottom:9px}
-#main.marsPage .kpi .val{color:var(--mgText);font-size:clamp(25px,3vw,38px);font-weight:750;line-height:1.2}
-#main.marsPage .kpi .delta{color:var(--mgSoft);font-size:12px;line-height:1.6;margin-top:9px}
-#main.marsPage .input,#main.marsPage select{background:var(--mgPanel);color:var(--mgText);min-height:38px;border-color:var(--mgLine)}
-#main.marsPage :is(.tabs,.seg,.pills) button{min-height:36px;padding:7px 12px;font-size:12px;line-height:1.5}
-#main.marsPage .tablewrap{border-color:var(--mgLine);background:var(--mgPanel);box-shadow:var(--mgGlow)}
-#main.marsPage .tablewrap th{background:var(--mgRaised);color:var(--mgSoft);padding:12px 14px;font-size:12px;font-weight:650;line-height:1.5}
-#main.marsPage .tablewrap td{padding:12px 14px;color:var(--mgText);font-size:13px;line-height:1.5;border-color:var(--mgLine)}
-#main.marsPage table.pl tr.sec td{background:var(--mgRaised);color:var(--mgAccent);font-weight:700}
-#main.marsPage .quickline{padding:12px 15px;background:var(--mgPanel);border-color:var(--mgLine)}
-#main.marsPage .erow,#main.marsPage .oo,#main.marsPage .ln{padding-block:12px}
-#main.marsPage .chip,#main.marsPage .tag{font-size:11px;font-weight:650;line-height:1.4}
-#main.marsPage .pcard{border-color:var(--mgLine);background:var(--mgPanel)}
-#main.marsPage .pcard .pn{font-size:14px;line-height:1.5}#main.marsPage .pcard .pp{font-size:20px;line-height:1.4}
-.topbar{padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--mgLine)}
-#main.marsPage .vbox{max-height:none;overflow:visible!important}#main.marsPage .tablewrap.vbox{overflow-x:auto!important}
-#main.marsPage .vmore{display:none}
-#marsCurrent,#marsPacked{scroll-margin-top:100px}
-@media(max-width:1100px) and (min-width:861px){.mgDash .mgKpis{gap:12px;grid-template-columns:1.2fr 1fr 1fr}.mgDash .marsCard{padding:16px}.mgDash .marsCard h1,.mgDash .marsCard h2{font-size:14px}.mgDash .mgDaySum{font-size:37px}.mgDash .mgSum:not(.mgDaySum){font-size:29px}.mgOrderGrid{grid-template-columns:1fr}.mgDash .mgKpis .marsCard{min-height:165px}}
-@media(max-width:860px){
- #main{padding-top:14px!important}.mgDash .mgHeader{top:env(safe-area-inset-top,0);padding:10px 11px;gap:11px;margin-bottom:20px;min-height:0}.mgDash .mgDates{gap:9px;width:100%}.mgDash .mgDate .marsDatePicker,.mgDash .mgDate label{font-size:12px}.mgDash .mgDate{min-height:36px}
- .mgDash .mgKpis{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:19px}.mgDash .mgDay{grid-column:1/-1}.mgDash .mgKpis .marsCard{min-height:155px}.mgDash .mgKpis .mgDay{min-height:164px}.mgDash .marsCard{padding:15px}.mgDash .marsCard h1,.mgDash .marsCard h2{font-size:14px;line-height:1.5;margin-bottom:12px;gap:8px}
- .mgDash .mgDaySum{font-size:43px}.mgDash .mgSum:not(.mgDaySum){font-size:30px}
- .mgDash .mgKpis .marsCard h2{font-size:13px}.mgIcon{width:25px;height:25px}.mgDayCompare{font-size:11px;gap:6px 12px;padding-top:10px}
- .mgOrderGrid{grid-template-columns:1fr}.mgOrderStats{gap:7px;margin-bottom:13px}.mgStat{padding:10px 9px;min-height:66px}.mgStat b{font-size:23px}.mgStat small{font-size:10px}
- .mgSections{gap:14px}.mgSections .marsCard{min-height:0}.mgDash .mgSectionHead{gap:10px}
- #main.marsPage .panel{padding:15px}#main.marsPage .kpi{padding:15px 13px}#main.marsPage .kpi .val{font-size:27px}#main.marsPage .grid{gap:13px}
- #main.marsPage .tablewrap th,#main.marsPage .tablewrap td{padding:10px 11px}
-}
-@media(max-width:510px){.mgSections{grid-template-columns:1fr}.mgDash .mgOrderGrid .marsOrder{padding:12px;grid-template-columns:minmax(0,1fr) minmax(90px,.7fr);gap:10px}.mgDash .marsOrderMeta{max-width:145px}.mgDash .marsOrderTag{font-size:10px}.mgDash .marsOrder small{font-size:11px}.mgDash .marsOrder b{font-size:13px}.mgDash .mgKpis .mgSum:not(.mgDaySum){font-size:27px}.mgStageLine{font-size:10px}.mgDash .mgKpis .marsCard{padding:13px}.mgDash .mgDaySum{font-size:40px}}
-
 </style>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
@@ -1704,6 +1600,110 @@ body.titled .topbar .monthdial{opacity:1;transform:none;pointer-events:auto}
  #main.marsPage .mgExpenseFilters .input{width:auto;min-width:0;flex:1 1 115px}
  #main.marsPage .mgExpenseActions .actions .btn{width:auto;min-height:34px;padding-inline:10px;font-size:12px}
 }
+
+/* Mars clarity: readable figures, distinct surfaces, consistent navigation. */
+:root{--mgBase:#101522;--mgPanel:#1b2538;--mgRaised:#27354c;--mgLine:#465571;--mgText:#f4f7ff;--mgSoft:#c1cde0;--mgAccent:#c2b4ff;--mgV:#b5a0ff;--mgB:#83bcff;--mgT:#72dfc3;--mgG:#ffd18b;--mgRed:#ff9eae;--mgGlow:0 4px 16px #0000001c,inset 0 1px 0 #ffffff0a;--readFocus:#b5a0ff}
+:root[data-theme="light"]{--mgBase:#f2f4f8;--mgPanel:#fff;--mgRaised:#edf1f8;--mgLine:#d4dce8;--mgText:#142238;--mgSoft:#44556d;--mgAccent:#4f35a3;--mgV:#6246bb;--mgB:#2362b1;--mgT:#086b59;--mgG:#874a0b;--mgRed:#a52444;--mgGlow:0 3px 12px #182a4610,inset 0 1px 0 #fff;--readFocus:#6246bb}
+:root[data-theme="light"]{--bg:#f2f4f8;--surface:#fff;--surface-2:#edf1f8;--surface-3:#e2e8f2;--ink:#142238;--ink-2:#3f5069;--muted:#52627b;--line:#d4dce8;--line-2:#bbc7d8;--brand:#4f35a3;--brand-bg:#eee8fa;--good:#076b4f;--good-bg:#dcf4e9;--bad:#a52444;--bad-bg:#fde8ed;--warn:#874a0b;--warn-bg:#fff0d6;--accent:#6246bb;--accent-ink:#fff;--rail-bg:#fff;--rail-ink:#142238;--rail-muted:#52627b;--rail-line:#d4dce8;--glass:#fff}
+:root:not([data-theme="light"]){--ink:#f4f7ff;--ink-2:#c1cde0;--muted:#aebed5;--line:#465571;--line-2:#596a87;--good:#72dfc3;--bad:#ff9eae;--warn:#ffd18b;--glass:#1b2538;--surface:#1b2538;--surface-2:#27354c}
+body,.content,body.marsHome,body.marsHome .content{background:var(--mgBase)}
+#main{padding-top:24px!important}
+.rail{background:var(--mgPanel);border-right:1px solid var(--mgLine)}
+nav.menu{gap:3px}nav.menu button{min-height:39px;padding:9px 12px;color:var(--mgSoft);font-weight:550;border-radius:9px}
+nav.menu button svg{color:var(--mgSoft);opacity:.85}
+nav.menu button[aria-current="page"]{background:color-mix(in srgb,var(--mgV) 13%,var(--mgPanel));border-color:transparent;color:var(--mgAccent);box-shadow:inset 3px 0 var(--mgAccent);font-weight:700}
+nav.menu button[aria-current="page"] svg{color:var(--mgAccent);opacity:1}
+nav.menu .grp{font-size:11px;letter-spacing:0;color:var(--mgSoft);padding-top:8px}
+.mgDash .mgHeader{top:10px;padding:12px 16px;min-height:65px;margin:0 0 24px;border-radius:15px;background:var(--mgPanel);box-shadow:0 3px 14px #1422380c}
+.mgDash .mgHeader .marsLogo{font-size:18px;gap:9px}.mgDash .mgHeader .marsLogo img{width:32px;height:32px}
+.mgDash .mgDates{width:min(440px,62%);gap:10px}.mgDash .mgDate{min-height:39px}.mgDash .mgDate .marsDatePicker,.mgDash .mgDate label{font-size:13px}
+.mgDash .mgKpis{gap:16px;grid-template-columns:1.22fr 1fr 1fr;margin:0 0 22px}
+.mgDash .marsCard,#main.marsPage :is(.panel:not(.empty),.ownerHero,.shipcard,.kpi,.stage,.esum){background:var(--mgPanel);border:1px solid var(--mgLine);box-shadow:var(--mgGlow);border-radius:15px}
+.mgDash .marsCard{padding:19px 20px;margin-bottom:18px}
+.mgDash .mgKpis .marsCard{min-height:172px;border-top:3px solid var(--mgB);display:flex;flex-direction:column}
+.mgDash .mgKpis .mgDay{border-top-color:var(--mgV);background:var(--mgPanel)}
+.mgDash .mgKpis .mgImport{border-top-color:var(--mgT)}
+.mgDash .marsCard h1,.mgDash .marsCard h2{font-size:16px;font-weight:700;line-height:1.5;gap:10px;margin-bottom:13px;color:var(--mgText)}
+.mgIcon{width:29px;height:29px;border-radius:9px;background:color-mix(in srgb,currentColor 11%,var(--mgPanel));border:0}
+.mgDash .mgSum{font-size:clamp(28px,9cqi,39px);font-weight:760;letter-spacing:-.04em;line-height:1.2;color:var(--mgText);font-variant-numeric:tabular-nums}
+.mgDash .mgDaySum{font-size:clamp(34px,10cqi,49px);padding:0 0 10px}
+.mgDayMain{align-items:center}.mgSpark{height:42px;flex-basis:85px;gap:4px}.mgSpark i{opacity:1}
+.mgDayCompare{margin-top:auto;border-top:1px solid var(--mgLine);padding-top:10px;font-size:12px;line-height:1.65;gap:6px 14px}
+.mgMonthPrev,.mgGoal{font-size:12px;line-height:1.6;margin-top:7px}
+.mgBar{height:7px;margin-top:5px;background:var(--mgRaised)}.mgGoal{margin-top:auto;padding-top:8px}
+.mgStageLine{font-size:11px;line-height:1.6;gap:5px 12px;margin-top:8px}.mgStageLine b{font-weight:750}
+.mgImportNum{margin-top:0;margin-bottom:10px}.mgImport .mgTextBtn{margin-top:auto}
+.mgTextBtn{font-size:12px;line-height:1.5;color:var(--mgAccent);min-height:32px}
+.mgDash .mgSectionHead{margin-bottom:15px;gap:12px}.mgDash .mgSectionHead h2{margin:0}
+.mgDash .mgOrders{margin-top:3px;margin-bottom:20px}
+.mgOrderStats{gap:10px;margin-bottom:17px}
+.mgStat{padding:12px 14px;border:1px solid var(--mgLine);background:var(--mgRaised);border-radius:10px;min-height:72px}
+.mgStat b{font-size:25px;line-height:1.15;font-weight:750}.mgStat small{font-size:12px;line-height:1.6;margin-top:5px;color:var(--mgSoft)}
+.mgStat[aria-pressed=true]{border-color:var(--mgAccent);background:color-mix(in srgb,var(--mgV) 12%,var(--mgPanel));box-shadow:inset 0 0 0 1px var(--mgAccent)}
+.mgStat.late{background:color-mix(in srgb,var(--mgRed) 6%,var(--mgPanel))}.mgStat.pack{background:color-mix(in srgb,var(--mgG) 6%,var(--mgPanel))}.mgStat.pay{background:color-mix(in srgb,var(--mgB) 6%,var(--mgPanel))}
+.mgOrderGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mgDash .mgOrderGrid .marsOrder{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;margin:0;padding:14px 15px;border:1px solid var(--mgLine);border-left:4px solid var(--mgB);border-radius:11px;background:var(--mgPanel);min-height:114px}
+.mgDash .mgOrderGrid .marsOrder.late{border-left-color:var(--mgRed)}.mgDash .mgOrderGrid .marsOrder.pack{border-left-color:var(--mgG)}
+.mgDash .marsOrder b{font-size:14px;line-height:1.6;color:var(--mgText)}.mgDash .marsOrder>span:last-child>b{font-size:18px}
+.mgDash .marsOrder small{font-size:12px;line-height:1.5;margin-top:3px;white-space:normal;max-width:none;color:var(--mgSoft)}
+.mgDash .marsOrderMeta{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;max-width:175px}
+.mgDash .marsOrderTag,.mgState{font-size:11px;font-weight:650;line-height:1.4;padding:4px 7px;border-radius:6px;background:var(--mgRaised);color:var(--mgText)}
+:root[data-theme="light"] .mgDash .marsOrderTag.late{background:#fde5ec;color:#a02141}
+:root[data-theme="light"] .mgDash .marsOrderTag.due{background:#fff0d6;color:#7d4406}
+:root[data-theme="light"] .mgDash .marsOrderTag.ready{background:#e1f2ed;color:#08664e}
+:root[data-theme="light"] .mgDash .marsOrderTag.out{background:#e3edfc;color:#205ba6}
+:root[data-theme="light"] .mgDash .marsOrderTag.new{background:#eee7fb;color:#53309b}
+:root:not([data-theme="light"]) .mgDash .marsOrderTag.late{background:#512b3a;color:#ffc0ce}
+:root:not([data-theme="light"]) .mgDash .marsOrderTag.due{background:#493c27;color:#ffdb9e}
+:root:not([data-theme="light"]) .mgDash .marsOrderTag.ready{background:#1c443e;color:#9af0d6}
+:root:not([data-theme="light"]) .mgDash .marsOrderTag.out{background:#253e61;color:#b1d5ff}
+:root:not([data-theme="light"]) .mgDash .marsOrderTag.new{background:#392d54;color:#d8baff}
+.mgSections{gap:18px;margin-top:8px;margin-bottom:18px}.mgSections .marsCard{min-height:210px}
+.mgShiftRow,.mgMiniRow,.mgBreakdown>div{padding:10px 0;border-color:var(--mgLine);line-height:1.5}
+.mgShiftWho,.mgMiniRow,.mgBreakdown>div{font-size:13px}
+.mgShiftTrack{gap:10px;margin-top:10px}.mgShiftTrack>div{padding:12px;background:var(--mgRaised);border-radius:9px}
+.mgShiftTrack small,.mgShiftTrack b{font-size:12px;line-height:1.6}.mgShiftTrack b{font-size:15px}
+.mgTrend svg[role=img]{max-height:185px;margin-top:8px}
+.mgDash .marsEmpty,.mgContext,.mgOrderDate label{font-size:12px;color:var(--mgSoft);line-height:1.6}
+.mgDash .marsModes button{min-height:31px;font-size:12px;padding:4px 9px}
+.mgDash .mgExpense .mgSum{margin:6px 0 13px}
+#main.marsPage{--mp-dim:var(--mgRaised);--mp-border:var(--mgLine);--mp-surface:var(--mgPanel);--mp-accent:var(--mgAccent);color:var(--mgText)}
+#main.marsPage>.toolbar,#main.marsPage>.quickline,#main.marsPage>.tabs{margin-bottom:18px}
+#main.marsPage .grid{gap:18px}#main.marsPage .panel{padding:19px 20px}
+#main.marsPage .panel h2{font-size:17px;line-height:1.5;margin-bottom:15px}
+#main.marsPage .kpis{gap:0;margin-bottom:20px;background:var(--mgPanel);border-color:var(--mgLine)}
+#main.marsPage .kpi{padding:18px 20px;border-radius:0;box-shadow:none}
+#main.marsPage .kpi .lbl{color:var(--mgSoft);font-size:12px;font-weight:650;line-height:1.5;margin-bottom:9px}
+#main.marsPage .kpi .val{color:var(--mgText);font-size:clamp(25px,3vw,38px);font-weight:750;line-height:1.2}
+#main.marsPage .kpi .delta{color:var(--mgSoft);font-size:12px;line-height:1.6;margin-top:9px}
+#main.marsPage .input,#main.marsPage select{background:var(--mgPanel);color:var(--mgText);min-height:38px;border-color:var(--mgLine)}
+#main.marsPage :is(.tabs,.seg,.pills) button{min-height:36px;padding:7px 12px;font-size:12px;line-height:1.5}
+#main.marsPage .tablewrap{border-color:var(--mgLine);background:var(--mgPanel);box-shadow:var(--mgGlow)}
+#main.marsPage .tablewrap th{background:var(--mgRaised);color:var(--mgSoft);padding:12px 14px;font-size:12px;font-weight:650;line-height:1.5}
+#main.marsPage .tablewrap td{padding:12px 14px;color:var(--mgText);font-size:13px;line-height:1.5;border-color:var(--mgLine)}
+#main.marsPage table.pl tr.sec td{background:var(--mgRaised);color:var(--mgAccent);font-weight:700}
+#main.marsPage .quickline{padding:12px 15px;background:var(--mgPanel);border-color:var(--mgLine)}
+#main.marsPage .erow,#main.marsPage .oo,#main.marsPage .ln{padding-block:12px}
+#main.marsPage .chip,#main.marsPage .tag{font-size:11px;font-weight:650;line-height:1.4}
+#main.marsPage .pcard{border-color:var(--mgLine);background:var(--mgPanel)}
+#main.marsPage .pcard .pn{font-size:14px;line-height:1.5}#main.marsPage .pcard .pp{font-size:20px;line-height:1.4}
+.topbar{padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--mgLine)}
+#main.marsPage .vbox{max-height:none;overflow:visible!important}#main.marsPage .tablewrap.vbox{overflow-x:auto!important}
+#main.marsPage .vmore{display:none}
+#marsCurrent,#marsPacked{scroll-margin-top:100px}
+@media(max-width:1100px) and (min-width:861px){.mgDash .mgKpis{gap:12px;grid-template-columns:1.2fr 1fr 1fr}.mgDash .marsCard{padding:16px}.mgDash .marsCard h1,.mgDash .marsCard h2{font-size:14px}.mgDash .mgDaySum{font-size:37px}.mgDash .mgSum:not(.mgDaySum){font-size:29px}.mgOrderGrid{grid-template-columns:1fr}.mgDash .mgKpis .marsCard{min-height:165px}}
+@media(max-width:860px){
+ #main{padding-top:14px!important}.mgDash .mgHeader{top:env(safe-area-inset-top,0);padding:10px 11px;gap:11px;margin-bottom:20px;min-height:0}.mgDash .mgDates{gap:9px;width:100%}.mgDash .mgDate .marsDatePicker,.mgDash .mgDate label{font-size:12px}.mgDash .mgDate{min-height:36px}
+ .mgDash .mgKpis{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:19px}.mgDash .mgDay{grid-column:1/-1}.mgDash .mgKpis .marsCard{min-height:155px}.mgDash .mgKpis .mgDay{min-height:164px}.mgDash .marsCard{padding:15px}.mgDash .marsCard h1,.mgDash .marsCard h2{font-size:14px;line-height:1.5;margin-bottom:12px;gap:8px}
+ .mgDash .mgDaySum{font-size:43px}.mgDash .mgSum:not(.mgDaySum){font-size:30px}
+ .mgDash .mgKpis .marsCard h2{font-size:13px}.mgIcon{width:25px;height:25px}.mgDayCompare{font-size:11px;gap:6px 12px;padding-top:10px}
+ .mgOrderGrid{grid-template-columns:1fr}.mgOrderStats{gap:7px;margin-bottom:13px}.mgStat{padding:10px 9px;min-height:66px}.mgStat b{font-size:23px}.mgStat small{font-size:10px}
+ .mgSections{gap:14px}.mgSections .marsCard{min-height:0}.mgDash .mgSectionHead{gap:10px}
+ #main.marsPage .panel{padding:15px}#main.marsPage .kpi{padding:15px 13px}#main.marsPage .kpi .val{font-size:27px}#main.marsPage .grid{gap:13px}
+ #main.marsPage .tablewrap th,#main.marsPage .tablewrap td{padding:10px 11px}
+}
+@media(max-width:510px){.mgSections{grid-template-columns:1fr}.mgDash .mgOrderGrid .marsOrder{padding:12px;grid-template-columns:minmax(0,1fr) minmax(90px,.7fr);gap:10px}.mgDash .marsOrderMeta{max-width:145px}.mgDash .marsOrderTag{font-size:10px}.mgDash .marsOrder small{font-size:11px}.mgDash .marsOrder b{font-size:13px}.mgDash .mgKpis .mgSum:not(.mgDaySum){font-size:27px}.mgStageLine{font-size:10px}.mgDash .mgKpis .marsCard{padding:13px}.mgDash .mgDaySum{font-size:40px}}
+
 </style>
 
 <div class="app">
@@ -6574,7 +6574,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-15-clarity-v5';
+const BUILD='2026-12-15-clarity-v6';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
