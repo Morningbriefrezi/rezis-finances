@@ -1,10 +1,10 @@
 // Mars: opens without internet. The page itself comes from the network when it answers within a few
 // seconds (so updates show up at once) and from the saved copy otherwise; fonts, libraries and
 // product pictures are kept after the first view. The data copy lives in IndexedDB, not here.
-const V = 'mars-v2';
+const V = 'mars-v3';
 const IMG = 'mars-img-v1';
 const IMG_MAX = 600;
-const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-180.png', './brand/mark-light-160.png'];
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-180.png', './brand/astro-mark-160.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));

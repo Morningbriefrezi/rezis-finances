@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#090D1C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mars">
@@ -98,7 +98,7 @@ body.marsHome #tabbar{border:1px solid #ffffff25;border-radius:24px;background:l
 <body>
 <title>Mars · Astroman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -1771,11 +1771,42 @@ tr.tot td{font-weight:700;background:var(--surface-2)}tr.sel td{background:color
 @media(max-width:860px){.kpis.k4{grid-template-columns:1fr 1fr}#main .kpi{border-bottom:var(--tb)!important}.em{font-size:20px}
  #main :is(.btn,.tabs button,.seg button,.pills button,.input,select){min-height:34px!important;height:auto}
  #main :is(.kpi .lbl,.kpi .delta,.tablewrap th,.tablewrap td,.mut,.eg-h,h3,.tline){font-size:12px!important}}
+
+/* Astroman brand 2026: identity palette #b7faff / #4c8cbf / #a8b8ff, planet gradient, Eurostile headings (installed copy) or Michroma. */
+@font-face{font-family:"AstroHead";font-weight:400 600;src:local("Eurostile LT Std GEO_Mt Demi"),local("Eurostile LT Std GEO_Mt")}
+@font-face{font-family:"AstroHead";font-weight:700 900;src:local("Eurostile LT Std GEO_Mt Bold"),local("Eurostile LT Std GEO_Mt Demi")}
+:root{--ab-ice:#b7faff;--ab-steel:#4c8cbf;--ab-peri:#a8b8ff;--ab-violet:#6a2bff;--ab-blue:#1f74ff;--ab-grad:linear-gradient(100deg,#6a2bff 0%,#3a5cff 55%,#1f9bff 100%);--ab-planet:linear-gradient(135deg,#b7faff 0%,#a8b8ff 45%,#a25cff 100%);
+  --f-display:"AstroHead","Michroma","Noto Sans Georgian",system-ui,sans-serif}
+:root:not([data-theme="light"]){--bg:#090d1c;--surface:#11172f;--surface-2:#19213e;--surface-3:#232c50;--ink:#eef3ff;--ink-2:#c3cdea;--muted:#9eabd0;--line:#2b365f;--line-2:#3d4b7e;
+  --brand:#a8b8ff;--brand-ink:#090d1c;--brand-bg:rgba(168,184,255,.13);--accent:#a8b8ff;--accent-ink:#090d1c;--accent-hover:#b7faff;
+  --rail-bg:#070a17;--rail-ink:#eef3ff;--rail-muted:#8e9cc4;--rail-line:#1d2647;--night:#090d1c;--night-2:#11172f;--glass:#11172f;--grid:rgba(168,184,255,.08);
+  --mgBase:#090d1c;--mgPanel:#11172f;--mgRaised:#19213e;--mgLine:#2b365f;--mgText:#eef3ff;--mgSoft:#c3cdea;--mgAccent:#a8b8ff;--mgV:#a8b8ff;--mgB:#7fb7e6;--mgT:#b7faff;--readFocus:#a8b8ff;--mp-accent:#a8b8ff}
+:root[data-theme="light"]{--bg:#f2f4f9;--surface:#fff;--surface-2:#eef2f9;--surface-3:#e1e8f3;--ink:#0f1d38;--ink-2:#34476a;--muted:#55678a;--line:#d5ddea;--line-2:#b9c6da;
+  --brand:#33689a;--brand-ink:#fff;--brand-bg:#e6eff8;--accent:#33689a;--accent-ink:#fff;--accent-hover:#4c8cbf;
+  --rail-bg:#fff;--rail-ink:#0f1d38;--rail-muted:#55678a;--rail-line:#d5ddea;--glass:#fff;
+  --mgBase:#f2f4f9;--mgPanel:#fff;--mgRaised:#eef2f9;--mgLine:#d5ddea;--mgText:#0f1d38;--mgSoft:#3b4f72;--mgAccent:#33689a;--mgV:#5640c8;--mgB:#33689a;--mgT:#0b7680;--readFocus:#33689a}
+:root:not([data-theme="light"]) body{background:radial-gradient(1px 1px at 12% 18%,#ffffff55 50%,transparent 51%) 0 0/340px 340px,radial-gradient(1px 1px at 68% 42%,#b7faff44 50%,transparent 51%) 0 0/260px 260px,radial-gradient(1.4px 1.4px at 38% 76%,#a8b8ff40 50%,transparent 51%) 0 0/420px 420px,var(--bg);background-attachment:fixed}
+.brand img{width:96px}.brand small{color:var(--ab-steel);font-family:var(--f-display);letter-spacing:.24em;font-size:9px}
+:root:not([data-theme="light"]) .brand small{color:var(--ab-peri)}
+.topbar .tbrand{width:34px;height:24px;object-fit:contain}
+.marsLogo img,.mgDash .marsLogo img,.mgDash .mgHeader .marsLogo img{object-fit:contain;filter:none!important}
+.marsLogo b{font-family:var(--f-display);font-weight:700;letter-spacing:.08em;color:var(--ab-peri)}
+[data-theme="light"] .marsLogo b{color:var(--ab-steel)}
+h1,h2,h3,.pagehead h1,.modal h3,.toptitle b,.rh,.rh3{font-family:var(--f-display);letter-spacing:.02em}
+nav.menu button[aria-current="page"]{background:linear-gradient(90deg,color-mix(in srgb,var(--ab-violet) 22%,transparent),color-mix(in srgb,var(--ab-blue) 8%,transparent));border-color:color-mix(in srgb,var(--ab-peri) 35%,transparent);box-shadow:inset 3px 0 0 var(--ab-blue)}
+[data-theme="light"] nav.menu button[aria-current="page"]{background:linear-gradient(90deg,#ece8ff,#eaf3fb);border-color:#c9d6ee}
+.btn.primary,.btn.amber,.btn.brand{background:var(--ab-grad);border-color:transparent;color:#fff}
+.btn.primary:hover,.btn.amber:hover,.btn.brand:hover{filter:brightness(1.08)}
+.kpi,.panel{border-top-color:color-mix(in srgb,var(--ab-peri) 45%,var(--line))}
+.kpi .v,.kpi b{color:var(--ink)}
+.tabbar button[aria-current="page"]{color:var(--brand)}
+::selection{background:color-mix(in srgb,var(--ab-peri) 40%,transparent)}
+[data-theme="light"] .marsBadge{color:var(--good);background:var(--good-bg);border-color:color-mix(in srgb,var(--good) 25%,transparent)}[data-theme="light"] .marsBadge.down{color:var(--bad);background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 25%,transparent)}
 </style>
 
 <div class="app">
   <aside class="rail">
-    <div class="brand" data-go="overview" role="link" tabindex="0" title="Overview" aria-label="Astroman · go to Overview"><img class="lt" src="brand/logo-full-light-240.png" alt="Astroman"><img class="dk" src="brand/logo-full-black-240.png" alt="Astroman"><small>Mars · control center</small></div>
+    <div class="brand" data-go="overview" role="link" tabindex="0" title="Overview" aria-label="Astroman · go to Overview"><img class="lt" src="brand/astro-full-ondark-240.png" alt="Astroman"><img class="dk" src="brand/astro-full-onlight-240.png" alt="Astroman"><small>Mars</small></div>
     <nav class="menu" id="menu" aria-label="Sections"></nav>
     <div class="foot">
       <div><span class="dot off" id="syncDot"></span><span id="syncTxt">Connecting…</span></div>
@@ -1786,7 +1817,7 @@ tr.tot td{font-weight:700;background:var(--surface-2)}tr.sel td{background:color
   <div class="content">
     <div class="topbar">
       <button class="iconbtn" id="topBack" aria-label="Back" hidden>‹</button>
-      <img class="tbrand" data-go="overview" src="brand/mark-light-160.png" alt="Overview" title="Overview">
+      <img class="tbrand" data-go="overview" src="brand/astro-mark-160.png" alt="Overview" title="Overview">
       <button class="toptitle" id="topTitle" tabindex="-1" aria-hidden="true"><b></b><small></small></button>
       <div class="monthdial">
         <label for="monthSel">Month</label>
@@ -2466,7 +2497,7 @@ function starfield(cv){
 }
 
 function skyfield(){}
-function applyTheme(t){document.documentElement.dataset.theme=t==='light'?'light':'dark';document.querySelector('meta[name=theme-color]').content=t==='light'?'#FFFFFF':'#0B0D12'}
+function applyTheme(t){document.documentElement.dataset.theme=t==='light'?'light':'dark';document.querySelector('meta[name=theme-color]').content=t==='light'?'#F2F4F9':'#090D1C'}
 {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(skyfield,200)})}
 
 /* ============================== overview ============================== */
@@ -2579,7 +2610,7 @@ function vOverview(){
  const more=(label,attr)=>`<button type="button" class="mgTextBtn" ${attr}>${label} <span aria-hidden="true">›</span></button>`;
  const overview=`<section class="marsDash mgDash">
   <header class="mgHeader">
-   <div class="mgHeaderTop"><a class="marsLogo" href="#overview" aria-label="Astroman"><img src="brand/mark-light-160.png" alt=""><b>ASTROMAN</b></a>
+   <div class="mgHeaderTop"><a class="marsLogo" href="#overview" aria-label="Astroman"><img src="brand/astro-mark-160.png" alt=""><b>ASTROMAN</b></a>
    <div class="mgHeaderButtons">${btn('search','ძებნა',svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',19))}<button type="button" class="mgBtn mgProfile" data-go="owner" aria-label="რეზის პროფილი">R</button></div></div>
    <div class="mgDates">
     <div class="marsMonth mgDate">${btn('prevDay','წინა დღე','‹')}<input class="marsDatePicker" id="marsDate" type="date" aria-label="გაყიდვების დღე" value="${d}" max="${today()}">${btn('nextDay','შემდეგი დღე','›',d>=today())}</div>
@@ -6451,7 +6482,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-15-tight-v8';
+const BUILD='2026-12-15-brand-v9';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

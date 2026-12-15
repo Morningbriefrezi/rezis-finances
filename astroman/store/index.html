@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1C3480">
+<meta name="theme-color" content="#2b5d8c">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="სალარო">
@@ -17,7 +17,7 @@
 <style>
 :root{
   --bg:#EEF1F7; --surface:#FFFFFF; --surface-2:#F4F6FB; --ink:#0F1B3D; --ink-2:#3E4A6B; --muted:#7A849E; --line:#DFE4EF;
-  --brand:#1C3480; --brand-2:#2B4BB5; --brand-ink:#FFFFFF; --accent:#F5A623; --accent-ink:#1A1300;
+  --brand:#2b5d8c; --brand-2:#4c8cbf; --brand-ink:#FFFFFF; --accent:#F5A623; --accent-ink:#1A1300;
   --good:#1D8051; --good-bg:#E2F3E9; --warn:#A86A12; --warn-bg:#FBF0DC; --bad:#C0392F; --bad-bg:#FBE5E2;
   --f-ui:"Noto Sans Georgian",system-ui,-apple-system,"Segoe UI",sans-serif; --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --r:14px; --shadow:0 1px 2px rgba(15,27,61,.05),0 10px 30px -18px rgba(15,27,61,.25); --ease:cubic-bezier(.2,.7,.2,1);
@@ -694,7 +694,7 @@ function header(){
   const u=P.user;const open=openShift();const oc=u&&openCount();const ocs=oc&&cStats(oc);
   return `<header class="top">
    <div class="hleft">${u?`<div class="user"><span class="avatar">${esc(initials(u.name))}</span><span><b>${esc(u.name)}</b>${u.admin?' <span class="adm">მენეჯერი</span>':''}<div class="small muted">${open?(u.admin&&open.user&&open.user.id!==u.id?esc(open.user.name)+'-ის ცვლა':'ცვლა '+tShort(open.openedAt)+'-დან'):(u.admin?'ცვლის გარეშე':'ცვლა დახურულია')}</div></span></div>`:''}${oc?`<button class="cpill" data-act="cOpen" title="აღწერის გაგრძელება">${svg(I.count,16)} აღწერა · <span class="num">${ocs.done}/${ocs.n}</span></button>`:''}</div>
-   <div class="logo"><img src="../brand/mark-black-160.png" alt="" class="mark"><div><b>ASTROMAN</b><small>სალარო · ${esc(dLong(today()).split(',')[0])}</small></div></div>
+   <div class="logo"><img src="../brand/astro-mark-160.png" alt="" class="mark"><div><b>ASTROMAN</b><small>სალარო · ${esc(dLong(today()).split(',')[0])}</small></div></div>
    <div class="hright"><span class="conn" id="conn">${connHtml()}</span>
     ${P.user?(()=>{const n=openOrders().length;const late=openOrders().filter(isLate).length;return `<button class="ibtn ${(P.unseen||[]).length?'pulse':''}" data-act="orders" title="მიწოდების შეკვეთები" style="width:auto;padding:0 10px;gap:6px;font-weight:700">🛵<span class="olb"> შეკვეთები</span>${n?`<span class="n" style="${late?'background:var(--bad);color:#fff':''}">${n}</span>`:''}</button>`})():''}
     <button class="ibtn" data-act="sync" title="სინქრონიზაცია">${svg(I.sync,20)}${outbox.length?`<span class="n">${outbox.length}</span>`:''}</button>
@@ -703,7 +703,7 @@ function header(){
 const initials=n=>String(n||'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
 
 function vSetup(){
-  return `<div class="setup"><div class="box"><div class="row"><img src="../brand/mark-black-160.png" alt="" style="height:44px"><div><b style="font-size:18px">ასტრომანი · სალარო</b><div class="muted small">ამ მოწყობილობის პირველი დაკავშირება</div></div></div>
+  return `<div class="setup"><div class="box"><div class="row"><img src="../brand/astro-mark-160.png" alt="" style="height:44px"><div><b style="font-size:18px">ასტრომანი · სალარო</b><div class="muted small">ამ მოწყობილობის პირველი დაკავშირება</div></div></div>
    <p style="margin:0">მფლობელის კომპიუტერზე, Astroman Finance → <b>Store sales → Register</b> გვერდზე არის <b>მოწყობილობის ბმული</b>. გახსენით ის აქ, ან ჩასვით ქვემოთ.</p>
    <label class="field"><span>მოწყობილობის ბმული</span><input class="input" id="suLink" placeholder="https://rezimod.github.io/…/store/#connect=…"></label>
    <div class="row"><button class="btn primary big" id="suGo">დაკავშირება</button><span class="muted small" id="suMsg"></span></div></div></div>`;
@@ -714,7 +714,7 @@ function vLogin(){
   const users=P.cfg.users&&P.cfg.users.length?P.cfg.users:[{id:'default',name:'კონსულტანტი',pin:''}];
   const sel=P.loginSel||users[0].id;const u=users.find(x=>x.id===sel)||users[0];
   const needPin=!!u.pin;
-  return header()+`<div class="login"><div class="box"><img src="../brand/logo-full-black-240.png" alt="Astroman" style="height:72px;display:block;margin:0 auto 10px"><h1 style="text-align:center">ვინ მუშაობს სალაროზე?</h1><div class="muted">აირჩიეთ სახელი${needPin?' და აკრიფეთ PIN':''}.</div>
+  return header()+`<div class="login"><div class="box"><img src="../brand/astro-full-onlight-240.png" alt="Astroman" style="height:72px;display:block;margin:0 auto 10px"><h1 style="text-align:center">ვინ მუშაობს სალაროზე?</h1><div class="muted">აირჩიეთ სახელი${needPin?' და აკრიფეთ PIN':''}.</div>
    <div class="users">${users.map(x=>`<button data-login="${esc(x.id)}" aria-pressed="${x.id===u.id}"><span class="avatar">${esc(initials(x.name))}</span>${esc(x.name)}${x.admin?'<small style="display:block;font-size:11px;opacity:.7">მენეჯერი</small>':''}</button>`).join('')}</div>
    ${needPin?`<div class="pin">${[0,1,2,3].map(i=>`<i class="${(P.pin||'').length>i?'on':''}"></i>`).join('')}</div>
    <div class="pinpad">${['1','2','3','4','5','6','7','8','9','⌫','0','OK'].map(k=>`<button data-pin="${k}" ${k==='OK'?'class="num" style="background:var(--brand);color:#fff;border-color:var(--brand)"':''}>${k}</button>`).join('')}</div>
@@ -1511,7 +1511,7 @@ document.addEventListener('keydown',e=>{
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();P.install=e});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // a new version of the register: checked every 3 minutes; it reloads by itself when nobody is in the middle of a sale
-const BUILD='2026-12-13-orders';
+const BUILD='2026-12-15-brand';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!(P.cart&&P.cart.lines&&P.cart.lines.length)&&P.view!=='pay'&&!$('#modalRoot').innerHTML&&!$('#blockRoot').innerHTML&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
