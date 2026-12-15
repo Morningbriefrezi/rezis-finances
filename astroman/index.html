@@ -1588,6 +1588,18 @@ body.titled .topbar .monthdial{opacity:1;transform:none;pointer-events:auto}
 }
 @media(prefers-reduced-transparency:reduce){.mgDash .mgHeader,.topbar,#tabbar,#moreInner{background:var(--mgPanel);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
+
+/* Expense breakdown first; filters and actions remain available below. */
+#main.marsPage .mgExpenseSummary{margin:0 0 8px;padding:11px 13px;gap:7px 12px}
+#main.marsPage .mgExpenseSummary .esplit{gap:4px 9px;margin:0}
+#main.marsPage .mgExpenseFilters{gap:6px;margin-bottom:7px}
+#main.marsPage .mgExpenseActions .actions{gap:6px}
+@media(max-width:860px){
+ #main.marsPage .mgExpenseFilters{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}
+ #main.marsPage .mgExpenseFilters .seg{width:auto;flex:0 0 auto}
+ #main.marsPage .mgExpenseFilters .input{width:auto;min-width:0;flex:1 1 115px}
+ #main.marsPage .mgExpenseActions .actions .btn{width:auto;min-height:34px;padding-inline:10px;font-size:12px}
+}
 </style>
 
 <div class="app">
@@ -2173,30 +2185,7 @@ function improveView(main){
  const translate=el=>{for(const x of el.childNodes){if(x.nodeType!==3)continue;const val=x.textContent.trim();if(Object.hasOwn(captionsKA,val))x.textContent=x.textContent.replace(val,captionsKA[val])}};
  main.querySelectorAll('.kpi .lbl,.pagehead h1,.pagehead .actions button,.seg button,.tabs button,.pills button,.eg-h>span,th,h2,.sl>span,.sl summary>span,.esplit>span,.esum>div>span,.sech>h2,.catgroup,.stmt .sl>b').forEach(translate);
  if(v==='pl')main.querySelectorAll('table.pl td:first-child').forEach(translate);
- if(v==='owner')return;
- let summary='',jump='',label='';
- const m=S.month,month=kaM(m)+' '+m.slice(0,4);
- const bar=(s,to,l)=>{summary=s;jump=to;label=l};
- if(v==='overview'){
- const b=ownerReport(S.cfg.ownerAudit);
- const days=metrics(m).rows.map(r=>r.d).filter(Boolean).sort();
- bar(month+' · '+(days.length?'ბოლო გაყიდვა '+days.at(-1):'გაყიდვები ჯერ არ ჩანს'), 'owner',b?'რეზი '+ownerMoney(ownerSum(b.rows).net)+' · '+b.end+'-მდე':'რეზის მოძრაობა');
- }
- if(v==='sales'){const M=metrics(m);const s=p=>M.rows.filter(x=>x.pay===p).reduce((a,x)=>a+(+x.a||0),0);bar(month+' · ნაღდი '+gel(s('cash'))+' · პირადზე '+gel(s('personal'))+' · გადარიცხვის მოლოდინში '+gel(s('pending')),'orders','შეკვეთები')}
- if(v==='orders'){const orders=monthOrders(m).filter(o=>o.status!=='void');const open=orders.filter(unpaid);bar(month+' · გადაუხდელია '+open.length+' შეკვეთა · '+gel(open.reduce((s,r)=>s+(+r.total||0),0))+' შეკვეთების სრული ღირებულება','sales','გაყიდვები')}
- if(v==='expenses'){const ms=S.filters.all?rangeMonths():[m],A=aggregate(ms.map(metrics));bar((S.filters.all?rangeLabel():month)+' · საოპერაციო და გადასახადები '+gel(A.opex+A.tax)+' · მარაგზე გადახდილი '+gel(A.stock)+' · რეზის გატანა გამორიცხულია','owner','რეზის მოძრაობა')}
- if(v==='pl'){const A=aggregate((!S.plMode||S.plMode==='month'?[m]:rangeMonths()).map(metrics));bar('მოგება '+(A.missing?'დასაზუსტებელია':gel(A.net))+' · ფულის სავარაუდო ცვლილება '+gel(A.cash)+' · შესყიდვები '+gel(A.stock),'owner','რეზის მოძრაობა')}
- if(v==='bank')bar('შეამოწმე ვალუტა და დუბლიკატები. რეზის პირადი მოძრაობა და პროექტის დაფინანსება ცალკე აღირიცხება.','owner','რეზის მოძრაობა');
- if(v==='loan'){const L=loanInfo();if(L)bar('აწარმოე საქართველოში · დარჩენილი ძირი '+gel(L.owed,2)+' · პროექტის თანხა რეესტრით '+gel(L.left,2),'pl','მოგება და ზარალი')}
- if(v==='imports'){let ships=shipList().filter(s=>!s.personal&&shipSt(s)!=='arrived');bar('მიმდინარე გადაზიდვები '+ships.length+' · მიღებულია და მარაგში შესატანია '+arrivedToStock().length,'products','მარაგი')}
- if(v==='products'||v==='tools'||v==='count'){const all=wcItems(),neg=all.filter(x=>catLive(x)<0).length,missing=all.filter(x=>(catLive(x)>0||whPos(x)>0)&&!(+x.cost>0)).length;
- bar('მიმდინარე მარაგი · უარყოფითი ნაშთი '+neg+' · თვითღირებულების გარეშე '+missing+' · ბოლო აღწერა '+(lastCountDate()||'—'),v==='count'?'products':'count',v==='count'?'პროდუქცია':'აღწერა')}
- if(v==='store')bar('გაყიდვებისა და გაუქმებული ჩეკების შესამოწმებლად აირჩიე თარიღი.','orders','შეკვეთები');
- if(v==='optimo'){const d=opDocs();bar('მარაგის განახლება '+(d.stock?.at?.slice(0,10)||'—')+' · გაყიდვების ანგარიშები '+d.sales.length,'products','პროდუქცია')}
- if(v==='worth')bar('პირადი აქტივები · ბანკი და ნაღდი '+gel(nwInfo().cash)+' · ასტრომანის მოგებისგან ცალკე','owner','რეზის მოძრაობა');
- if(v==='settings')bar('ყოველთვიური წესები '+fixedList().length+' · 1 USD = '+gel(fx(),2)+' · შეამოწმე ანგარიშები და ავტომატური ხარჯები.','expenses','ხარჯები');
- if(v==='add')bar('რეზის შემოტანა და გატანა მხოლოდ ფულის მოძრაობას ცვლის. ხელფასი ცალკე ხარჯია.','owner','რეზის მოძრაობა');
- if(summary)h.insertAdjacentHTML('afterend',`<div class="quickline"><div class="quickfacts">${summary.split(" · ").map(text=>{const cut=text.match(/^(.*?)(\s+[+−-]?[\d,]+(?:\.\d+)?\s*₾)(.*)$/);return cut?`<span>${esc(cut[1])} <strong>${esc(cut[2].trim())}</strong>${esc(cut[3])}</span>`:`<span>${esc(text)}</span>`}).join("")}</div><button class="btn sm" data-go="${jump}">${esc(label)} →</button></div>`)
+
 }
 
 function styleMarsPages(main){
@@ -3009,10 +2998,10 @@ function vExpenses(){
   const stamp=t=>t.updatedAt||t.createdAt||t.date||'';
   const recent=list.filter(t=>!t.virtual).sort((a,b)=>stamp(b).localeCompare(stamp(a))).slice(0,8);
   const latest=recent.length?`<section class="eg"><div class="eg-h"><span>Latest entries</span><b>newest first · tap to edit</b></div><div class="recent">${recent.map(t=>`<div class="rrow"><button class="erow" data-edit="${t.id}" data-m="${t.month}"><span><span class="et">${esc(t.vendor||t.employee||catLabel(t.cat))}</span><small>${esc(t.date)} · ${esc(catLabel(t.cat))}${t.note?' · '+esc(t.note.slice(0,40)):''}</small></span><b class="num">${t.skipped?'skipped':gel(t.gel)}</b></button><button class="rdel" data-del="${t.id}" aria-label="Delete this entry">Delete</button></div>`).join('')}</div></section>`:'';
-  return loadingOr(`<div class="pagehead"><div><div class="eyebrow">${f.all?esc(rangeLabel()):kaM(S.month)+' · '+y}</div><h1>Expenses</h1></div><div class="actions"><button class="btn" data-go="bank">Import bank statement</button><button class="btn" data-go="add">+ Expense</button></div></div>
-   <div class="toolbar"><div class="seg" role="group" aria-label="Period"><button data-act="expMode" data-v="0" aria-pressed="${!f.all}">${mShort(S.month)}</button><button data-act="expMode" data-v="1" aria-pressed="${f.all}">Period</button></div><input class="input grow" id="xQ" placeholder="Search…" value="${esc(f.q)}"></div>
+  return loadingOr(`<div class="esum mgExpenseSummary"><div><span>ჯამური გასავალი</span><b class="num">${cu(total)}<small> ₾</small></b></div><div class="esplit">${spendG.map(g=>`<span><i style="background:${g==='goods'?'var(--s2)':g==='tax'?'var(--bad)':'var(--s1)'}"></i>${titles[g]} <b class="num">${fmt(gTot(g))}</b></span>`).join('')}</div></div>
+   <div class="toolbar mgExpenseFilters"><div class="seg" role="group" aria-label="Period"><button data-act="expMode" data-v="0" aria-pressed="${!f.all}">${mShort(S.month)}</button><button data-act="expMode" data-v="1" aria-pressed="${f.all}">Period</button></div><input class="input grow" id="xQ" placeholder="ხარჯების ძებნა…" aria-label="ხარჯების ძებნა" value="${esc(f.q)}"></div>
    ${f.all?periodBar({noMonth:true}):''}
-   <div class="esum"><div><span>ჯამური გასავალი</span><b class="num">${cu(total)}<small> ₾</small></b></div><div class="esplit">${spendG.map(g=>`<span><i style="background:${g==='goods'?'var(--s2)':g==='tax'?'var(--bad)':'var(--s1)'}"></i>${titles[g]} <b class="num">${fmt(gTot(g))}</b></span>`).join('')}</div></div>
+<div class="pagehead mgExpenseActions"><div><div class="eyebrow">${f.all?esc(rangeLabel()):kaM(S.month)+' · '+y}</div><h1>Expenses</h1></div><div class="actions"><button class="btn" data-go="bank">Import bank statement</button><button class="btn" data-go="add">+ Expense</button></div></div>
    ${loanBox(months,f.all?'this period':mShort(S.month),true)}${latest}${groups||`<div class="panel empty"><b>No expenses ${f.q?'match':'yet'}</b>${f.q?'Try another search.':'Import a bank statement or add one by hand.'}</div>`}
    <p class="hint" style="margin-top:12px">Tap a category to see its payments, then tap a payment to change it.</p>`);
 }
