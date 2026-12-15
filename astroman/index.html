@@ -1269,6 +1269,88 @@ nav.menu button{font-size:13px;line-height:1.45;min-height:34px}nav.menu .grp{le
 #main .tablewrap{scrollbar-width:thin;scrollbar-color:var(--brand) var(--surface-2)}
 #main .pl td:first-child,#main .pl th:first-child{max-width:245px;white-space:normal}
 @media(max-width:860px){.ownerHero{grid-template-columns:1fr;gap:14px}#main .pl td:first-child,#main .pl th:first-child{min-width:133px;max-width:145px;overflow-wrap:anywhere}#moreInner button{white-space:normal;line-height:1.4;min-width:0;font-size:11px;overflow-wrap:anywhere}.quickline{gap:8px;padding:9px 11px}.quickline .btn{width:100%}#main .kpi .lbl{font-size:11px}#main .kpi .delta{font-size:11px}#tabbar button span:not(.plus){font-size:10px;letter-spacing:0}}
+
+/* Shared Mars reading layer: UI only */
+:root{--mars-violet:#b99af6;--mars-rule:color-mix(in srgb,var(--line) 75%,var(--brand))}
+#main .panel,#main .tablewrap,#main .kpi,#main .ownerHero{border-radius:16px}
+#main .kpi{min-width:0;border-color:var(--mars-rule)}
+#main .kpi .val{font-size:clamp(20px,3vw,32px);line-height:1.24;white-space:normal;overflow-wrap:anywhere}
+#main .num,.marsBig,.marsValue{font-variant-numeric:tabular-nums lining-nums}
+#main .pagehead h1{font-size:clamp(24px,4vw,34px);font-weight:740}
+#main .pagehead .eyebrow{opacity:.85;letter-spacing:.02em}
+#main .tablewrap th{background:var(--surface-2);color:var(--ink-2)}
+#main .tablewrap tbody tr:nth-child(even):not(.dayh) td{background-color:color-mix(in srgb,var(--surface) 95%,var(--brand))}
+#main .tabs button,#main .pills button{min-height:37px}
+#main .quickline{align-items:center;gap:9px;background:var(--surface);border-color:var(--mars-rule)}
+#main .quickline .quickfacts{display:flex;flex:1 1 230px;flex-wrap:wrap;gap:6px}
+#main .quickline .quickfacts span{flex:0 1 auto;background:var(--surface-2);border-radius:8px;padding:4px 8px}
+#main .quickline .quickfacts strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.marsDash .marsCard{container-type:inline-size;background:#181c30;border-color:#333953}
+.marsDash .marsHero{display:block;background:linear-gradient(120deg,#262445,#1a1d32 72%);border-color:#665491}
+.marsDash .marsCard h1,.marsDash .marsCard h2{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.marsDash .marsCard h1{font-size:clamp(19px,5cqi,25px)}
+.marsDash .marsCard h2{font-size:clamp(16px,4.5cqi,20px)}
+.marsDash .marsCard small{color:#c7cbe0}
+.marsDash .marsBig,.marsDash .marsValue{white-space:normal;overflow-wrap:anywhere;font-weight:760;line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px}
+.marsDash .marsBig{font-size:clamp(37px,11cqi,72px)}
+.marsDash .marsValue{font-size:clamp(25px,8cqi,44px)}
+.marsDash .marsProfit .marsValue{font-size:clamp(23px,7cqi,37px)}
+.marsDash .marsMonthly{display:block}
+.marsDash .marsDuo{align-items:stretch}.marsDash .marsDuo .marsCard{height:auto}
+.marsVs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.marsVs>div{background:#0d102552;border:1px solid #ffffff16;border-radius:12px;padding:9px 11px;min-width:0}
+.marsVs small,.marsMonthPrev small{display:block;line-height:1.35}
+.marsVs b,.marsMonthPrev b{display:block;color:#fff;margin-top:3px;overflow-wrap:anywhere;font-size:clamp(15px,4.8cqi,22px)}
+.marsDash .marsBadge{font-size:11px;padding:3px 7px;margin:6px 0 0}
+.marsDash .marsBadge.na{background:#14172b;border-color:#ffffff28;color:#c7cbe0}
+.marsMonthPrev{margin-top:12px}
+.marsGoal{margin-top:12px;color:#d6d4ee;font-size:12px}
+.marsGoalLine{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.marsGoalTrack{height:8px;border-radius:10px;background:#373d53;overflow:hidden}
+.marsGoalTrack i{height:100%;display:block;border-radius:10px;background:#b897f4}
+.marsDash .marsControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.marsDash .marsMonth{min-width:0;gap:3px;border-radius:13px;padding:3px 5px}
+.marsDash .marsMonth button{min-width:35px;padding:2px 5px}
+.marsDash .marsMonth label{font-size:14px;gap:6px;min-width:0}
+.marsDash .marsMonth label:focus-within{outline:2px solid var(--mars-violet);outline-offset:3px;border-radius:5px}
+.marsDash .marsMonth .marsDatePicker{position:static;inset:auto;opacity:1;flex:1 1 auto;width:0;min-width:0;color-scheme:dark;color:#eef0fc;background:transparent;border:0;font:inherit;font-size:14px}
+.marsDash .marsSectionHead{justify-content:space-between;margin-bottom:12px}
+.marsDash .marsSectionHead h2{margin:0;flex:1 1 160px}
+.marsDash .marsOrderDateLabel{display:flex;align-items:center;gap:6px;color:#c7cbe0;font-size:12px}
+.marsDash .marsOrderStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.marsStat{min-width:0;color:#f2edff;background:#232943;border:1px solid #3a4264;border-radius:11px;padding:9px;display:block}
+.marsStat strong{font-size:clamp(19px,6cqi,31px);display:block}
+.marsStat small{margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+.marsStat.late{border-color:#a15271;background:#51284465}.marsStat.pack{border-color:#886b3c;background:#44351c75}
+.marsDash .marsOrder{align-items:start;border:1px solid #343b58;background:#202640;border-radius:11px;margin:6px 0;padding:10px;gap:8px}
+.marsDash .marsOrder.late{border-inline-start:4px solid #fd8bad}.marsDash .marsOrder.pack{border-inline-start:4px solid #e3b863}
+.marsDash .marsOrder:hover,.marsDash .marsOrder:focus-visible{background:#2c3353}
+.marsDash .marsOrder b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.marsDash .marsOrder small{white-space:normal;overflow-wrap:anywhere;line-height:1.4;margin-top:3px}
+.marsDash .marsOrder>span:last-child{max-width:44%;flex:0 1 auto}
+.marsOrderMeta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;margin-top:5px}
+.marsOrderTag{display:inline-flex;font-size:10px;line-height:1.25;border-radius:6px;padding:3px 5px;color:#eeeaff;background:#3a4164;overflow-wrap:anywhere}
+.marsOrderTag.late{color:#ffe2eb;background:#633048}.marsOrderTag.due{color:#ffe6b0;background:#554423}
+.marsDash .marsLinkRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:10px}
+.marsDash .marsModes{justify-content:space-around;flex:0 1 auto;border-radius:12px}
+.marsDash .marsModes button{padding:6px 10px}
+.marsFinance b{white-space:normal;flex-shrink:0;text-align:end}
+#main .oopen .oo{border-radius:12px;padding:9px 12px}
+#main .oopen .oo.late{border-inline-start:4px solid var(--bad)}
+#main .oopen .oo .mn b{font-size:17px}
+#main .oopen .oo small{color:var(--ink-2)}
+#main .ordlist .ordt .r b{font-size:15px}
+@media(max-width:480px){
+ .marsDash .marsControls{grid-template-columns:1fr 1fr}
+ .marsDash .marsMonth label svg{display:none}
+ .marsDash .marsMonth label,.marsDatePicker{font-size:12px}
+ .marsDash .marsMonth button{min-width:26px}
+ .marsDash .marsDuo{grid-template-columns:1fr;gap:0}
+ .marsDash .marsOrderStats{gap:5px}
+ .marsStat{padding:7px 5px}
+ #main .oopen .oo{padding:8px;gap:5px}
+}
+
 </style>
 
 <div class="app">
@@ -1877,7 +1959,7 @@ function improveView(main){
  if(v==='worth')bar('პირადი აქტივები · ბანკი და ნაღდი '+gel(nwInfo().cash)+' · ასტრომანის მოგებისგან ცალკე','owner','რეზის მოძრაობა');
  if(v==='settings')bar('ყოველთვიური წესები '+fixedList().length+' · 1 USD = '+gel(fx(),2)+' · შეამოწმე ანგარიშები და ავტომატური ხარჯები.','expenses','ხარჯები');
  if(v==='add')bar('რეზის შემოტანა და გატანა მხოლოდ ფულის მოძრაობას ცვლის. ხელფასი ცალკე ხარჯია.','owner','რეზის მოძრაობა');
- if(summary)h.insertAdjacentHTML('afterend',`<div class="quickline"><span>${esc(summary)}</span><button class="btn sm" data-go="${jump}">${esc(label)} →</button></div>`)
+ if(summary)h.insertAdjacentHTML('afterend',`<div class="quickline"><div class="quickfacts">${summary.split(" · ").map(text=>{const cut=text.match(/^(.*?)(\s+[+−-]?[\d,]+(?:\.\d+)?\s*₾)(.*)$/);return cut?`<span>${esc(cut[1])} <strong>${esc(cut[2].trim())}</strong>${esc(cut[3])}</span>`:`<span>${esc(text)}</span>`}).join("")}</div><button class="btn sm" data-go="${jump}">${esc(label)} →</button></div>`)
 }
 
 function renderShell(){
@@ -2009,67 +2091,107 @@ function deeper(){
   return `<div class="sech"><h2>Go deeper</h2></div><div class="deep">${C.map(([k,t,s,ic])=>`<button class="dcard" data-act="deeper" data-k="${k}" title="${s}"><span class="dic">${svg(ic,18)}</span><span class="dt"><b>${t}</b><small>${s}</small></span><span class="dgo">→</span></button>`).join('')}</div>`;
 }
 let marsMode='day',marsDate='',marsOrderDate='';
-const marsDelta=(a,b)=>b>0?((a-b)/b*100):null;
-const marsBadge=(a,b)=>{const p=marsDelta(a,b);return '<span class="marsBadge '+(p!=null&&p<0?'down':'')+'">'+(p==null?'—':(p>=0?'▲ +':'▼ ')+fmt(p)+'%')+'</span>'};
+
+const marsMoney=(n)=>n==null||!Number.isFinite(+n)?'—':gel(+n,Math.abs(+n%1)>.00001?2:0);
+const marsBadge=(a,b)=>{
+ const p=b>0?Math.round((a-b)/b*100):null;
+ if(p==null)return '';
+ return '<span class="marsBadge '+(p<0?'down':p===0?'na':'')+'">'+(p===0?'0%':p>0?'↑ +'+fmt(p)+'%':'↓ '+fmt(p)+'%')+'</span>';
+};
 function marsModel(){
- const m=S.month,M=metrics(m),P=metrics(addMonth(m,-1)),d=marsDate&&marsDate.startsWith(m)?marsDate:m===thisMonth()?today():m+'-'+String(daysIn(m)).padStart(2,'0');
- const prev=addDay(d,-1),lastM=addMonth(m,-1),same=lastM+'-'+String(Math.min(+d.slice(-2),daysIn(lastM))).padStart(2,'0');
- const sum=(m,to)=>metrics(m).rows.filter(r=>r.d<=to).reduce((s,r)=>s+(+r.a||0),0);
- const yr=m.slice(0,4)+'-01',year=aggregate(monthsBetween(yr,m).map(metrics));
- const from=marsMode==='day'?d:marsMode==='month'?m: m.slice(0,4);
+ const m=S.month,M=metrics(m),pm=addMonth(m,-1),P=metrics(pm);
+ const d=marsDate&&marsDate.startsWith(m)?marsDate:m===thisMonth()?today():m+'-'+String(daysIn(m)).padStart(2,'0');
+ const prev=addDay(d,-1),same=pm+'-'+String(Math.min(+d.slice(-2),daysIn(pm))).padStart(2,'0');
  const trend=Array.from({length:marsMode==='day'?7:marsMode==='month'?daysIn(m):12},(_,i)=>{
- const key=marsMode==='day'?addDay(d,i-6):marsMode==='month'?m+'-'+String(i+1).padStart(2,'0'):m.slice(0,4)+'-'+String(i+1).padStart(2,'0');
- return {label:key,v:marsMode==='year'?metrics(key).sales:dayOf(key).a}
- });
+   const key=marsMode==='day'?addDay(d,i-6):marsMode==='month'?m+'-'+String(i+1).padStart(2,'0'):m.slice(0,4)+'-'+String(i+1).padStart(2,'0');
+   return {label:key,v:marsMode==='year'?metrics(key).sales:dayOf(key).a};
+ }).filter(r=>r.label<=(marsMode==='year'?thisMonth():today()));
  const orders=[...S.pos.values()].filter(o=>o&&o.status!=='void'&&o.lines&&(unpaid(o)||openDl(o)));
- const packed=o=>o.dl&&['ready','out','done'].includes(o.dl.st);
- const late=o=>o.dl?.st!=='done'&&Date.parse(o.day||String(o.at||'').slice(0,10))<Date.parse(addDay(today(),-2));
- const hot=orders.filter(o=>unpaid(o)||!packed(o)).sort((a,b)=>Number(late(b))-Number(late(a))||String(a.day||'').localeCompare(String(b.day||'')));
- const rest=orders.filter(o=>!hot.includes(o));
- return {m,M,P,d,prev,same,day:dayOf(d),yesterday:dayOf(prev),last:dayOf(same),sum,year,trend,orders,hot,rest,packed,late,from};
+ const packed=o=>['ready','out','done'].includes(o.dl?.st);
+ const orderDay=o=>o.day||String(o.at||'').slice(0,10);
+ const late=o=>openDl(o)&&orderDay(o)&&orderDay(o)<addDay(today(),-2);
+ const hot=orders.filter(o=>late(o)||unpaid(o)||!packed(o)).sort((a,b)=>Number(!!late(b))-Number(!!late(a))||orderDay(a).localeCompare(orderDay(b)));
+ const rest=orders.filter(o=>!hot.includes(o)).sort((a,b)=>orderDay(b).localeCompare(orderDay(a)));
+ return {m,pm,M,P,d,prev,same,day:dayOf(d),yesterday:dayOf(prev),last:dayOf(same),trend,orders,hot,rest,packed,late,orderDay};
 }
-function marsOrderRows(rows){
- if(!rows.length)return '<div class="marsEmpty">ამ ფილტრით შეკვეთები არ არის</div>';
- return rows.map(o=>{const c=custOf(o)||{};return '<button class="marsOrder" data-act="or_open" data-id="'+esc(o.id)+'"><span><b>'+esc(c.name||'მაღაზია')+'</b><small>'+esc(o.day||'')+' · '+esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))+'</small></span><span><b>'+gel(o.total)+'</b><small>'+ (unpaid(o)?'გადასახდელი':'გადახდილია')+' · '+esc(({new:'შესაფუთი',ready:'შეფუთული',out:'კურიერთან',done:'დასრულებული'})[o.dl?.st]||'შესამოწმებელი')+'</small></span></button>'}).join('')
+function marsOrderRows(rows,X){
+ if(!rows.length)return '<div class="marsEmpty">შეკვეთები არ არის</div>';
+ return rows.map(o=>{
+   const c=custOf(o)||{},late=X.late(o),pack=!X.packed(o),due=unpaid(o);
+   const status=({new:'შესაფუთი',ready:'შეფუთული',out:'კურიერთან',done:'დასრულებული'})[o.dl?.st];
+   const tags=[...(late?[['late','2 დღეზე ძველი']]:[]),...(status?[['',status]]:[]),...(due?[['due','გადასახდელი']]:[])];
+   return `<button class="marsOrder ${late?'late':pack?'pack':''}" data-act="or_open" data-id="${esc(o.id)}">
+    <span><b>${esc(c.name||'მაღაზია')}</b><small>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small><small>${esc(X.orderDay(o))}</small></span>
+    <span><b class="num">${marsMoney(o.total)}</b><span class="marsOrderMeta">${tags.map(([cls,label])=>`<span class="marsOrderTag ${cls}">${label}</span>`).join('')}</span></span></button>`;
+ }).join('');
 }
+
 function marsChart(rows){
  const max=Math.max(1,...rows.map(r=>r.v)),n=rows.length;
- const pts=rows.map((r,i)=>[20+i*560/Math.max(1,n-1),170-r.v/max*135]);
- return '<svg viewBox="0 0 600 205" role="img" aria-label="გაყიდვების დინამიკა"><defs><linearGradient id="marsArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ad7eff" stop-opacity=".4"/><stop offset="1" stop-color="#ad7eff" stop-opacity="0"/></linearGradient></defs>'+[35,80,125,170].map(y=>'<path d="M20 '+y+'H580" stroke="currentColor" opacity=".1"/>').join('')+'<path d="M'+pts.map(p=>p.join(',')).join(' L')+' L580,170 L20,170Z" fill="url(#marsArea)"/><path d="M'+pts.map(p=>p.join(',')).join(' L')+'" fill="none" stroke="#b48bff" stroke-width="3"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#d2b7ff"><title>'+rows[i].label+' · '+gel(rows[i].v)+'</title></circle>').join('')+'<text x="20" y="199" fill="currentColor" font-size="12">'+rows[0].label+'</text><text x="580" y="199" text-anchor="end" fill="currentColor" font-size="12">'+rows.at(-1).label+'</text></svg>'
+ const lo=Math.min(0,...rows.map(r=>r.v)),span=max-lo;
+ const pts=rows.map((r,i)=>[n===1?300:20+i*560/(n-1),170-(r.v-lo)/span*135]);
+ return '<svg viewBox="0 0 600 205" role="img" aria-label="გაყიდვების დინამიკა"><defs><linearGradient id="marsArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ad7eff" stop-opacity=".4"/><stop offset="1" stop-color="#ad7eff" stop-opacity="0"/></linearGradient></defs>'+[35,80,125,170].map(y=>'<path d="M20 '+y+'H580" stroke="currentColor" opacity=".1"/>').join('')+'<path d="M'+pts.map(p=>p.join(',')).join(' L')+' L'+pts.at(-1)[0]+',170 L'+pts[0][0]+',170Z" fill="url(#marsArea)"/><path d="M'+pts.map(p=>p.join(',')).join(' L')+'" fill="none" stroke="#b48bff" stroke-width="3"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#d2b7ff"><title>'+rows[i].label+' · '+gel(rows[i].v)+'</title></circle>').join('')+'<text x="20" y="199" fill="currentColor" font-size="12">'+rows[0].label+'</text><text x="580" y="199" text-anchor="end" fill="currentColor" font-size="12">'+rows.at(-1).label+'</text></svg>'
 }
+
 function vOverview(){
- const X=marsModel(),{m,M,P,d}=X,b=ownerReport(S.cfg.ownerAudit),owner=b?ownerSum(b.rows).net:null;
- const yr=+m.slice(0,4),prior=aggregate(monthsBetween((yr-1)+'-01',(yr-1)+'-'+m.slice(5)).map(metrics));
- const lead=marsMode==='day'?X.day.a:marsMode==='month'?M.sales:X.year.sales;
- const leadPrev=marsMode==='day'?X.yesterday.a:marsMode==='month'?P.sales:prior.sales;
- const leadName=marsMode==='day'?'დღიური გაყიდვები':marsMode==='month'?'თვიური გაყიდვები':'წლიური გაყიდვები';
- const progress=Math.min(100,Math.round(M.sales/(DAY_TARGET*daysIn(m))*100));
- const current=m===thisMonth(),prevTo=addMonth(m,-1)+'-'+String(Math.min(current?+today().slice(-2):daysIn(m),daysIn(addMonth(m,-1)))).padStart(2,'0');
- const scope=X.orders.filter(o=>!marsOrderDate||(o.day||String(o.at||'').slice(0,10))===marsOrderDate);
- const hots=X.hot.filter(o=>scope.includes(o)),rests=X.rest.filter(o=>scope.includes(o));
- return loadingOr('<section class="marsDash">'+
- '<div class="marsTop"><a class="marsLogo" href="#overview" aria-label="ASTROMAN"><img src="brand/mark-light-160.png" alt=""/><b>ASTROMAN</b></a><div class="marsTopActions"><button data-mars="search" aria-label="ძებნა">'+svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',21)+'</button><button data-mars="alerts" aria-label="შეტყობინებები">'+svg('M6 8a6 6 0 0 1 12 0v6l2 3H4l2-3V8M10 21h4',21)+(X.hot.length?'<i></i>':'')+'</button><button data-go="owner" aria-label="რეზის პროფილი">R</button></div></div>'+
- '<div class="marsControls"><div class="marsMonth"><button data-mars="prevMonth" aria-label="წინა თვე">‹</button><label>'+svg('M4 5h16v16H4zM8 2v6M16 2v6M4 11h16',19)+'<span>'+kaM(m)+' '+yr+'</span><input type="month" id="marsMonth" aria-label="აირჩიე თვე" value="'+m+'"></label><button data-mars="nextMonth" aria-label="შემდეგი თვე" '+(m>=thisMonth()?'disabled':'')+'>›</button></div><div class="marsModes">'+[['day','დღე'],['month','თვე'],['year','წელი']].map(([k,t])=>'<button data-mars-mode="'+k+'" aria-pressed="'+(marsMode===k)+'">'+t+'</button>').join('')+'</div></div>'+
- '<div class="marsCompare"><div><button data-mars="prevDay" aria-label="წინა დღე">‹</button><input id="marsDate" type="date" aria-label="აირჩიე დღე" value="'+d+'" max="'+today()+'"><button data-mars="nextDay" aria-label="შემდეგი დღე" '+(d>=today()?'disabled':'')+'>›</button></div><span>გუშინ '+marsBadge(X.day.a,X.yesterday.a)+'</span><span>წინა თვის იგივე დღე '+marsBadge(X.day.a,X.last.a)+'</span></div>'+
- '<article class="marsHero marsCard"><div><h1>'+svg(IC.orders,27)+' '+leadName+'</h1><div class="marsBig">'+gel(lead)+'</div><div>'+marsBadge(lead,leadPrev)+' <small>'+(marsMode==='day'?'წინა დღესთან შედარებით':marsMode==='month'?'წინა სრულ თვესთან შედარებით':'წინა წლის შესაბამის პერიოდთან')+'</small></div></div><div class="marsHeroAside"><div><small>'+(marsMode==='day'?'გუშინ · '+X.prev:'წინა პერიოდი')+'</small><b>'+gel(leadPrev)+'</b></div><div><small>წინა თვის იგივე დღე · '+X.same+'</small><b>'+gel(X.last.a)+'</b></div><div class="marsMini">'+X.trend.slice(-7).map(r=>'<i style="height:'+Math.max(8,Math.round(r.v/Math.max(1,...X.trend.map(x=>x.v))*100))+'%"></i>').join('')+'</div></div></article>'+
- '<div class="marsDuo"><article class="marsCard marsMonthly"><div class="marsRing" style="--progress:'+progress+'%"><span><b>'+progress+'%</b><small>თვის გეგმა</small></span></div><div><h2>'+svg(IC.products,21)+' თვიური გაყიდვები</h2><div class="marsValue">'+gel(M.sales)+'</div>'+marsBadge(M.sales,X.sum(addMonth(m,-1),prevTo))+'<small>წინა თვის შესაბამის პერიოდთან</small><p>გეგმა '+gel(DAY_TARGET*daysIn(m))+'</p></div></article><article class="marsCard"><h2>'+svg(IC.sales,21)+' საოპერაციო მოგება</h2><div class="marsValue">'+(M.missing?'—':gel(M.operating))+'</div>'+(M.missing?'<small>შეავსე თვითღირებულება</small>':marsBadge(M.operating,P.operating)+'<small>წინა სრულ თვესთან შედარებით</small>')+'<p class="marsFoot">გადასახადებამდე'+(M.est?' · თვითღირებულება შეფასებით':'')+' · თვის აღრიცხული ხარჯებით</p></article></div>'+
- '<article class="marsCard" id="marsCurrent"><div class="marsSectionHead"><h2>'+svg(IC.orders,24)+' მიმდინარე შეკვეთები</h2><input type="date" id="marsOrderDate" value="'+marsOrderDate+'" aria-label="შეკვეთების თარიღი"><button class="btn sm" data-mars="clearOrders">ყველა თარიღი</button></div><div class="marsOrderStats"><strong>'+scope.length+'<small>აქტიური შეკვეთა</small></strong><div><span class="marsPill danger">ვადაგადასული <b>'+scope.filter(X.late).length+'</b></span><span class="marsPill">შესაფუთი <b>'+scope.filter(o=>!X.packed(o)).length+'</b></span></div><a href="#marsPacked">შეფუთული<br>შეკვეთები ქვემოთ ↓</a></div><div class="marsOrderList">'+marsOrderRows(hots.slice(0,8))+'</div>'+(hots.length>8?'<button class="btn sm" data-go="orders">ყველა '+hots.length+' შეკვეთა →</button>':'')+'</article>'+
- '<div class="marsDuo marsBottom"><article class="marsCard"><h2>გაყიდვების დინამიკა</h2>'+marsChart(X.trend)+'<p class="marsFoot">ბოლო წერტილი · '+gel(X.trend.at(-1).v)+' · '+X.trend.at(-1).label+'</p></article><article class="marsCard"><h2>ფინანსური მიმოხილვა</h2>'+[
- ['products','მარაგის შესყიდვა',gel(M.stock)],
- ['pl','გაყიდულის თვითღირებულება',M.missing?'—':gel(M.cogs)+(M.est?' ≈':'')],
- ['pl','ფულის სავარაუდო ცვლილება',gel(M.cash)],
- ['owner','რეზი · საბანკო სხვაობა',owner==null?'—':ownerMoney(owner)]
- ].map(([page,name,v])=>'<button class="marsFinance" data-go="'+page+'"><span>'+name+(page==='owner'&&b?'<small>'+b.end+'-მდე</small>':'')+'</span><b>'+v+' ›</b></button>').join('')+'</article></div>'+
- '<article class="marsCard" id="marsPacked"><div class="marsSectionHead"><h2>შეფუთული და კურიერთან</h2><span>'+rests.length+' შეკვეთა</span></div>'+marsOrderRows(rests.slice(0,12))+'<button class="btn sm" data-go="orders">ყველა შეკვეთა →</button></article>'+
- '<p class="marsFoot">შეფუთული გადაუხდელი შეკვეთაც ზედა სიაში ჩანს. ვადაგადასულად ითვლება ორ დღეზე ძველი დაუმთავრებელი მიწოდება.</p></section>')
+ const X=marsModel(),{m,pm,M,P,d}=X,b=ownerReport(S.cfg.ownerAudit),owner=b?ownerSum(b.rows).net:null;
+ const target=DAY_TARGET*daysIn(m);
+ const progress=Math.round(M.sales/target*100),fill=Math.max(0,Math.min(100,progress));
+ const hots=X.hot.filter(o=>!marsOrderDate||X.orderDay(o)===marsOrderDate);
+ const rests=X.rest.filter(o=>!marsOrderDate||X.orderDay(o)===marsOrderDate);
+ const scope=[...hots,...rests],late=scope.filter(X.late).length,pack=scope.filter(o=>!X.packed(o)&&openDl(o)).length;
+ const button=(action,label,text,disabled=false)=>`<button data-mars="${action}" aria-label="${label}" ${disabled?'disabled':''}>${text}</button>`;
+ const base=`<section class="marsDash">
+  <div class="marsTop"><a class="marsLogo" href="#overview" aria-label="ASTROMAN"><img src="brand/mark-light-160.png" alt=""/><b>ASTROMAN</b></a><div class="marsTopActions">
+   ${button('search','ძებნა',svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',21))}
+   ${button('alerts','შეტყობინებები',svg('M6 8a6 6 0 0 1 12 0v6l2 3H4l2-3V8M10 21h4',21)+(X.hot.length?'<i></i>':''))}
+   <button data-go="owner" aria-label="რეზის პროფილი">R</button>
+  </div></div>
+  <div class="marsControls">
+   <div class="marsMonth">${button('prevDay','წინა დღე','‹')}<input class="marsDatePicker" id="marsDate" type="date" aria-label="გაყიდვების დღე" value="${d}" max="${today()}">${button('nextDay','შემდეგი დღე','›',d>=today())}</div>
+   <div class="marsMonth">${button('prevMonth','წინა თვე','‹')}<label>${svg('M4 5h16v16H4zM8 2v6M16 2v6M4 11h16',16)}<span>${kaM(m)} ${m.slice(0,4)}</span><input type="month" id="marsMonth" aria-label="გაყიდვების თვე" value="${m}" max="${thisMonth()}"></label>${button('nextMonth','შემდეგი თვე','›',m>=thisMonth())}</div>
+  </div>
+  <article class="marsHero marsCard">
+   <h1>${d===today()?'დღევანდელი გაყიდვები':'დღიური გაყიდვები'}</h1><div class="marsBig num">${marsMoney(X.day.a)}</div>
+   <div class="marsVs"><div><small>წინა დღე · ${X.prev.slice(5)}</small><b class="num">${marsMoney(X.yesterday.a)}</b>${marsBadge(X.day.a,X.yesterday.a)}</div>
+   <div><small>წინა თვის იგივე დღე · ${X.same.slice(5)}</small><b class="num">${marsMoney(X.last.a)}</b></div></div>
+  </article>
+  <div class="marsDuo">
+   <article class="marsCard marsMonthly"><h2>თვიური გაყიდვები</h2><div class="marsValue num">${marsMoney(M.sales)}</div>
+    <div class="marsGoal"><div class="marsGoalLine"><span>გეგმა ${marsMoney(target)}</span><b>${progress}%</b></div><div class="marsGoalTrack" role="meter" aria-label="თვის გეგმა" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-valuetext="${progress}%"><i style="width:${fill}%"></i></div></div>
+    <div class="marsMonthPrev"><small>წინა სრული თვე · ${kaM(pm)}</small><b class="num">${marsMoney(P.sales)}</b></div>
+   </article>
+   <article class="marsCard marsProfit"><h2>საოპერაციო მოგება</h2><div class="marsValue num">${M.missing?'—':marsMoney(M.operating)}</div>
+    <small>${M.missing?'თვითღირებულება აკლია':'გადასახადებამდე'+(M.est?' · თვითღირებულება შეფასებით':'')}</small>
+    ${!M.missing&&!P.missing?`<div class="marsMonthPrev"><small>წინა სრული თვე · ${kaM(pm)}</small><b class="num">${marsMoney(P.operating)}</b></div>`:''}
+   </article>
+  </div>
+  <article class="marsCard" id="marsCurrent"><div class="marsSectionHead"><h2>მიმდინარე შეკვეთები</h2>
+   <label class="marsOrderDateLabel">თარიღი <input type="date" id="marsOrderDate" value="${marsOrderDate}" aria-label="შეკვეთების თარიღი"></label>${marsOrderDate?'<button class="btn sm" data-mars="clearOrders">ყველა თარიღი</button>':''}</div>
+   <div class="marsOrderStats"><div class="marsStat late"><strong class="num">${late}</strong><small>2 დღეზე ძველი</small></div><div class="marsStat pack"><strong class="num">${pack}</strong><small>შესაფუთი</small></div><div class="marsStat"><strong class="num">${scope.length}</strong><small>სულ აქტიური</small></div></div>
+   ${marsOrderRows(hots.slice(0,8),X)}
+   <div class="marsLinkRow"><button class="btn sm" data-go="orders">ყველა შეკვეთა →</button><button class="btn sm" data-mars="packed">შეფუთული (${rests.length}) ↓</button></div>
+  </article>
+  <div class="marsDuo marsBottom"><article class="marsCard"><div class="marsSectionHead"><h2>გაყიდვების დინამიკა</h2><div class="marsModes">
+   ${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([key,label])=>`<button data-mars-mode="${key}" aria-pressed="${marsMode===key}">${label}</button>`).join('')}</div></div>
+   ${X.trend.length?marsChart(X.trend):''}</article>
+   <article class="marsCard"><h2>ფინანსები</h2>${[
+     ['products','მარაგის შესყიდვა',marsMoney(M.stock)],['pl','თვითღირებულება',M.missing?'—':marsMoney(M.cogs)+(M.est?' ≈':'')],
+     ['pl','ფულის სავარაუდო ცვლილება',marsMoney(M.cash)],['owner','რეზის საბანკო სხვაობა',owner==null?'—':ownerMoney(owner)]
+   ].map(([page,name,value])=>`<button class="marsFinance" data-go="${page}"><span>${name}${page==='owner'&&b?'<small>'+esc(b.end)+'-მდე</small>':''}</span><b class="num">${value} ›</b></button>`).join('')}</article>
+  </div>
+  <article class="marsCard" id="marsPacked"><div class="marsSectionHead"><h2>შეფუთული და კურიერთან</h2><span>${rests.length}</span></div>${marsOrderRows(rests.slice(0,12),X)}</article>
+ </section>`;
+ return loadingOr(base);
 }
+
 function bindMars(){
  if(S.view!=='overview'||!$('#marsDate'))return;
  const X=marsModel();
  const changeDate=d=>{if(!d||d>today())return;marsDate=d;if(d.slice(0,7)!==S.month)setMonth(d.slice(0,7));else render()};
  document.querySelectorAll('[data-mars-mode]').forEach(b=>b.onclick=()=>{marsMode=b.dataset.marsMode;render()});
  $('#marsDate').onchange=e=>changeDate(e.target.value);
- $('#marsMonth').onchange=e=>{if(e.target.value){marsDate='';setMonth(e.target.value)}};
+ $('#marsMonth').onchange=e=>{if(e.target.value&&e.target.value<=thisMonth()){marsDate='';setMonth(e.target.value)}};
  $('#marsOrderDate').onchange=e=>{marsOrderDate=e.target.value;render()};
  document.querySelectorAll('[data-mars]').forEach(b=>b.onclick=()=>{
  const a=b.dataset.mars;if(a==='search')openSearch();
@@ -2077,6 +2199,7 @@ function bindMars(){
  if(a==='prevMonth'||a==='nextMonth'){marsDate='';setMonth(addMonth(S.month,a==='prevMonth'?-1:1))}
  if(a==='prevDay'||a==='nextDay')changeDate(addDay(X.d,a==='prevDay'?-1:1));
  if(a==='clearOrders'){marsOrderDate='';render()}
+ if(a==='packed')document.getElementById('marsPacked')?.scrollIntoView({behavior:'smooth'});
  })
 }
 
@@ -4793,7 +4916,7 @@ function vOrders(){
   const T=S.ord.tab;const m=S.month;
   const C=customers();const L=monthOrders(m);
   const tabs=[['list','Orders · '+fmt(L.filter(o=>o.status!=='void').length)],['new','+ New order'],['customers','Customers · '+fmt(C.M.size)],['pay','Payment check'],['import','Import from sheet']];
-  const head=`<div class="pagehead"><div><div class="eyebrow">${esc(mLabel(m))} · შეკვეთები</div><h1>Orders</h1><p>Every order in one place — shop, delivery, Wolt, Glovo and Extra.ge — with the customer's phone and address. Orders typed here show up on the register for the consultants.</p></div><div class="actions"><button class="btn primary" data-act="or_tab" data-v="new">+ New order</button></div></div>
+  const head=`<div class="pagehead"><div><div class="eyebrow">${esc(mLabel(m))} · შეკვეთები</div><h1>Orders</h1></div><div class="actions"><button class="btn primary" data-act="or_tab" data-v="new">+ New order</button></div></div>
   <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${T===k}" data-act="or_tab" data-v="${k}">${t}</button>`).join('')}</div>`;
   const body=T==='new'?ordNew():T==='customers'?ordCustomers():T==='pay'?ordPayCheck():T==='import'?ordImport():ordList(L);
   return loadingOr(head+body);
@@ -4804,13 +4927,14 @@ function openOnline(){
   if(!L.length)return `<div class="panel oopen none"><h2>Open online orders</h2><span class="muted small">None — every delivery is done.</span></div>`;
   const days=o=>(Date.now()-Date.parse(o.at))/864e5,age=o=>Math.max(0,Math.floor(days(o)));
   const late=L.filter(o=>days(o)>2).length;
+  L.sort((a,b)=>Number(days(b)>2)-Number(days(a)>2)||newestFirst(a,b));
   const row=o=>{const cu=custOf(o)||{},a=age(o),due=unpaid(o);
-    return `<button class="oo" data-act="or_open" data-id="${esc(o.id)}"><span class="st st-${esc(o.dl.st)}">${esc(stLbl(o,o.dl.st))}</span>
+    return `<button class="oo ${days(o)>2?'late':''}" data-act="or_open" data-id="${esc(o.id)}"><span class="st st-${esc(o.dl.st)}">${esc(stLbl(o,o.dl.st))}</span>
       <span class="ag num ${days(o)>2?'late':''}" title="${esc(dShort(o.day))}">${a?a+' d':'today'}</span>
       <span class="who"><b>${esc(cu.name||'—')}</b><small class="num">${esc(fmtPh(cu.phone))}</small></span>
       <span class="wh"><span>${o.dl.pick?'Picks up in store':esc(cu.addr||'')}</span><small>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span>
       <span class="mn num"><b>${gel(+o.total||0)}</b><small class="${due?'due':''}">${chChip(chOf(o))}${due?' to collect':''}</small></span></button>`};
-  return `<div class="panel oopen"><div class="oohd"><h2>Open online orders <span class="chip">${L.length}</span>${late?` <span class="chip bad">${late} older than 2 days</span>`:''}</h2></div><div class="oogrid">${L.map(row).join('')}</div></div>`;
+  return `<div class="panel oopen"><div class="oohd"><h2>Open online orders <span class="chip">${L.length}</span>${late?` <span class="chip bad">${late} · 2 დღეზე ძველი</span>`:''}</h2></div><div class="oogrid">${L.map(row).join('')}</div></div>`;
 }
 const newestFirst=(a,b)=>String(b.day||'').localeCompare(String(a.day||''))||String(b.at).localeCompare(String(a.at));
 function monthOrders(m){return [...S.pos.values()].filter(o=>o&&o.lines&&String(o.day||'').startsWith(m)).sort(newestFirst)}
