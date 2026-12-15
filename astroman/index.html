@@ -1351,6 +1351,94 @@ nav.menu button{font-size:13px;line-height:1.45;min-height:34px}nav.menu .grp{le
  #main .oopen .oo{padding:8px;gap:5px}
 }
 
+
+/* Compact overview and shared Mars page system */
+.marsDash{--marsPanel:#191d33;--marsEdge:#353c59;--marsSub:#c6cbe0;--marsAccent:#c5a4ff}
+.marsDash .marsTop{padding-block:12px 14px}
+.marsDash .marsLogo{font-size:22px;gap:8px}
+.marsDash .marsLogo img{width:35px;height:35px}
+.marsDash .marsTopActions button{height:36px;width:36px}
+.marsDash .marsControls{gap:8px;margin-bottom:9px}
+.marsDash .marsMonth{min-height:40px}
+.marsDash .marsCard{padding:14px;border-radius:14px;margin-bottom:11px}
+.marsDash .marsCard h1,.marsDash .marsCard h2{line-height:1.27;margin-bottom:6px}
+.marsDash .marsKpiGrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:11px}
+.marsDash .marsKpiGrid .marsCard{margin:0;padding:13px 14px}
+.marsDash .marsKpiGrid .marsDuo{display:contents}
+.marsDash .marsKpiGrid .marsBig{font-size:clamp(25px,11cqi,43px);margin:6px 0 8px}
+.marsDash .marsKpiGrid .marsValue{font-size:clamp(19px,9.5cqi,32px);margin:6px 0 7px}
+.marsDash .marsKpiGrid .marsProfit .marsValue{font-size:clamp(18px,8.5cqi,28px)}
+.marsDash .marsKpiGrid .marsVs{gap:6px;margin-top:6px}
+.marsDash .marsKpiGrid .marsVs>div{border-radius:8px;padding:5px 7px}
+.marsDash .marsKpiGrid .marsVs small,.marsDash .marsKpiGrid .marsMonthPrev small{font-size:11px;line-height:1.28}
+.marsDash .marsKpiGrid .marsVs b,.marsDash .marsKpiGrid .marsMonthPrev b{font-size:clamp(13px,4.5cqi,16px);margin-top:2px;letter-spacing:-.015em}
+.marsDash .marsKpiGrid .marsBadge{font-size:10px;padding:2px 5px;margin-top:3px}
+.marsDash .marsKpiGrid .marsMonthPrev{margin-top:8px}
+.marsDash .marsKpiGrid .marsGoal{margin-top:6px}
+.marsDash .marsKpiGrid .marsGoalLine{gap:2px 5px;font-size:11px;margin-bottom:3px}
+.marsDash .marsKpiGrid .marsGoalTrack{height:5px}
+.marsDash #marsCurrent .marsSectionHead{margin-bottom:8px}
+.marsDash .marsOrderStats{gap:6px;margin-bottom:7px}
+.marsDash .marsStat{padding:6px 8px;border-radius:9px}
+.marsDash .marsStat strong{font-size:clamp(19px,5cqi,26px)}
+.marsDash .marsStat small{font-size:11px}
+.marsDash .marsOrder{padding:8px;margin:5px 0}
+.marsDash .marsOrder b{font-size:13px}
+.marsDash .marsOrder small{font-size:11px;margin-top:2px}
+.marsDash .marsBottom{gap:10px}
+.marsDash .marsFinance{padding:10px 0}
+
+/* Same visual hierarchy on data pages; controls and tables remain in place. */
+#main.marsPage{--mp-surface:color-mix(in srgb,var(--surface) 93%,#8e61d6);--mp-dim:color-mix(in srgb,var(--surface-2) 93%,#8760c6);--mp-border:color-mix(in srgb,var(--line-2) 73%,#9b78d0);--mp-accent:var(--brand);--mp-radius:14px}
+[data-theme="dark"] #main.marsPage{--mp-surface:#171b2d;--mp-dim:#20253d;--mp-border:#383e59;--mp-accent:#c5a4ff}
+#main.marsPage .pagehead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:13px 15px;margin:0 0 10px;border:1px solid var(--mp-border);border-radius:var(--mp-radius);background:linear-gradient(125deg,var(--mp-dim),var(--mp-surface) 72%)}
+#main.marsPage .pagehead h1{display:flex;align-items:center;gap:9px;font-size:clamp(20px,3vw,29px);line-height:1.24;min-width:0;overflow-wrap:anywhere}
+#main.marsPage .marsPageIcon{display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:color-mix(in srgb,var(--mp-accent) 13%,var(--mp-surface));border:1px solid var(--mp-border);color:var(--mp-accent)}
+#main.marsPage .marsPageIcon svg{display:block}
+#main.marsPage .pagehead .eyebrow{margin:0 0 4px;font-size:11px;line-height:1.2;text-transform:none;color:var(--ink-2)}
+#main.marsPage .pagehead .actions{justify-content:flex-end;gap:6px}
+#main .marsPageHelp{margin-top:6px;color:var(--ink-2);font-size:12px}
+#main .marsPageHelp summary{width:fit-content;cursor:pointer;color:var(--mp-accent);font-size:11px;line-height:1.4}
+#main .marsPageHelp p{display:block;margin:5px 0 0;font-size:12px}
+#main.marsPage .panel,#main.marsPage .tablewrap,#main.marsPage .kpi,#main.marsPage .ownerHero{border-radius:var(--mp-radius);border-color:var(--mp-border)}
+#main.marsPage .panel:not(.empty),#main.marsPage .kpi{background-color:var(--mp-surface)}
+#main.marsPage .kpis{gap:8px}
+#main.marsPage .kpi{padding:10px 12px;background:linear-gradient(140deg,var(--mp-dim),var(--mp-surface) 75%);box-shadow:none;min-width:0}
+#main.marsPage .kpi .lbl{font-size:12px;line-height:1.25}
+#main.marsPage .kpi .val{line-height:1.16;font-size:clamp(20px,3vw,32px)}
+#main.marsPage .kpi .delta{line-height:1.25}
+#main.marsPage .quickline{padding:0;margin:0 0 10px;background:transparent;border:0;box-shadow:none}
+#main.marsPage .quickline .quickfacts{gap:6px}
+#main.marsPage .quickline .quickfacts span{background:var(--mp-surface);border:1px solid var(--mp-border);border-radius:8px;padding:4px 8px;line-height:1.35}
+#main.marsPage .quickline .quickfacts strong{color:var(--ink)}
+#main.marsPage .tablewrap th{background:var(--mp-dim);color:var(--ink)}
+#main.marsPage .tablewrap td{padding-block:8px;border-color:var(--line)}
+#main.marsPage .tabs{margin-bottom:10px}
+#main.marsPage :is(.seg,.tabs,.pills) button:is([aria-pressed=true],[aria-selected=true]){box-shadow:inset 0 -2px var(--mp-accent)}
+#main.marsPage :is(.panel h2,.sech h2){font-size:clamp(15px,2.4vw,19px);line-height:1.3}
+#main.marsPage .ordlist .olhd{border-color:var(--mp-border);background:var(--mp-surface)}
+#main.marsPage .oopen .oo{background:var(--mp-dim);border-color:var(--mp-border)}
+#main.marsPage .oopen .oo.late{border-inline-start-color:var(--bad)}
+#main.marsPage .oopen .oo:focus-visible,
+#main.marsPage .oopen .oo:hover{border-color:var(--mp-accent)}
+@media(max-width:860px){
+ .marsDash .marsKpiGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .marsDash .marsKpiGrid .marsHero{grid-column:1/-1}
+ .marsDash .marsKpiGrid .marsCard{padding:10px 10px}
+ .marsDash .marsKpiGrid .marsCard h2{font-size:clamp(13px,7cqi,17px)}
+ #main.marsPage .pagehead{padding:10px 11px}
+ #main.marsPage .quickline .btn{width:auto}
+}
+@media(max-width:480px){
+ .marsDash .marsTop{padding:9px 0 11px}
+ .marsDash .marsTopActions button{height:34px;width:34px}
+ .marsDash .marsOrderStats{gap:5px}
+ .marsDash .marsStat{padding:5px 6px}
+ #main.marsPage .pagehead{grid-template-columns:minmax(0,1fr)}
+ #main.marsPage .pagehead .actions{justify-content:flex-start}
+ #main.marsPage .pagehead .actions .btn{min-height:35px}
+}
+
 </style>
 
 <div class="app">
@@ -1962,6 +2050,24 @@ function improveView(main){
  if(summary)h.insertAdjacentHTML('afterend',`<div class="quickline"><div class="quickfacts">${summary.split(" · ").map(text=>{const cut=text.match(/^(.*?)(\s+[+−-]?[\d,]+(?:\.\d+)?\s*₾)(.*)$/);return cut?`<span>${esc(cut[1])} <strong>${esc(cut[2].trim())}</strong>${esc(cut[3])}</span>`:`<span>${esc(text)}</span>`}).join("")}</div><button class="btn sm" data-go="${jump}">${esc(label)} →</button></div>`)
 }
 
+function styleMarsPages(main){
+ const view=S.view, h=main.querySelector('.pagehead');
+ const active=!!h&&view!=='connect'&&view!=='overview'&&!!sectionKA[view];
+ main.classList.toggle('marsPage',active);
+ if(!active)return;
+ const title=h.querySelector('h1');
+ if(title&&IC[view]){
+   const icon=document.createElement('span');icon.className='marsPageIcon';
+   icon.setAttribute('aria-hidden','true');icon.innerHTML=svg(IC[view],18);
+   title.prepend(icon);
+ }
+ const description=h.querySelector('p');
+ if(description&&description.textContent.trim().length>95&&!description.querySelector('b,strong,[role="alert"]')){
+   const info=document.createElement('details');info.className='marsPageHelp';
+   const label=document.createElement('summary');label.textContent='დეტალები';
+   description.before(info);info.append(label,description);
+ }
+}
 function renderShell(){
   $('#menu').innerHTML=PAGES.map((p,i)=>(p.id==='pl'?'<div class="sep"></div><div class="grp">ფინანსები</div>':p.id==='optimo'?'<div class="sep"></div><div class="grp">მაღაზია</div>':p.id==='worth'?'<div class="sep"></div><div class="grp">პირადი</div>':'')+`<button data-go="${p.id}">${svg(IC[p.id])}${sectionKA[p.id]||p.t}</button>`).join('');
   $('#tabbar').innerHTML=[['overview','Overview'],['orders','Orders'],['add',''],['expenses','Expenses'],['more','More']].map(([id,t])=>id==='add'?`<button data-go="add" aria-label="New"><span class="plus">+</span></button>`:`<button data-go="${id}">${svg(IC[id],22)}<span>${sectionKA[id]||t}</span></button>`).join('');
@@ -2026,7 +2132,7 @@ function render(){
   if(!['overview','expenses','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
   const v={owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
   const main=$('#main');const y=window.scrollY;
-  document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);main.innerHTML=banner()+v(); improveView(main);
+  document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main);
   const anim=S.animate&&!reduced();main.classList.toggle('anim',anim);
   main.classList.remove('nav-push','nav-back','nav-fade');if(anim&&PHONE()){void main.offsetWidth;main.classList.add('nav-'+(S.navAnim||'fade'))}S.navAnim=null;
   if(anim){[...main.children].forEach((c,i)=>{c.classList.add('rise');c.style.setProperty('--i',i)});main.querySelectorAll('.fill').forEach((f,j)=>f.style.setProperty('--j',j%14));main.querySelectorAll('.gy,.bub').forEach((f,j)=>f.style.setProperty('--j',j%40));}
@@ -2151,7 +2257,7 @@ function vOverview(){
    <div class="marsMonth">${button('prevDay','წინა დღე','‹')}<input class="marsDatePicker" id="marsDate" type="date" aria-label="გაყიდვების დღე" value="${d}" max="${today()}">${button('nextDay','შემდეგი დღე','›',d>=today())}</div>
    <div class="marsMonth">${button('prevMonth','წინა თვე','‹')}<label>${svg('M4 5h16v16H4zM8 2v6M16 2v6M4 11h16',16)}<span>${kaM(m)} ${m.slice(0,4)}</span><input type="month" id="marsMonth" aria-label="გაყიდვების თვე" value="${m}" max="${thisMonth()}"></label>${button('nextMonth','შემდეგი თვე','›',m>=thisMonth())}</div>
   </div>
-  <article class="marsHero marsCard">
+  <div class="marsKpiGrid"><article class="marsHero marsCard">
    <h1>${d===today()?'დღევანდელი გაყიდვები':'დღიური გაყიდვები'}</h1><div class="marsBig num">${marsMoney(X.day.a)}</div>
    <div class="marsVs"><div><small>წინა დღე · ${X.prev.slice(5)}</small><b class="num">${marsMoney(X.yesterday.a)}</b>${marsBadge(X.day.a,X.yesterday.a)}</div>
    <div><small>წინა თვის იგივე დღე · ${X.same.slice(5)}</small><b class="num">${marsMoney(X.last.a)}</b></div></div>
@@ -2165,7 +2271,7 @@ function vOverview(){
     <small>${M.missing?'თვითღირებულება აკლია':'გადასახადებამდე'+(M.est?' · თვითღირებულება შეფასებით':'')}</small>
     ${!M.missing&&!P.missing?`<div class="marsMonthPrev"><small>წინა სრული თვე · ${kaM(pm)}</small><b class="num">${marsMoney(P.operating)}</b></div>`:''}
    </article>
-  </div>
+  </div></div>
   <article class="marsCard" id="marsCurrent"><div class="marsSectionHead"><h2>მიმდინარე შეკვეთები</h2>
    <label class="marsOrderDateLabel">თარიღი <input type="date" id="marsOrderDate" value="${marsOrderDate}" aria-label="შეკვეთების თარიღი"></label>${marsOrderDate?'<button class="btn sm" data-mars="clearOrders">ყველა თარიღი</button>':''}</div>
    <div class="marsOrderStats"><div class="marsStat late"><strong class="num">${late}</strong><small>2 დღეზე ძველი</small></div><div class="marsStat pack"><strong class="num">${pack}</strong><small>შესაფუთი</small></div><div class="marsStat"><strong class="num">${scope.length}</strong><small>სულ აქტიური</small></div></div>
