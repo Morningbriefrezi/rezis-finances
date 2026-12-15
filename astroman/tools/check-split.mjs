@@ -78,7 +78,7 @@ await page.evaluate(() => { S.animate = false; go('store'); }); await page.waitF
 const k = await page.evaluate(() => [...document.querySelectorAll('#main .kpi')].map(x => x.textContent.replace(/\s+/g, ' ')).find(x => /Cash taken/.test(x)));
 check('Store page: cash taken counts only the cash part', /Cash taken ?200/.test(k) && /BOG transfer 299/.test(k), k);
 // manager edits the cash part in Mars
-await page.evaluate(() => orderModal([...S.pos.values()].find(x => x.pay === 'split').id)); await page.waitForSelector('#omSplitCash');
+await page.evaluate(() => custOrderModal([...S.pos.values()].find(x => x.pay === 'split').id)); await page.waitForSelector('#omSplitCash');
 await page.fill('#omSplitCash', '250'); await page.click('[data-act="or_upd"]');
 await page.waitForTimeout(500);
 o = pos().find(x => x.pay === 'split');

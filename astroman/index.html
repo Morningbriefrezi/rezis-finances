@@ -1707,6 +1707,70 @@ nav.menu .grp{font-size:11px;letter-spacing:0;color:var(--mgSoft);padding-top:8p
 
 .mgDash .mgOrderGrid .marsOrder>span:last-child{max-width:none;width:175px;min-width:0}.mgDash .marsOrderTag{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:normal}.mgDash .marsOrderMeta{width:100%;max-width:none}
 @media(max-width:510px){.mgDash .mgOrderGrid .marsOrder>span:last-child{width:100%;max-width:none}.mgDash .marsOrderTag{white-space:normal;word-break:normal;overflow-wrap:normal}}
+
+/* Mars tight: every block framed, little air, small headings, emoji markers, no explanations. */
+:root{--tb:1px solid var(--line-2,var(--mgLine));--tr:8px;--tp:10px 12px;--tg:8px}
+.em{font-style:normal;font-size:15px;line-height:1;width:20px;text-align:center;flex:none;display:inline-block}
+.emh{font-style:normal;margin-right:5px}
+nav.menu{gap:1px}nav.menu button{min-height:30px;padding:5px 9px;font-size:12.5px;gap:8px}nav.menu .sep{margin:5px 0}nav.menu .grp{padding-top:2px;font-size:10px}
+.topbar{padding-top:6px;padding-bottom:6px}.topbar .btn{height:30px;font-size:12px;padding:0 10px}
+#main{padding-top:10px!important}
+/* hide the explaining text */
+#main :is(.hint:not(.keep),p.sub,.readnote,.marsPageHelp,.rhint,.ib,.xinfo,.mgContext,.quickline),#main .pagehead p{display:none!important}
+/* frames */
+#main :is(.panel,.kpis,.tablewrap,.esum,.eg,.ecat,.shipcard,.stage,.pcard,.oo,.marsCard,.mgStat,.ownerHero,.recent,.sclist,.flow,.loanbox,.cmp,.nwcard,.inwg,.mp,.sech){border:var(--tb)!important;border-radius:var(--tr)!important;box-shadow:none!important}
+#main.marsPage :is(.panel,.kpis,.esum,.eg,.stage,.shipcard,.ownerHero),.mgDash .marsCard{padding:var(--tp)!important;margin-bottom:var(--tg)!important}
+#main .panel .tablewrap,#main .panel .kpis{margin-bottom:0}
+#main .panel .tablewrap{border:var(--tb)!important}
+#main :is(.grid,.mgSections,.mgKpis,.mgOrderGrid,.mgOrderStats){gap:var(--tg)!important}
+#main .grid{margin-bottom:var(--tg)}#main .mt{margin-top:var(--tg)!important}
+#main>*+*{margin-top:0}
+/* headings */
+#main h1{font-size:14px!important;line-height:1.3!important;margin:0!important}
+#main :is(.panel h2,.marsCard h2,.marsCard h1,h2){font-size:13px!important;line-height:1.3!important;margin:0 0 6px!important;padding:0!important;border:0!important;font-weight:700}
+#main h3{font-size:12.5px!important;margin:0 0 4px!important}
+#main .eg-h{padding:4px 2px!important;font-size:12px}
+#main .pagehead{margin:0 0 6px!important}#main .pagehead .eyebrow{display:none}
+/* figures */
+#main .kpis{gap:0!important;margin-bottom:var(--tg)!important;padding:0!important}
+#main .kpi{padding:7px 11px!important;border:0!important;border-right:var(--tb)!important;border-radius:0!important}#main .kpi:last-child{border-right:0!important}
+#main .kpi .lbl{font-size:11px!important;margin:0 0 2px!important;line-height:1.3!important}
+#main .kpi .val{font-size:20px!important;line-height:1.2!important}
+#main .kpi .delta{font-size:11px!important;margin-top:2px!important;line-height:1.3!important}
+#main .esum b{font-size:22px}
+/* tables and rows */
+#main .tablewrap th{padding:5px 8px!important;font-size:11px!important}
+#main .tablewrap td{padding:5px 8px!important;font-size:12.5px!important;line-height:1.35!important}
+#main :is(.erow,.oo,.ln,.ownerLine,.mgShiftRow,.mgMiniRow,.mgBreakdown>div){padding-block:6px!important}
+#main details.ecat summary{padding:5px 8px!important}
+#main :is(.tabs,.seg,.pills) button{min-height:28px!important;padding:3px 9px!important;font-size:12px!important}
+#main .btn{height:30px;font-size:12px;padding:0 10px}
+#main .input,#main select{min-height:30px!important;height:30px;font-size:12.5px}
+#main textarea.input{height:auto}
+#main .toolbar{margin-bottom:var(--tg)!important;gap:6px}
+/* overview */
+.mgDash .mgHeader{margin:0 0 var(--tg)!important;padding:6px 10px!important;min-height:0!important;border:var(--tb)!important}
+.mgDash .mgKpis{margin:0 0 var(--tg)!important}
+.mgDash .mgKpis .marsCard,.mgSections .marsCard,.mgDash .mgOrderGrid .marsOrder{min-height:0!important}
+.mgDash .mgSum{font-size:24px!important}.mgDash .mgDaySum{font-size:30px!important;padding:0!important}
+.mgDash .mgOrderGrid .marsOrder{padding:8px 10px!important}
+.mgStat{min-height:0!important;padding:6px 10px!important}.mgStat b{font-size:19px!important}
+.mgDash .mgOrders,.mgSections{margin:0 0 var(--tg)!important}
+.mgIcon{width:22px!important;height:22px!important}
+.mgTrend svg[role=img]{max-height:140px!important}
+/* new blocks */
+.tight td,.tight th{white-space:nowrap}.tight th.gh{text-align:center!important;border-bottom:1px solid var(--line)}
+.num.pos,b.pos{color:var(--good)}.num.neg,b.neg{color:var(--bad)}
+tr.tot td{font-weight:700;background:var(--surface-2)}tr.sel td{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.mut{color:var(--muted);font-weight:400;font-size:11.5px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.ph h2{margin:0!important}
+.tlist{display:flex;flex-direction:column;max-height:420px;overflow:auto;border:var(--tb);border-radius:6px}
+.tline{display:grid;grid-template-columns:88px 1fr auto;gap:8px;align-items:center;padding:4px 8px;font-size:12.5px;border-bottom:1px solid var(--line)}.tline:last-child{border-bottom:0}
+.kpis.k4{display:grid;grid-template-columns:repeat(4,1fr)}
+.payo .grid{margin:0!important}
+@media(max-width:860px){.kpis.k4{grid-template-columns:1fr 1fr}#main .kpi{border-bottom:var(--tb)!important}.em{font-size:20px}
+ #main :is(.btn,.tabs button,.seg button,.pills button,.input,select){min-height:34px!important;height:auto}
+ #main :is(.kpi .lbl,.kpi .delta,.tablewrap th,.tablewrap td,.mut,.eg-h,h3,.tline){font-size:12px!important}}
 </style>
 
 <div class="app">
@@ -1733,9 +1797,8 @@ nav.menu .grp{font-size:11px;letter-spacing:0;color:var(--mgSoft);padding-top:8p
         </div>
       </div>
       <span class="spacer"></span>
-      <span class="ago" id="topAgo"></span>
       <button class="btn" id="topSearch" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-4.6-4.6"/></svg><span>Search</span><kbd>/</kbd></button>
-      <button class="btn" id="topSync" data-act="syncSheet" data-label="↻ Sync sales">↻ Sync sales</button>
+      <button class="btn" id="topSync" data-act="reload" title="განახლება">↻</button>
       <button class="btn" id="topRecap" data-act="recap">Recap</button>
       <button class="btn primary" id="topAdd" data-go="add">+ ჩანაწერი</button>
     </div>
@@ -1819,7 +1882,7 @@ const DEFAULT_FIXED=[
 const lsGet0=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const S={ord:{tab:'list',f:{ch:'all',st:'all',q:''}},of:null,imp:null,bankin:new Map(),db:null,user:null,canWrite:true,mcp:null,downloads:null,loaded:{},
   tx:new Map(),loan:new Map(),nw:new Map(),catalog:new Map(),pos:new Map(),shift:new Map(),site:new Map(),sales:new Map(),ships:new Map(),rules:new Map(),items:new Map(),itemsYear:new Map(),optimo:new Map(),cfg:{},range:null,mc:new Map(),
-  view:'overview',month:null,draft:null,bank:null,opt:null,salesPreview:null,filters:{cat:'',acct:'',q:'',all:false},salesQ:'',
+  view:'overview',month:null,draft:null,bank:null,opt:null,filters:{cat:'',acct:'',q:'',all:false},salesQ:'',
   prod:{tab:'popular',sort:'p',dir:-1,q:'',all:false},op:{tab:'overview',rank:'profit',period:'',q:'',cat:'',status:'',sort:'profit',dir:-1,full:false},store:{tab:'live',day:null},cnt:{tab:lsGet0('af.cntTab')||'store',f:'todo',q:'',cat:'',sf:'all',sq:''},counts:new Map(),tools:{tab:lsGet0('af.toolsTab')==='order'?'order':'sale',pct:20,sf:'slow',sq:'',sel:new Set(),of:'now',lead:+lsGet0('af.lead')||2,cover:+lsGet0('af.cover')||3},animate:true};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -2089,7 +2152,7 @@ function backendDB(u,k){
     importAll:async(docs,onStep)=>{busy=true;try{await writeOps(u,k,docs.map(x=>({op:'set',c:x.c,id:String(x.id),d:x.d})),onStep)}finally{busy=false}await load(true)},
   };
   // keep fresh: pick up changes when the app comes back to the foreground, and every 2 minutes while open
-  const refresh=()=>{if(document.hidden)return;flush();if(!busy)load().then(autoSyncSales).catch(()=>{})};
+  const refresh=()=>{if(document.hidden)return;flush();if(!busy)load().catch(()=>{})};
   document.addEventListener('visibilitychange',refresh);setInterval(refresh,120000);
   addEventListener('online',()=>{fails=0;flush()});
   addEventListener('beforeunload',e=>{if(outbox.length){e.preventDefault();e.returnValue=''}});
@@ -2100,46 +2163,8 @@ function backendDB(u,k){
 // uploaded from a file or kept as history are left alone. The automatic sync (whenever the app is open,
 // at most every 5 minutes) skips a month that shrank by more than a third, in case Google sent a partial
 // read; the Sync button replaces it anyway, so what you see is always what the sheet says.
-async function applySheet(P,manual){
-  const y=String(new Date().getFullYear());
-  const months=P.months.filter(m=>m.m.startsWith(y)&&m.tabs.some(t=>tabYM(t,+y)));
-  const seen=new Set(months.map(m=>m.m));const done=[],held=[];
-  for(const m of months){
-    if(m.m>=regFrom())continue;
-    const old=S.sales.get(m.m);
-    if(old&&(old.locked||old.hist))continue;
-    if(old&&m.oldTotal!=null&&Math.abs(m.total-m.oldTotal)<0.01&&m.count===m.oldCount)continue;
-    if(!manual&&old&&m.count<old.rows.length*0.67){held.push(m);continue}
-    await S.db.doc('sales/'+m.m).set(salesDoc(m,'Google Sheet'));done.push(m);
-  }
-  for(const [k,old] of [...S.sales]){
-    if(k.startsWith(y)&&!seen.has(k)&&/^Google Sheet/.test(old.source||'')&&!old.locked&&!old.hist){await S.db.doc('sales/'+k).delete();done.push({m:k,gone:true})}
-  }
-  lsSet('af.salesAt',String(Date.now()));
-  return {done,held,typos:P.typos||0};
-}
-function syncSummary(r,manual){
-  const parts=[];
-  if(r.done.length)parts.push('Synced with the sheet: '+r.done.map(m=>m.gone?mShort(m.m)+' removed':mShort(m.m)+' '+m.count+' orders · '+gel(m.total)).join(', '));
-  else if(manual)parts.push('Already in sync with the sheet');
-  if(r.typos)parts.push(r.typos+' order'+(r.typos>1?'s have':' has')+' a mistyped month in the sheet; counted by tab');
-  if(manual&&r.held.length)parts.push('Not replaced: '+r.held.map(m=>mShort(m.m)).join(', '));
-  return parts.join('. ');
-}
-async function autoSyncSales(){
-  if(!S.backend||!S.canWrite||autoSyncSales.busy)return;
-  if(Date.now()-(+lsGet('af.salesAt')||0)<5*60000)return;
-  autoSyncSales.busy=true;
-  try{
-    await xlsxReady();
-    const r=await S.backend.orders(sheetId());const P=parseOrdersWorkbook(wbFromSheets(r.sheets),'Google Sheet');
-    const res=await applySheet(P,false);const msg=syncSummary(res,false);if(msg)toast(msg,6000);
-  }catch(e){}finally{autoSyncSales.busy=false}
-}
 function xlsxReady(){return window.XLSX?Promise.resolve():new Promise(r=>addEventListener('load',r,{once:true}))}
 const sheetId=()=>S.cfg.sheetId||'1MXZq3Li7W6hfoDGVo9KMYPodS7haezf6TG1CwFmCtdk';
-function wbFromSheets(sheets){const wb=XLSX.utils.book_new();const used=new Set();(sheets||[]).forEach(x=>{let n=String(x.name).slice(0,31)||'Sheet';while(used.has(n))n=n.slice(0,28)+'_'+used.size;used.add(n);XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(x.values||[[]]),n)});return wb}
-// a month uploaded from a file is locked: syncing from the Google Sheet never replaces it
 const salesDoc=(m,source,locked)=>({month:m.m,rows:m.rows,source,syncedAt:new Date().toISOString(),count:m.count,total:Math.round(m.total*100)/100,...(locked?{locked:true}:{})});
 function localDownloads(){return {save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500)}}}
 function vConnect(){
@@ -2158,7 +2183,7 @@ async function connectBackend(c){
   sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');
   S.db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()});
   await S.backend.fromCache();
-  try{await S.backend.load(true);S.backend.flush();autoSyncSales()}catch(e){if(e.code==='bad_key'){toast('Wrong secret key. Connect again.');S.view='connect';render();return}toast(errMsg(e));setConn(false,'Offline — showing saved copy')}
+  try{await S.backend.load(true);S.backend.flush()}catch(e){if(e.code==='bad_key'){toast('Wrong secret key. Connect again.');S.view='connect';render();return}toast(errMsg(e));setConn(false,'Offline — showing saved copy')}
 }
 function backupDocs(){
   const out=[];const add=(c,m)=>m.forEach((v,id)=>{const d={...v};delete d.id;out.push({c,id,d})});
@@ -2242,45 +2267,69 @@ function ownerSum(rows){
  t.net=t.inn-t.out;t.all=t.net+t.fx+t.other;return t
 }
 const ownerMoney=n=>(n>0?'+':'')+gel(n/100,2);
-let ownerMonth='',ownerFilter='main';
+let ownerYear='',ownerShow='in';
+const OWN_IC={deposit:'🏦',advance:'🧾',other:'↔️',fx:'🔄'};
+// bank rows (cents) split into what Rezi put in and what he took out; conversions are a pair of legs, kept apart as their net
+function ownerFlows(rows){const by=new Map();
+ for(const r of rows){const [d,k,,,,v]=r,m=d.slice(0,7);const o=by.get(m)||by.set(m,{m,inn:0,out:0,fx:0,nIn:0,nOut:0}).get(m);
+  if(k==='fx'){o.fx+=v;continue}if(v>0){o.inn+=v;o.nIn++}else{o.out-=v;o.nOut++}}
+ return [...by.values()].sort((a,b)=>a.m.localeCompare(b.m))}
 function vOwner(){
  const b=ownerReport(S.cfg.ownerAudit);
  const tx=[...S.tx.values()].filter(isOwner).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  const inBank=t=>!!b&&['bog','tbc'].includes(t.account)&&t.date>=b.start&&t.date<=b.end;
- const net=rows=>rows.reduce((s,t)=>s+(t.cat==='owner_in'?1:-1)*Math.round(t.gel*100),0);
- const free=tx.filter(t=>!inBank(t));
- const byMonth=b?[...new Set(b.rows.map(x=>x[0].slice(0,7)))].sort():[];
- const period=b?b.rows.filter(x=>!ownerMonth||x[0].startsWith(ownerMonth)):[];
- const t=ownerSum(period);
- const bal=(v)=>`<span class="num" style="color:${v>0?'var(--good)':v<0?'var(--bad)':'inherit'}">${ownerMoney(v)}</span>`;
- const entries=period.filter(r=>ownerFilter==='all'||(ownerFilter==='main'?['deposit','advance'].includes(r[1]):ownerFilter===r[1])).reverse();
- const reg=list=>list.length?list.map(t=>`<button class="erow" data-edit="${esc(t.id)}" data-m="${esc(t.month)}"><span>${esc(t.date)} · ${esc(ACC[t.account]?.en||'—')}<small>${esc(t.vendor||t.note||catLabel(t.cat))}</small></span>${bal(net([t]))}</button>`).join(''):'<p>ჩანაწერები არ არის</p>';
- return loadingOr(`<div class="pagehead"><div><h1>რეზი და ასტრომანი</h1></div><div class="actions"><button class="btn" data-owner-add="owner_draw">− გატანა</button><button class="btn primary" data-owner-add="owner_in">+ შემოტანა</button></div></div>
- ${b?`<div class="ownerHero"><div><div>ბანკის ამონაწერები · ${b.start} — ${b.end}</div><h2>${t.net>0?'მეტი შემოიტანე':t.net<0?'მეტი გაიტანე':'თანხები თანაბარია'}</h2><strong>${bal(t.net)}</strong><div>შენატანები და საქვეანგარიშო თანხები</div></div>
- <div><select id="ownerMonth" class="input" aria-label="ამონაწერის პერიოდი"><option value="">მთელი ამონაწერი</option>${byMonth.map(m=>`<option value="${m}" ${m===ownerMonth?'selected':''}>${kaM(m)} ${m.slice(0,4)}</option>`).join('')}</select><div class="ownerLine">შემოტანა და დაბრუნება <b>${gel(t.inn/100,2)}</b></div><div class="ownerLine">გატანა <b>${gel(t.out/100,2)}</b></div></div></div>
- <div class="panel mt"><h2>ყველა გადარიცხვის გათვალისწინებით</h2><div class="ownerLine">ძირითადი სხვაობა ${bal(t.net)}</div><div class="ownerLine">კონვერტაციის სხვაობა ${bal(t.fx)}</div><div class="ownerLine">სხვა გადატანა ${bal(t.other)}</div><div class="ownerLine"><b>ჯამური სხვაობა</b>${bal(t.all)}</div>
- <div class="readnote">დადებითი რიცხვი ნიშნავს, რომ მეტი შემოიტანე. ხელფასი და საბანკო საკომისიო აქ არ შედის. თანხები მოცემულია ლარის ეკვივალენტში. ეს მოძრაობა კომპანიის ვალს არ ადგენს.</div></div>
- <section class="panel mt"><h2>საბანკო ოპერაციები · ${entries.length}</h2>
- <div class="toolbar"><select class="input" id="ownerFilter" aria-label="ოპერაციის ტიპი">${Object.entries({main:'შენატანები და საქვეანგარიშო',all:'ყველა ოპერაცია',...reziKind}).map(([v,s])=>`<option value="${v}" ${ownerFilter===v?'selected':''}>${s}</option>`).join('')}</select></div>
- <div class="tablewrap"><table><thead><tr><th>თარიღი</th><th>ბანკი</th><th>მოძრაობა</th><th class="r">ვალუტაში</th><th class="r">ლარში</th></tr></thead><tbody>${entries.map(([d,k,acct,c,a,v])=>`<tr><td>${d}</td><td>${acct.toUpperCase()}</td><td>${reziKind[k]}</td><td class="num r">${fmt(a/100,2)} ${c}</td><td class="r">${bal(v)}</td></tr>`).join('')}</tbody></table></div></section>`:''}
- <section class="panel mt"><h2>სისტემაში შეტანილი მოძრაობა · ყველა თვე</h2><div class="readnote">ეს ჩანაწერები ფულის მოძრაობაში შედის და მოგებას არ ცვლის. ბანკის შედარება დამოუკიდებელია, ამიტომ ჯამები ერთმანეთს არ ემატება.</div>
- <div class="ownerLine">${b?'ამონაწერის გარეთ და ნაღდი':'რეესტრის სხვაობა'} ${bal(net(free))}</div>${reg(free)}
- ${b?`<details><summary>ამონაწერის პერიოდის საბანკო ჩანაწერები · ${tx.length-free.length}</summary>${reg(tx.filter(inBank))}</details>`:''}</section>
- ${S.canWrite?`<details class="panel mt"><summary>საბანკო შედარების ${b?'განახლება':'დამატება'}</summary><p>შეიტანე მხოლოდ რეზის მოძრაობების სრული რეესტრი JSON ფორმატში. ის ცვლის შედარების ასლს. გაყიდვები და ხარჯები უცვლელი რჩება.</p><textarea class="input" id="ownerSource" aria-label="შედარების მონაცემები" rows="4"></textarea><button class="btn" id="ownerCheck">შემოწმება</button><div id="ownerPreview" role="status"></div></details>`:''}`)
+ const g=c=>gel(c/100,0),sg=c=>`<b class="num ${c>0?'pos':c<0?'neg':''}">${(c>0?'+':'')+g(c)}</b>`;
+ const years=b?[...new Set(b.rows.map(r=>r[0].slice(0,4)))].sort().reverse():[];
+ if(ownerYear&&!years.includes(ownerYear))ownerYear='';
+ const rows=b?b.rows.filter(r=>!ownerYear||r[0].startsWith(ownerYear)):[];
+ const F=ownerFlows(rows),T=F.reduce((a,o)=>({inn:a.inn+o.inn,out:a.out+o.out,fx:a.fx+o.fx,nIn:a.nIn+o.nIn,nOut:a.nOut+o.nOut}),{inn:0,out:0,fx:0,nIn:0,nOut:0});
+ const yearRows=years.map(y=>{const f=ownerFlows(b.rows.filter(r=>r[0].startsWith(y)));return {y,inn:f.reduce((s,o)=>s+o.inn,0),out:f.reduce((s,o)=>s+o.out,0),fx:f.reduce((s,o)=>s+o.fx,0)}});
+ const list=rows.filter(r=>r[1]!=='fx'&&(ownerShow==='in'?r[5]>0:r[5]<0)).sort((a,b)=>b[0].localeCompare(a[0]));
+ const fxList=rows.filter(r=>r[1]==='fx').sort((a,b)=>b[0].localeCompare(a[0]));
+ const line=r=>`<div class="tline"><span>${OWN_IC[r[1]]} ${r[0].slice(5)}</span><span class="mut">${r[2].toUpperCase()}${r[3]!=='GEL'?' · '+fmt(Math.abs(r[4])/100,0)+' '+r[3]:''}</span>${sg(r[5])}</div>`;
+ // entered in Mars by hand or from the old Excel books, by year
+ const sysY=new Map();tx.forEach(t=>{const y=String(t.date).slice(0,4);const o=sysY.get(y)||sysY.set(y,{y,inn:0,out:0,n:0,bank:0}).get(y);o.n++;if(inBank(t))o.bank++;if(t.cat==='owner_in')o.inn+=Math.round(t.gel*100);else o.out+=Math.round(t.gel*100)});
+ const sys=[...sysY.values()].sort((a,b)=>b.y.localeCompare(a.y));
+ return loadingOr(`<div class="pagehead"><div><h1>👤 რეზი</h1></div><div class="actions">${years.length>1||years.length?`<div class="seg">${['',...years].map(y=>`<button data-oy="${y}" aria-pressed="${ownerYear===y}">${y||'ყველა'}</button>`).join('')}</div>`:''}<button class="btn" data-owner-add="owner_draw">⬆️ გატანა</button><button class="btn" data-owner-add="owner_in">⬇️ შემოტანა</button></div></div>
+ ${b?`<div class="kpis k4"><div class="kpi"><div class="lbl">⬇️ შემოტანა · ${T.nIn}</div><div class="val num pos">${g(T.inn)}</div></div><div class="kpi"><div class="lbl">⬆️ გატანა · ${T.nOut}</div><div class="val num neg">${g(T.out)}</div></div><div class="kpi"><div class="lbl">⚖️ სხვაობა</div><div class="val">${sg(T.inn-T.out)}</div></div><div class="kpi"><div class="lbl">🔄 კონვერტაცია</div><div class="val">${sg(T.fx)}</div></div></div>
+ <div class="grid g2 owng"><section class="panel"><h2>📅 თვეები <small class="mut">🏦 ${b.start.slice(5)} → ${b.end.slice(5)}</small></h2><div class="tablewrap"><table class="tight"><thead><tr><th></th><th class="r">⬇️ შემოტ.</th><th class="r">⬆️ გატანა</th><th class="r">⚖️</th><th class="r">🔄 კონვ.</th></tr></thead><tbody>
+  ${F.map(o=>`<tr><td>${kaM(o.m)}${ownerYear?'':' '+o.m.slice(2,4)}</td><td class="r num pos">${o.inn?g(o.inn):'·'}</td><td class="r num neg">${o.out?g(o.out):'·'}</td><td class="r">${sg(o.inn-o.out)}</td><td class="r">${o.fx?sg(o.fx):'·'}</td></tr>`).join('')}
+  ${yearRows.map(r=>`<tr class="tot"><td>Σ ${r.y}</td><td class="r num pos">${g(r.inn)}</td><td class="r num neg">${g(r.out)}</td><td class="r">${sg(r.inn-r.out)}</td><td class="r">${sg(r.fx)}</td></tr>`).join('')}</tbody></table></div></section>
+ <section class="panel"><div class="ph"><div class="seg"><button data-os="in" aria-pressed="${ownerShow==='in'}">⬇️ შემოტანა ${T.nIn}</button><button data-os="out" aria-pressed="${ownerShow==='out'}">⬆️ გატანა ${T.nOut}</button><button data-os="fx" aria-pressed="${ownerShow==='fx'}">🔄 ${fxList.length}</button></div><span class="mut">🏦 შენატანი · 🧾 საქვეანგ. · ↔️ გადატანა</span></div>
+  <div class="tlist">${(ownerShow==='fx'?fxList:list).map(line).join('')||'<p class="mut">—</p>'}</div></section></div>`:''}
+ <section class="panel"><h2>✍️ Mars-ში შეტანილი</h2><div class="tablewrap"><table class="tight"><thead><tr><th></th><th class="r">⬇️ შემოტ.</th><th class="r">⬆️ გატანა</th><th class="r">⚖️</th><th class="r">#</th></tr></thead><tbody>${sys.map(o=>`<tr><td>${o.y}</td><td class="r num pos">${o.inn?g(o.inn):'·'}</td><td class="r num neg">${o.out?g(o.out):'·'}</td><td class="r">${sg(o.inn-o.out)}</td><td class="r mut">${o.n}${o.bank?' · 🏦'+o.bank:''}</td></tr>`).join('')}</tbody></table></div>
+  <details><summary>📋 ${tx.length}</summary>${tx.map(t=>`<button class="erow" data-edit="${esc(t.id)}" data-m="${esc(t.month)}"><span>${t.cat==='owner_in'?'⬇️':'⬆️'} ${esc(t.date)}<small>${esc(t.vendor||t.note||catLabel(t.cat))}</small></span>${sg((t.cat==='owner_in'?1:-1)*Math.round(t.gel*100))}</button>`).join('')}</details></section>
+ ${S.canWrite?`<details class="panel"><summary>🏦 ${b?'განახლება':'დამატება'} · JSON</summary><textarea class="input" id="ownerSource" aria-label="შედარების მონაცემები" rows="4"></textarea><button class="btn" id="ownerCheck">შემოწმება</button><div id="ownerPreview"></div></details>`:''}`);
 }
 function bindOwner(){
- const month=$('#ownerMonth'),filter=$('#ownerFilter');
- if(month)month.onchange=()=>{ownerMonth=month.value;render()};
- if(filter)filter.onchange=()=>{ownerFilter=filter.value;render()};
+ document.querySelectorAll('[data-oy]').forEach(el=>el.onclick=()=>{ownerYear=el.dataset.oy;render()});
+ document.querySelectorAll('[data-os]').forEach(el=>el.onclick=()=>{ownerShow=el.dataset.os;render()});
  document.querySelectorAll('[data-owner-add]').forEach(el=>el.onclick=()=>{S.draft={date:today(),cur:'GEL',amount:'',fx:fx(),cat:el.dataset.ownerAdd,account:'bog',vendor:'რეზი',note:'',employee:''};go('add','owner')});
  const chk=$('#ownerCheck');if(!chk)return;
  const box=$('#ownerSource'),prev=$('#ownerPreview');box.oninput=()=>prev.textContent='';
  chk.onclick=()=>{let data;try{data=ownerReport(JSON.parse(box.value))}catch{}
  if(!data){prev.textContent='შეამოწმე ფორმატი, თარიღები და თანხები';return}
- const s=ownerSum(data.rows);prev.innerHTML=`<p>${data.start} — ${data.end} · ${data.rows.length} ოპერაცია · ${ownerMoney(s.net)} · სრული ${ownerMoney(s.all)}</p><button class="btn primary" id="ownerSave">შედარების შენახვა</button>`;
- $('#ownerSave').onclick=async e=>{e.target.disabled=true;try{await saveCfg({ownerAudit:data});ownerMonth='';ownerFilter='main';render();toast('შედარება შენახულია')}catch(err){e.target.disabled=false;toast(errMsg(err))}}
+ const s=ownerSum(data.rows);prev.innerHTML=`<p>${data.start} — ${data.end} · ${data.rows.length} · ${ownerMoney(s.net)}</p><button class="btn primary" id="ownerSave">შენახვა</button>`;
+ $('#ownerSave').onclick=async e=>{e.target.disabled=true;try{await saveCfg({ownerAudit:data});ownerYear='';render();toast('შენახულია')}catch(err){e.target.disabled=false;toast(errMsg(err))}}
  }
 }
+// orders paid to Rezi's personal account and in cash (cash on delivery counted as cash), by month and year
+const PAYGRP={personal:['personal'],cash:['cash','cod']};
+function payOrders(){const by=new Map();
+ for(const [m,s] of S.sales){if(!s||!s.rows||!/^\d{4}-\d\d$/.test(m))continue;const o={m,p:0,pa:0,c:0,ca:0,n:s.rows.length};
+  for(const r of s.rows){const a=+r.a||0;if(PAYGRP.personal.includes(r.pay)){o.p++;o.pa+=a}else if(PAYGRP.cash.includes(r.pay)){o.c++;o.ca+=a}}by.set(m,o)}
+ return by}
+let payYear='';
+function payOrdersPanel(){
+ const by=payOrders();const ys=[...new Set([...by.keys()].map(m=>m.slice(0,4)))].sort().reverse();if(!ys.length)return '';
+ const y=payYear&&ys.includes(payYear)?payYear:S.month.slice(0,4);
+ const sum=L=>L.reduce((a,o)=>({p:a.p+o.p,pa:a.pa+o.pa,c:a.c+o.c,ca:a.ca+o.ca,n:a.n+o.n}),{p:0,pa:0,c:0,ca:0,n:0});
+ const cells=o=>`<td class="r num">${o.p||'·'}</td><td class="r num">${o.p?fmt(o.pa):'·'}</td><td class="r num">${o.c||'·'}</td><td class="r num">${o.c?fmt(o.ca):'·'}</td><td class="r mut">${o.n}</td>`;
+ const head=`<thead><tr><th></th><th class="r gh" colspan="2">👤 პირადი ანგ.</th><th class="r gh" colspan="2" title="ნაღდი + ადგილზე გადახდა">💵 ნაღდი</th><th class="r">🛒 სულ</th></tr><tr><th></th><th class="r">#</th><th class="r">₾</th><th class="r">#</th><th class="r">₾</th><th class="r">#</th></tr></thead>`;
+ const months=[...by.values()].filter(o=>o.m.startsWith(y)).sort((a,b)=>a.m.localeCompare(b.m));
+ return `<section class="panel payo"><div class="ph"><h2>👤 პირადი · 💵 ნაღდი შეკვეთები</h2><div class="seg">${ys.map(v=>`<button data-py="${v}" aria-pressed="${v===y}">${v}</button>`).join('')}</div></div>
+ <div class="grid g2"><div class="tablewrap"><table class="tight">${head}<tbody>${months.map(o=>`<tr><td>${kaM(o.m)}</td>${cells(o)}</tr>`).join('')}<tr class="tot"><td>Σ ${y}</td>${cells(sum(months))}</tr></tbody></table></div>
+ <div class="tablewrap"><table class="tight">${head}<tbody>${ys.map(v=>`<tr${v===y?' class="sel"':''}><td>📆 ${v}</td>${cells(sum([...by.values()].filter(o=>o.m.startsWith(v))))}</tr>`).join('')}</tbody></table></div></div></section>`}
 
 const sectionKA={overview:'მთავარი',recap:'შეჯამება',sales:'გაყიდვები',orders:'შეკვეთები',products:'პროდუქცია',expenses:'ხარჯები',bank:'ბანკი',pl:'მოგება და ზარალი',imports:'იმპორტი',loan:'პროექტის სესხი',owner:'რეზის მოძრაობა',optimo:'Optimo',store:'მაღაზია',count:'ინვენტარიზაცია',tools:'ინსტრუმენტები',worth:'პირადი აქტივები',settings:'პარამეტრები',more:'სხვა',add:'ჩანაწერი'};
 const captionsKA={'Provisional result':'წინასწარი მოგება','Net profit':'წინასწარი მოგება','Gross profit':'მთლიანი მოგება','Gross margin %':'მარჟა %','Total revenue':'სულ შემოსავალი','Other income':'სხვა შემოსავალი','Sales (orders)':'გაყიდვები','Sales':'გაყიდვები','Running costs':'საოპერაციო ხარჯები','Taxes':'გადასახადები','Orders':'შეკვეთები','Average order':'საშუალო ჩეკი','Per day':'დღეში','Period':'პერიოდი','Month by month':'თვეების მიხედვით','Year to date':'წლის დასაწყისიდან','12 months':'12 თვე','All time':'სრული პერიოდი','Custom':'არჩევა','In the store':'მაღაზიაში','In the warehouse':'საწყობში','On the way':'გზაში','Total stock':'სულ მარაგი','Stock, prices & costs':'მარაგი და ფასი','Sales by month':'გაყიდვები თვეებით','Below zero':'უარყოფითი ნაშთი','In stock':'მარაგში','Out':'ამოწურული','No price':'ფასის გარეშე','No picture':'ფოტოს გარეშე','All products':'პროდუქციის სია','All':'ყველა','Profit & loss':'მოგება და ზარალი','Payment check':'ჩარიცხვები','Import from sheet':'ცხრილიდან დამატება','+ New order':'+ შეკვეთა','Open online orders':'ღია ონლაინ შეკვეთები','Sales by day':'გაყიდვები დღეების მიხედვით','How customers paid':'გადახდის მეთოდები','Latest entries':'ბოლო ჩანაწერები','Total spending':'ჯამური გასავალი','Stock & freight':'მარაგი და ტრანსპორტი','Import bank statement':'ამონაწერის დამატება','+ Expense':'+ ხარჯი','+ Loan entry':'+ პროექტის ჩანაწერი','Total loan':'მიღებული სესხი','Developers':'დეველოპერები','Other expenses':'სხვა გადახდები','Left':'დარჩენილი','Principal':'დაფარული ძირი','Interest':'პროცენტი','Money now':'ანგარიშების შეფასება','Needs attention':'შესამოწმებელი','Go deeper':'დეტალები','Sale prices':'ფასდაკლებები','Next order':'შემდეგი შესყიდვა','Payment methods':'გადახდის მეთოდები','Store sales':'მაღაზიის გაყიდვები','Orders to pay':'გადასახდელი','Waiting for a truck':'ელოდება გადაზიდვას','Trucks coming':'გადაზიდვები გზაში','Products':'პროდუქცია','Items sold':'გაყიდული ერთეული','Revenue':'შემოსავალი','Margin':'მარჟა','Total':'ჯამი','Product sales':'პროდუქციის გაყიდვები','Cost of goods sold':'გაყიდულის თვითღირებულება','Operating profit':'საოპერაციო მოგება','Total running costs':'საოპერაციო ხარჯები სულ','Provisional result¹':'წინასწარი მოგება¹','Estimated change · Astroman':'ფულის სავარაუდო ცვლილება','Net profit by month':'წინასწარი მოგება თვეების მიხედვით','Download Excel':'Excel-ის ჩამოტვირთვა','Owner draw':'რეზის გატანა','Owner money in':'რეზის შემოტანა','Date':'თარიღი','Amount':'თანხა','Customer':'მყიდველი','Product':'პროდუქტი','Payment':'გადახდა','Category':'კატეგორია','Save':'შენახვა','Cancel':'გაუქმება','Import a bank statement':'ამონაწერის დამატება','Total cash assets':'ფული ანგარიშებზე და ნაღდი','Add an expense':'ახალი ჩანაწერი','Edit expense':'ჩანაწერის შეცვლა','Stock count':'ინვენტარიზაცია','New arrivals':'ახალი','No cost':'თვითღირებულების გარეშე'};
@@ -2295,6 +2344,9 @@ function improveView(main){
 
 }
 
+
+const EMH=[[/უარყოფით|below zero|შესამოწმ|verify|check these/i,'⚠️'],[/დღეების|per day|დინამიკ|day by day/i,'📅'],[/საშუალო ჩეკი|average/i,'🧾'],[/გადახდის|payment|money comes/i,'💳'],[/კურიერ|deliver|შეფუთ|packed/i,'🚚'],[/შეკვეთ|order/i,'🛍️'],[/ცვლ|shift|consultant/i,'🧑‍💼'],[/ნაღდ|cash|drawer/i,'💵'],[/best seller|top 10|sold today/i,'🏆'],[/customer|მყიდველ/i,'👥'],[/გაყიდვ|sales|sold/i,'📈'],[/იმპორტ|import|გადაზიდ|shipment|on the way|გზაში|world logistics/i,'🚢'],[/მაღაზი|store/i,'🏪'],[/საწყობ|warehouse/i,'🏬'],[/სესხ|loan|პროექტ|developer|დეველოპ|outflow|split/i,'🏗️'],[/მოგება|profit|margin|მარჟა/i,'💰'],[/ხარჯ|expense|cost/i,'💸'],[/მარაგ|stock|პროდუქც|product|pieces/i,'📦'],[/ბანკ|bank|balance/i,'🏦'],[/crypto|კრიპტო/i,'🪙'],[/shares|აქცი/i,'📈'],[/cars|მანქან/i,'🚗'],[/house|სახლ/i,'🏠'],[/land|მიწ/i,'🌍'],[/receivable|დებიტ/i,'🧾'],[/valuation|net worth|liquid|ღირებულ|ფული/i,'💎'],[/platform|commission/i,'🛵'],[/backup|device/i,'💾'],[/website/i,'🌐'],[/rule|sort|lands/i,'🧭'],[/fixed|monthly|reorder/i,'🔁'],[/general/i,'⚙️'],[/category/i,'🏷️'],[/count|აღწერ/i,'📋'],[/void/i,'❌'],[/december|january|february|march|april|may|june|july|august|september|october|november|tuesday|monday|wednesday|thursday|friday|saturday|sunday/i,'📆']];
+function emojiHeads(main){main.querySelectorAll('h2,h3,.kpi .lbl,.eg-h>span:first-child').forEach(el=>{if(el.querySelector('.emh'))return;const t=el.textContent.trim();if(!t||/^\p{Extended_Pictographic}/u.test(t)||el.querySelector('svg,.mgIcon'))return;const hit=EMH.find(([r])=>r.test(t));if(hit)el.insertAdjacentHTML('afterbegin',`<i class="emh" aria-hidden="true">${hit[1]}</i>`)})}
 function styleMarsPages(main){
  const view=S.view,h=main.querySelector('.pagehead');
  const active=view!=='connect'&&view!=='overview'&&!!sectionKA[view];
@@ -2313,10 +2365,12 @@ function styleMarsPages(main){
  if(h.querySelector('.actions button,.actions a,.marsPageHelp,.mgImportant,[data-act="impBack"]'))h.classList.add('mgHasTools');
 }
 
+const EMO={overview:'🏠',recap:'⭐',sales:'📈',orders:'🛍️',products:'📦',expenses:'💸',bank:'🏦',pl:'📊',imports:'🚢',owner:'👤',loan:'🏗️',optimo:'🗂️',store:'🏪',count:'📋',tools:'🧰',worth:'💎',settings:'⚙️',more:'☰'};
+const emo=id=>`<i class="em" aria-hidden="true">${EMO[id]||'•'}</i>`;
 function renderShell(){
-  $('#menu').innerHTML=PAGES.map((p,i)=>(p.id==='pl'?'<div class="sep"></div><div class="grp">ფინანსები</div>':p.id==='optimo'?'<div class="sep"></div><div class="grp">მაღაზია</div>':p.id==='worth'?'<div class="sep"></div><div class="grp">პირადი</div>':'')+`<button data-go="${p.id}">${svg(IC[p.id])}${sectionKA[p.id]||p.t}</button>`).join('');
-  $('#tabbar').innerHTML=[['overview','Overview'],['orders','Orders'],['add',''],['expenses','Expenses'],['more','More']].map(([id,t])=>id==='add'?`<button data-go="add" aria-label="New"><span class="plus">+</span></button>`:`<button data-go="${id}">${svg(IC[id],22)}<span>${sectionKA[id]||t}</span></button>`).join('');
-  $('#moreInner').innerHTML='<div class="grab"></div>'+[['recap','Recap'],['orders','Orders'],['optimo','Optimo'],['sales','Sales'],['products','Products'],['store','Store sales'],['count','Stock count'],['tools','Tools'],['bank','Bank import'],['pl','Profit & loss'],['imports','Imports'],['owner','რეზის მოძრაობა'],['loan','Loan'],['worth','Net worth'],['settings','Settings']].map(([id,t])=>`<button data-go="${id}">${svg(IC[id],20)}${sectionKA[id]||t}</button>`).join('');
+  $('#menu').innerHTML=PAGES.map((p,i)=>(p.id==='pl'?'<div class="sep"></div><div class="grp">ფინანსები</div>':p.id==='optimo'?'<div class="sep"></div><div class="grp">მაღაზია</div>':p.id==='worth'?'<div class="sep"></div><div class="grp">პირადი</div>':'')+`<button data-go="${p.id}">${emo(p.id)}${sectionKA[p.id]||p.t}</button>`).join('');
+  $('#tabbar').innerHTML=[['overview','Overview'],['orders','Orders'],['add',''],['expenses','Expenses'],['more','More']].map(([id,t])=>id==='add'?`<button data-go="add" aria-label="New"><span class="plus">+</span></button>`:`<button data-go="${id}">${emo(id)}<span>${sectionKA[id]||t}</span></button>`).join('');
+  $('#moreInner').innerHTML='<div class="grab"></div>'+[['recap','Recap'],['orders','Orders'],['optimo','Optimo'],['sales','Sales'],['products','Products'],['store','Store sales'],['count','Stock count'],['tools','Tools'],['bank','Bank import'],['pl','Profit & loss'],['imports','Imports'],['owner','რეზის მოძრაობა'],['loan','Loan'],['worth','Net worth'],['settings','Settings']].map(([id,t])=>`<button data-go="${id}">${emo(id)}${sectionKA[id]||t}</button>`).join('');
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.brand[data-go]'))e.target.click()});
   document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');
     if(!g){const ph=e.target.closest('.pagehead p');if(ph&&!e.target.closest('a,button')&&PHONE())ph.classList.toggle('open');return}
@@ -2339,7 +2393,7 @@ function setMonth(m){S.month=m;lsSet('af.month',m);fillMonthSel();S.animate=true
 function fillMonthSel(){
   const ms=monthsAvailable();if(!ms.includes(S.month))ms.push(S.month);ms.sort();
   $('#monthSel').innerHTML=ms.slice().reverse().map(m=>`<option value="${m}" ${m===S.month?'selected':''}>${mShort(m)} ${m.slice(0,4)}</option>`).join('');
-  $('#topRecap').textContent=mShort(addMonth(thisMonth(),-1))+' · შეჯამება';topAgo();
+  $('#topRecap').textContent=mShort(addMonth(thisMonth(),-1))+' · შეჯამება';
 }
 function route(){const h=(location.hash||'').slice(1);if(PAGES.some(p=>p.id===h)||h==='add'){S.view=h}S.animate=true;render();if(h==='search'&&S.view!=='connect')setTimeout(()=>openSearch(),300)}
 // how: 'tab' (tab bar, More, sidebar: starts fresh), 'back', or nothing (a link inside a page: Back returns here).
@@ -2377,7 +2431,7 @@ function render(){
   if(!['overview','expenses','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
   const v={owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
   const main=$('#main');const y=window.scrollY;
-  document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main);
+  document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main); emojiHeads(main);
   const anim=S.animate&&!reduced();main.classList.toggle('anim',anim);
   main.classList.remove('nav-push','nav-back','nav-fade');if(anim&&PHONE()){void main.offsetWidth;main.classList.add('nav-'+(S.navAnim||'fade'))}S.navAnim=null;
   if(anim){[...main.children].forEach((c,i)=>{c.classList.add('rise');c.style.setProperty('--i',i)});main.querySelectorAll('.fill').forEach((f,j)=>f.style.setProperty('--j',j%14));main.querySelectorAll('.gy,.bub').forEach((f,j)=>f.style.setProperty('--j',j%40));}
@@ -2413,8 +2467,6 @@ function starfield(cv){
 
 function skyfield(){}
 function applyTheme(t){document.documentElement.dataset.theme=t==='light'?'light':'dark';document.querySelector('meta[name=theme-color]').content=t==='light'?'#FFFFFF':'#0B0D12'}
-function topAgo(){const a=$('#todayAgo');if(a)a.textContent=agoTxt(lastCheck());const b=$('#topAgo');if(b)b.textContent=(S.mcp||S.backend)&&lastCheck()?'Sheet checked '+agoTxt(lastCheck()):''}
-setInterval(topAgo,30000);
 {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(skyfield,200)})}
 
 /* ============================== overview ============================== */
@@ -2629,7 +2681,6 @@ function dayIndex(){let ix=S.mc.get('#days');if(ix)return ix;ix=new Map();
   for(const s of S.sales.values())for(const r of s.rows||[]){if(!r.d)continue;let o=ix.get(r.d);if(!o)ix.set(r.d,o={a:0,n:0,rows:[]});o.a+=+r.a||0;o.n++;o.rows.push(r)}
   S.mc.set('#days',ix);return ix}
 const dayOf=d=>dayIndex().get(d)||{a:0,n:0,rows:[]};
-function lastCheck(){const doc=S.sales.get(thisMonth());return Math.max(+lsGet('af.salesAt')||0,doc&&doc.syncedAt?Date.parse(doc.syncedAt):0)}
 function agoTxt(t){if(!t)return 'not synced yet';const s=(Date.now()-t)/1000;if(s<60)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return dShort(new Date(t).toISOString().slice(0,10))}
 const pctChip=(a,b)=>{if(!b)return '<em class="flat">—</em>';const ch=Math.round((a-b)/b*100);return `<em class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch)}%</em>`};
 function payChip(p){return p==='unknown'?'<span class="chip warn">Not recorded</span>':`<span class="chip">${esc(PAYS[p]||p)}</span>`}
@@ -2646,7 +2697,7 @@ function todayPanel(){
   const end=d>=addDay(t,-13)?t:addDay(d,6);const strip=[];for(let i=13;i>=0;i--)strip.push(addDay(end,-i));
   const smax=Math.max(DAY_TARGET,...strip.map(x=>dayOf(x).a));
   return `<section class="today" id="today"><div class="th"><div><div class="eyebrow"><span class="dot"></span>${isT?'Today':'Day view'} · ${KA_DAYS[wd]}</div><h2>${dLong(d)}</h2></div><span class="spacer"></span>
-   <div class="actions"><span class="ago">Sheet checked <b id="todayAgo">${agoTxt(lastCheck())}</b></span><button class="btn sm" data-day="${addDay(d,-1)}" aria-label="Previous day">‹</button>${isT?'':`<button class="btn sm" data-day="${t}">Today</button>`}<button class="btn sm" data-day="${addDay(d,1)}" aria-label="Next day" ${isT?'disabled':''}>›</button>${S.mcp||S.backend?`<button class="btn sm" data-act="syncSheet" data-label="↻ Refresh">↻ Refresh</button>`:''}</div></div>
+   <div class="actions"><button class="btn sm" data-day="${addDay(d,-1)}" aria-label="Previous day">‹</button>${isT?'':`<button class="btn sm" data-day="${t}">Today</button>`}<button class="btn sm" data-day="${addDay(d,1)}" aria-label="Next day" ${isT?'disabled':''}>›</button>${S.mcp||S.backend?`<button class="btn sm" data-act="syncSheet" data-label="↻ Refresh">↻ Refresh</button>`:''}</div></div>
    <div class="tgrid"><div class="tmain">
     <div class="tbig"><div><div class="lbl">Sales${isT?' so far':''}</div><div class="val num">${cu(D.a)}<small>₾</small></div><div class="tsub"><b class="num">${D.n}</b> order${D.n===1?'':'s'}${D.n?` · avg <b class="num">${gel(D.a/D.n)}</b>`:''}</div></div>
      <div class="tring">${ring(D.a,DAY_TARGET)}<span class="num">${pct(D.a,DAY_TARGET)}%</span><small>of ${fmt(DAY_TARGET)} ₾</small></div></div>
@@ -3109,7 +3160,7 @@ function vExpenses(){
    <div class="toolbar mgExpenseFilters"><div class="seg" role="group" aria-label="Period"><button data-act="expMode" data-v="0" aria-pressed="${!f.all}">${mShort(S.month)}</button><button data-act="expMode" data-v="1" aria-pressed="${f.all}">Period</button></div><input class="input grow" id="xQ" placeholder="ხარჯების ძებნა…" aria-label="ხარჯების ძებნა" value="${esc(f.q)}"></div>
    ${f.all?periodBar({noMonth:true}):''}
 <div class="pagehead mgExpenseActions"><div><div class="eyebrow">${f.all?esc(rangeLabel()):kaM(S.month)+' · '+y}</div><h1>Expenses</h1></div><div class="actions"><button class="btn" data-go="bank">Import bank statement</button><button class="btn" data-go="add">+ Expense</button></div></div>
-   ${loanBox(months,f.all?'this period':mShort(S.month),true)}${latest}${groups||`<div class="panel empty"><b>No expenses ${f.q?'match':'yet'}</b>${f.q?'Try another search.':'Import a bank statement or add one by hand.'}</div>`}
+   ${payOrdersPanel()}${loanBox(months,f.all?'this period':mShort(S.month),true)}${latest}${groups||`<div class="panel empty"><b>No expenses ${f.q?'match':'yet'}</b>${f.q?'Try another search.':'Import a bank statement or add one by hand.'}</div>`}
    <p class="hint" style="margin-top:12px">Tap a category to see its payments, then tap a payment to change it.</p>`);
 }
 /* ============================== sales ============================== */
@@ -3118,16 +3169,16 @@ function vSales(){
   const q=S.salesQ.toLowerCase();const rows=(doc?.rows||[]).filter(r=>!q||[r.c,r.p,PAYS[r.pay]].join(' ').toLowerCase().includes(q));
   const sid=sheetId();const days=m===thisMonth()?new Date().getDate():daysIn(m);
   return loadingOr(`<div class="pagehead"><div><div class="eyebrow">${kaM(m)} · ${m.slice(0,4)}</div><h1>Sales</h1><p>${doc&&doc.virtual?`From the store register: shop, Wolt/Glovo and delivery orders, live as they are rung up. ${(doc.rows||[]).filter(r=>!r.paid).length?`<b>${gel((doc.rows||[]).filter(r=>!r.paid).reduce((a,r)=>a+r.a,0))} not paid yet.</b>`:''}`:`From your order sheet <a href="https://docs.google.com/spreadsheets/d/${esc(sid)}/edit" target="_blank" rel="noopener">ასტრომანის შეკვეთები</a>. Each month is its tab in the sheet; one sync makes every month match the sheet.`}</p></div>
-  <div class="actions">${S.mcp||S.backend?`<button class="btn" data-act="syncSheet" data-label="↻ Sync now">↻ Sync now</button>`:''}<button class="btn" data-act="pickOrders">Upload orders file</button><input type="file" id="ordersFile" accept=".xlsx,.xls,.csv,.ods,.txt,text/plain" hidden></div></div>
+  </div>
   <div class="kpis"><div class="kpi"><div class="lbl">Sales</div><div class="val num">${cu(M.sales)}<small>₾</small></div><div class="delta">${doc?('Updated '+new Date(doc.syncedAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Not loaded yet'}</div></div>
   <div class="kpi"><div class="lbl">Orders</div><div class="val num">${cu(M.orders)}</div><div class="delta">${(M.orders/Math.max(1,days)).toFixed(1)} per day</div></div>
-  <div class="kpi"><div class="lbl">Average order</div><div class="val num">${cu(M.aov)}<small>₾</small></div><div class="delta">${esc(doc?.source||'')}${doc?.locked?' · kept, sheet sync never replaces it':''}</div></div>
+  <div class="kpi"><div class="lbl">Average order</div><div class="val num">${cu(M.aov)}<small>₾</small></div></div>
   <div class="kpi"><div class="lbl">Per day</div><div class="val num">${cu(M.sales/Math.max(1,days))}<small>₾</small></div><div class="delta">target 1,000 ₾ · ${pct(M.sales/Math.max(1,days),1000)}%</div></div></div>
   <div class="grid g3"><div class="panel chart"><h2>Sales by day</h2><p class="sub">Hover or tap a bar for the day's total. Dashed line is the 1,000 ₾/day target.</p>${dailyChart(M)}</div>${channels(M)}</div>
   <div class="toolbar mt"><input class="input grow" id="sQ" placeholder="Search customer, product, payment…" value="${esc(S.salesQ)}"><span class="muted small">${rows.length} of ${M.orders} orders</span></div>
-  ${rows.length?`<div class="tablewrap"><table class="ordl"><thead><tr><th>Date</th><th>Customer</th><th>Product</th><th>Payment</th><th class="r">Amount</th></tr></thead><tbody>${rows.slice().reverse().map((r,i,A)=>(i===0||A[i-1].d!==r.d?dayHead(r.d,A):'')+`<tr><td class="num">${esc(r.d||'—')}</td><td>${esc(r.c)}</td><td style="min-width:200px">${esc(r.p)}${r.no?' <span class="chip warn">not in Optimo</span>':''}</td><td>${r.pay==='unknown'?'<span class="chip warn">Not recorded</span>':r.pay==='personal'?'<span class="chip">Rezi personal</span>':esc(PAYS[r.pay]||r.pay)}</td><td class="r num">${gel(r.a)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="panel empty"><b>No sales for ${mLabel(m)}</b>${S.mcp||S.backend?'Press “Sync now” to pull them in.':'Download your order sheet and upload it here.'}</div>`}`);
+  ${rows.length?`<div class="tablewrap"><table class="ordl"><thead><tr><th>Date</th><th>Customer</th><th>Product</th><th>Payment</th><th class="r">Amount</th></tr></thead><tbody>${rows.slice().reverse().map((r,i,A)=>(i===0||A[i-1].d!==r.d?salesDayHead(r.d,A):'')+`<tr><td class="num">${esc(r.d||'—')}</td><td>${esc(r.c)}</td><td style="min-width:200px">${esc(r.p)}${r.no?' <span class="chip warn">not in Optimo</span>':''}</td><td>${r.pay==='unknown'?'<span class="chip warn">Not recorded</span>':r.pay==='personal'?'<span class="chip">Rezi personal</span>':esc(PAYS[r.pay]||r.pay)}</td><td class="r num">${gel(r.a)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="panel empty"><b>No sales for ${mLabel(m)}</b>${S.mcp||S.backend?'Press “Sync now” to pull them in.':'Download your order sheet and upload it here.'}</div>`}`);
 }
-function dayHead(d,A){const R=A.filter(x=>x.d===d);return `<tr class="dayrow"><td colspan="5">${d?esc(new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})):'No date'}${d===today()?' · <b>today</b>':''} · ${R.length} order${R.length>1?'s':''}<b class="num r">${gel(R.reduce((a,x)=>a+x.a,0))}</b></td></tr>`}
+function salesDayHead(d,A){const R=A.filter(x=>x.d===d);return `<tr class="dayrow"><td colspan="5">${d?esc(new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})):'No date'}${d===today()?' · <b>today</b>':''} · ${R.length} order${R.length>1?'s':''}<b class="num r">${gel(R.reduce((a,x)=>a+x.a,0))}</b></td></tr>`}
 function dailyChart(M){
   const days=daysIn(M.m);const v=Array(days).fill(0);
   M.rows.forEach(r=>{if(r.d&&r.d.startsWith(M.m)){v[+r.d.slice(8)-1]+=r.a}});
@@ -3155,112 +3206,8 @@ function parseDateCell(v){
   if(mt){const dd=+mt[1],mm=+mt[2];if(dd<1||dd>31||mm<1||mm>12)return null;let y=mt[3]?+mt[3]:null;if(y&&y<100)y+=2000;return {y,m:mm,d:dd}}
   const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(iso)return {y:+iso[1],m:+iso[2],d:+iso[3]};return null;
 }
-function parseOrdersWorkbook(wb,source,file){
-  const defY=new Date().getFullYear();const out={};const tabs=[];
-  for(const name of wb.SheetNames){
-    if(/იმპორტ|import|report/i.test(name))continue;   // shipment and report tabs are not orders
-    const ws=wb.Sheets[name];const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});if(!aoa.length)continue;
-    if(/income statement|შემოსავლები/i.test(aoa.slice(0,8).flat().join(' ')))continue;   // monthly income-statement tabs
-    const tym=tabYM(name,defY);
-    let hi=-1;for(let i=0;i<Math.min(8,aoa.length);i++){if(aoa[i].some(c=>/თანხა|amount|price|ფასი/i.test(String(c)))){hi=i;break}}
-    const hdr=hi>=0?aoa[hi].map(c=>String(c).toLowerCase()):[];
-    const body=aoa.slice(hi+1);const ncol=Math.min(20,Math.max(...aoa.slice(0,60).map(r=>r.length)));
-    const score=(f)=>{const s=Array(ncol).fill(0);body.slice(0,400).forEach(r=>{for(let c=0;c<ncol;c++)if(f(r[c],c))s[c]++});return s};
-    const best=(s,ex=[])=>{let bi=-1,bv=0;s.forEach((v,i)=>{if(!ex.includes(i)&&v>bv){bv=v;bi=i}});return bi};
-    const hdrIdx=re=>hdr.findIndex(h=>re.test(h));
-    let amtCol=hdrIdx(/თანხა|amount|price|ფასი/);
-    const dateS=score(v=>{const p=parseDateCell(v);return !!(p&&p.m)});
-    const payS=score(v=>{const p=normPay(v);return p!=='unknown'&&p!=='other'});
-    if(amtCol<0){const numS=score(v=>{const n=typeof v==='number'?v:parseNum(v);return n>=5&&n<100000});amtCol=best(numS,[best(dateS)])}
-    const dateCol=best(dateS,[amtCol]);const payCol=hdrIdx(/გადახდ|payment/)>=0?hdrIdx(/გადახდ|payment/):best(payS,[amtCol,dateCol]);
-    let custCol=hdrIdx(/დამკვეთ|customer|client/),prodCol=hdrIdx(/პროდუქტ|product|item|დასახელ/);
-    if(custCol<0){custCol=best(score(v=>/ფილიალი|wolt|ვოლტი|filiali|საიტი/i.test(String(v))),[amtCol,dateCol,payCol])}
-    if(prodCol<0&&custCol>=0)prodCol=custCol+1;
-    let stCol=-1;hdr.forEach((h,i)=>{if(/სტატუს|status/.test(h))stCol=i});if(stCol<0)stCol=best(score(v=>/დასრულ|მიმდინარ|გამზად/.test(String(v))));
-    if(amtCol<0)continue;if(hi<0&&!tym)continue;if(!tym&&dateCol<0)continue;
-    const tY=tabYear(name);let n=0,skipped=0,cancelled=0,typos=0;
-    for(const r of body){
-      const raw=r[amtCol];const a=typeof raw==='number'?raw:parseNum(raw);if(!a||a<=0)continue;
-      const st=stCol>=0?String(r[stCol]||''):'';if(/გაუქმ|cancel/i.test(st)){cancelled++;continue}
-      const p=dateCol>=0?parseDateCell(r[dateCol]):null;
-      let y=p?.y||tY||defY,m=p?.m,d=p?.d||null;
-      if(tym){
-        // Inside a monthly tab the tab decides the month and the year; the typed date only gives the day.
-        // Typos like 14.11 or 2.20 in the October tab, and 2.1 for 2.10, all stay in October.
-        if(p&&p.m!==tym.m&&p.m*10!==tym.m)typos++;
-        y=tym.y;m=tym.m;
-        if(!d){const dd=+(String(r[dateCol]||'').match(/^\s*(\d{1,2})\b/)||[])[1];if(dd>=1&&dd<=31)d=dd}
-        if(d>daysIn(y+'-'+String(m).padStart(2,'0')))d=null;
-      }
-      if(!m){skipped++;continue}
-      const key=y+'-'+String(m).padStart(2,'0');
-      const row={d:d?key+'-'+String(d).padStart(2,'0'):'',c:String(custCol>=0?r[custCol]:'').trim().slice(0,80),p:String(prodCol>=0?r[prodCol]:'').trim().slice(0,140),pay:normPay(payCol>=0?r[payCol]:''),a:Math.round(a*100)/100};
-      if(r.some(c=>/ოპტიმოში\s*(არ|არა)|ოპტიმოში\s+არ/i.test(String(c))))row.no=1;
-      (out[key]||(out[key]={rows:[],tabs:new Set()})).rows.push(row);out[key].tabs.add(name);n++;
-    }
-    tabs.push({name,n,skipped,cancelled,typos,tym});
-  }
-  const months=Object.keys(out).sort().map(k=>{const rows=out[k].rows.sort((a,b)=>(a.d||'').localeCompare(b.d||''));const total=rows.reduce((a,r)=>a+r.a,0);const old=S.sales.get(k);const oldTotal=old?old.rows.reduce((a,r)=>a+r.a,0):null;return {m:k,rows,total,count:rows.length,tabs:[...out[k].tabs],oldTotal,oldCount:old?old.rows.length:null,locked:!!(old&&old.locked),pick:file?!old&&k.startsWith(String(defY)):!(old&&(old.hist||old.locked))&&k.startsWith(String(defY))&&[...out[k].tabs].some(t=>tabYM(t,defY))&&!(oldTotal!=null&&(total<oldTotal-1||rows.length<old.rows.length))}});
-  return {months,tabs,source,file:!!file,typos:tabs.reduce((a,t)=>a+t.typos,0)};
-}
-function findSheetText(x,d=0){if(d>6||x==null)return null;if(typeof x==='string')return x.includes('## Sheet name:')?x:null;if(typeof x==='object'){for(const k of Object.keys(x)){const r=findSheetText(x[k],d+1);if(r)return r}}return null}
-function findB64(x,depth=0){
-  if(depth>6||x==null)return null;
-  if(typeof x==='string'){const s=x.trim();if(s.length>200&&/^[A-Za-z0-9+/=\r\n_-]+$/.test(s.slice(0,500)))return s.replace(/\s/g,'');if(s.startsWith('{')){try{return findB64(JSON.parse(s),depth+1)}catch(e){}}return null}
-  if(Array.isArray(x)){let b=null;for(const v of x){const r=findB64(v,depth+1);if(r&&(!b||r.length>b.length))b=r}return b}
-  if(typeof x==='object'){let b=null;for(const k of Object.keys(x)){const r=findB64(x[k],depth+1);if(r&&(!b||r.length>b.length))b=r}return b}
-  return null;
-}
-function wbFromText(text){
-  text=text.replace(/^﻿/,'');const wb=XLSX.utils.book_new();
-  const parts=text.split(/^## Sheet name:\s*(.*)$/m);
-  if(parts.length<3)return XLSX.read(text,{type:'string',raw:true});
-  const used=new Set();
-  for(let i=1;i<parts.length;i+=2){let name=(parts[i]||'Sheet').trim().slice(0,31)||'Sheet';while(used.has(name))name=name.slice(0,28)+'_'+i;used.add(name);
-    const csv=(parts[i+1]||'').replace(/^\n/,'');const w=XLSX.read(csv||' ',{type:'string',raw:true});XLSX.utils.book_append_sheet(wb,w.Sheets[w.SheetNames[0]],name)}
-  return wb;
-}
 function wbFromBytes(u8){if(u8[0]===0x50&&u8[1]===0x4B)return XLSX.read(u8,{type:'array',cellDates:true});if(u8[0]===0xD0&&u8[1]===0xCF)return XLSX.read(u8,{type:'array',cellDates:true});const t=new TextDecoder('utf-8').decode(u8);return wbFromText(t)}
 function readFile(file,cb){const r=new FileReader();r.onload=()=>{try{cb(wbFromBytes(new Uint8Array(r.result)))}catch(e){toast('Couldn’t read that file. Save it as .xlsx or .csv and try again.')}};r.readAsArrayBuffer(file)}
-async function syncSheet(btn){
-  const sid=sheetId();
-  btn.disabled=true;btn.textContent='Reading sheet…';
-  try{
-    const fetchWb=async(input)=>{
-      const res=await S.mcp.callTool('Google Drive','download_file_content',input,{cache:false});
-      for(const x of [res.payload,res.structuredContent,res.content]){const t=findSheetText(x);if(t)return wbFromText(t)}
-      const b64=findB64(res.payload)||findB64(res.structuredContent)||findB64(res.content);
-      if(b64){const bin=atob(b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return wbFromBytes(u8)}
-      return null};
-    let wb=null;
-    await xlsxReady();
-    if(S.backend){const r=await S.backend.orders(sid);wb=wbFromSheets(r.sheets)}
-    else{
-      try{wb=await fetchWb({fileId:sid,exportMimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}catch(e){if(['server_not_connected','needs_reauth','not_in_manifest','blocked_by_policy'].includes(e&&e.code))throw e}
-      if(!wb||!wb.SheetNames.length)wb=await fetchWb({fileId:sid});
-      if(!wb||!wb.SheetNames.length)throw {message:'The sheet came back in a format this page can’t read. Use “Upload orders file” instead.'};
-    }
-    const P=parseOrdersWorkbook(wb,'Google Sheet');if(!P.months.length)throw {message:'No orders found in the sheet'};
-    btn.textContent='Updating…';
-    const res=await applySheet(P,true);toast(syncSummary(res,true),7000);if(res.done.length){S.animate=true;render()}
-  }catch(e){
-    const c=e&&e.code;const msg=c==='server_not_connected'?'Google Drive isn’t connected. Add it in claude.ai Settings → Connectors, or upload the file.':c==='needs_reauth'?'Reconnect Google Drive in claude.ai Settings → Connectors.':c==='not_in_manifest'?'Google Drive access was declined for this page.':c==='tool_error'?('Google Drive refused: '+(e.message||'')):errMsg(e);
-    toast(msg);
-  }finally{btn.disabled=false;btn.textContent=btn.dataset.label||'↻ Sync now'}
-}
-function openSalesPreview(){
-  const P=S.salesPreview;if(!P.months.length){toast('No orders found in that file');return}
-  modal(`<h3>Update sales from ${esc(P.source)}</h3><p class="muted small">Found ${P.months.reduce((a,m)=>a+m.count,0)} orders in ${P.months.length} months. Ticked months replace what's stored now.</p>
-  <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th></th><th>Month</th><th>From tab</th><th class="r">Orders</th><th class="r">Total</th><th class="r">Stored now</th><th class="r">Change</th></tr></thead><tbody>
-  ${P.months.map((m,i)=>{const ch=m.oldTotal==null?null:m.total-m.oldTotal;return `<tr><td><input type="checkbox" data-pi="${i}" ${m.pick?'checked':''} ${m.locked&&!P.file?'disabled':''} aria-label="Update ${mLabel(m.m)}"></td><td>${mLabel(m.m)}${m.locked?' <span class="chip">uploaded from file, kept</span>':''}</td><td class="small muted">${esc(m.tabs.join(', '))}</td><td class="r num">${m.count}</td><td class="r num">${gel(m.total)}</td><td class="r num muted">${m.oldTotal==null?'—':gel(m.oldTotal)}</td><td class="r num ${ch>0?'up':ch<0?'down':''}">${ch==null?'new':Math.abs(ch)<1?'same':(ch>0?'+':'')+fmt(ch)}${ch<-1?'<div class="hint keep">Sheet has less than stored. Check before updating.</div>':''}</td></tr>`}).join('')}
-  </tbody></table></div>
-  <div class="foot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="spSave" ${S.canWrite?'':'disabled'}>Update selected months</button></div>`,true);
-  document.querySelectorAll('[data-pi]').forEach(c=>c.onchange=()=>{P.months[+c.dataset.pi].pick=c.checked});
-  $('#spSave').onclick=async()=>{const pick=P.months.filter(m=>m.pick);if(!pick.length){toast('Tick at least one month');return}$('#spSave').disabled=true;
-    try{for(const m of pick){await S.db.doc('sales/'+m.m).set(salesDoc(m,P.source,P.file))}
-      closeModal();toast('Updated '+pick.length+' month'+(pick.length>1?'s':''));S.animate=true;render()}catch(e){toast(errMsg(e));$('#spSave').disabled=false}};
-}
-
 /* ============================== bank import ============================== */
 function vBank(){
   const B=S.bank;
@@ -5026,7 +4973,7 @@ function storeLive(){
    <div class="kpi"><div class="lbl">Cash taken</div><div class="val num">${cu(by.cash||0)}<small>₾</small></div><div class="delta">${Object.entries(by).filter(([k])=>k!=='cash').map(([k,v])=>(POSPAY[k]||k)+' '+gel(v)).join(' · ')||'no card payments'}</div></div>
    <div class="kpi"><div class="lbl">In the drawer now</div><div class="val num">${cu(drawer)}<small>₾</small></div><div class="delta">${shifts.filter(s=>!s.closedAt).length?'expected cash in open shifts':'no open shift'}</div></div>
    <div class="kpi"><div class="lbl">Voided</div><div class="val num">${cu(voids.length)}</div><div class="delta">${voids.length?gel(voids.reduce((a,o)=>a+o.total,0))+' cancelled':'nothing cancelled'}</div></div></div>
-  <div class="grid g3b"><div class="stack">${reconPanel(d)}<div class="panel"><div class="row"><h2 style="margin:0">Sales</h2><span class="spacer"></span><span class="muted small">${all.length?'newest first':''}</span></div>
+  <div class="grid g3b"><div class="stack">${storeReconPanel(d)}<div class="panel"><div class="row"><h2 style="margin:0">Sales</h2><span class="spacer"></span><span class="muted small">${all.length?'newest first':''}</span></div>
    ${all.length?`<div class="olist mt">${all.map(o=>storeOrderRow(o)).join('')}</div>`:`<div class="empty"><b>${isT?'No register sales yet today':'No register sales on this day'}</b>${isT?'<span>Sales show up here within a minute of the consultant pressing Confirm.</span>':''}</div>`}</div></div>
   <div class="stack"><div class="panel"><h2>By consultant</h2><p class="sub">Who sold what today.</p>${Object.keys(byU).length?`<div class="flow">${Object.entries(byU).sort((a,b)=>b[1].a-a[1].a).map(([k,u])=>`<div class="ln"><span class="k"><b>${esc(k)}</b><div class="small muted">${u.n} sale${u.n===1?'':'s'}</div></span><span class="v num">${gel(u.a)}</span></div>`).join('')}</div>`:'<div class="muted">—</div>'}</div>
    <div class="panel mt"><h2>Shifts</h2><p class="sub">Opened with the cash in the drawer; closed with the counted cash.</p>${shifts.length?`<div class="flow">${shifts.map(s=>{const E=shiftExpected(s);const diff=s.closedAt?r2(s.closeCash-E):null;return `<div class="ln"><span class="k"><b>${esc(s.user?s.user.name:'?')}</b> ${s.closedAt?'<span class="chip">closed</span>':'<span class="chip good">open</span>'}<div class="small muted">${dtShort(s.openedAt)} → ${s.closedAt?dtShort(s.closedAt):'…'} · opened with ${gel(s.openCash)}${(s.moves||[]).length?' · '+s.moves.length+' cash move'+(s.moves.length>1?'s':''):''}</div></span><span class="v num">${s.closedAt?`${gel(s.closeCash)}<div class="small ${Math.abs(diff)<0.01?'muted':diff<0?'neg':''}">${Math.abs(diff)<0.01?'matches':(diff>0?'+':'−')+gel(Math.abs(diff))+' vs expected'}</div>`:`${gel(E)}<div class="small muted">expected</div>`}</span></div>`}).join('')}</div>`:'<div class="muted">No shift on this day.</div>'}</div>
@@ -5331,10 +5278,10 @@ function customers(){
 function vOrders(){
   const T=S.ord.tab;const m=S.month;
   const C=customers();const L=monthOrders(m);
-  const tabs=[['list','Orders · '+fmt(L.filter(o=>o.status!=='void').length)],['new','+ New order'],['customers','Customers · '+fmt(C.M.size)],['pay','Payment check'],['import','Import from sheet']];
+  const tabs=[['list','Orders · '+fmt(L.filter(o=>o.status!=='void').length)],['new','+ New order'],['customers','Customers · '+fmt(C.M.size)],['pay','Payment check']];
   const head=`<div class="pagehead"><div><div class="eyebrow">${esc(mLabel(m))} · შეკვეთები</div><h1>Orders</h1></div><div class="actions"><button class="btn primary" data-act="or_tab" data-v="new">+ New order</button></div></div>
   <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${T===k}" data-act="or_tab" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const body=T==='new'?ordNew():T==='customers'?ordCustomers():T==='pay'?ordPayCheck():T==='import'?ordImport():ordList(L);
+  const body=T==='new'?ordNew():T==='customers'?ordCustomers():T==='pay'?ordPayCheck():ordList(L);
   return loadingOr(head+body);
 }
 // open online orders (delivery and Extra, any month): the first thing on the Orders page, newest first
@@ -5529,7 +5476,7 @@ async function ofSave(btn){
   catch(e){toast(errMsg(e));btn.disabled=false}
 }
 /* ---------- one order ---------- */
-function orderModal(id){
+function custOrderModal(id){
   const o=S.pos.get(id);if(!o)return;const c=chOf(o);const cu=custOf(o)||{};
   S.oe={id,ch:c,lines:o.lines.map(l=>({...l})),q:''};
   const regCash=!o.src&&o.pay==='cash'&&o.shift;
@@ -5646,75 +5593,6 @@ function ordPayCheck(){
    ${R.platform.length?`<h4 class="mt">Platform & courier payouts</h4><div class="small muted">${R.platform.map(t=>esc(dShort(t.date)+' '+(t.party||'').slice(0,24)+' '+gel(t.gel))).join(' · ')}</div>`:''}</div></div>
   ${R.match.length?`<details class="panel mt"><summary><b>Matched · ${R.match.length}</b></summary><div class="tablewrap"><table><tbody>${R.match.map(([r,t])=>`<tr><td class="num">${esc(dShort(r.d))}</td><td>${esc(r.c||'')} <span class="muted small">${esc(PAYS[r.pay]||r.pay)}</span></td><td class="r num">${gel(r.a)}</td><td class="small muted">→ ${esc(ACC[t.acct]?ACC[t.acct].en:t.acct)} ${esc(dShort(t.date))} ${gel(t.gel)}</td></tr>`).join('')}</tbody></table></div></details>`:''}`;
 }
-/* ---------- import a month from the order sheet ----------
-   Sheet rows already rung on the register (same amount, same or next day) are not added again; they only lend
-   the customer's phone and address to the register sale. The rest become orders of their own (src 'sheet').
-   Importing twice adds nothing twice. */
-const SHEET_ST={'დასრულებული':'done','აღებული':'out','გამზადებული':'ready','გასამზადებელი':'new'};
-async function importRead(btn){
-  if(!S.backend){toast('Open Mars from its own address to read the sheet');return}
-  btn.disabled=true;btn.textContent='Reading the sheet…';const m=S.month;
-  try{
-    const wb=await S.backend.orders(sheetId());const y=+m.slice(0,4);
-    const tabs=(wb.sheets||[]).filter(s=>{const t=tabYM(s.name,y);return t&&t.y+'-'+String(t.m).padStart(2,'0')===m});
-    if(!tabs.length)throw {message:'No tab for '+mLabel(m)+' in the order sheet'};
-    const rows=[];tabs.forEach(sh=>{const {C,body}=cxTab(sh);const tm=cxMonth(sh.name);body.forEach((r,i)=>{const x=cxRow(r,C,{kind:'main',k:'main',ty:y,tm,td:0,y,m:+m.slice(5),year:y});const a=x?x.amt:0;if(!x||!(a>0))return;
-      const p=parseDateCell(C.date>=0?r[C.date]:'');const dd=p&&p.d?p.d:+(String(C.date>=0?r[C.date]:'').match(/^\s*(\d{1,2})/)||[])[1]||1;
-      rows.push({...x,i,tab:sh.name,day:m+'-'+String(Math.min(dd,daysIn(m))).padStart(2,'0'),c:x.nRaw,pay:normPay(x.pay)})})});
-    S.imp={m,plan:importPlan(m,rows),at:Date.now()};
-  }catch(e){toast(errMsg(e))}
-  btn.disabled=false;render();
-}
-function importPlan(m,rows){
-  const reg=[...S.pos.values()].filter(o=>o&&o.lines&&String(o.day||'').startsWith(m)&&o.src!=='sheet');
-  const done=new Set([...S.pos.values()].filter(o=>o&&o.src==='sheet').map(o=>o.imp));
-  const used=new Set();const dd=(a,b)=>Math.abs(Date.parse(a)-Date.parse(b))/864e5;const alive=o=>o.status!=='void';
-  const find=(a,day,maxd,tol=0.01)=>{let best=null,bd=9,ba=1e9;reg.forEach(o=>{if(used.has(o.id)||!alive(o))return;const da=Math.abs((+o.total||0)-a);if(da>=tol)return;const d=dd(o.day,day);if(d<=maxd&&(d<bd||(d===bd&&da<ba))){bd=d;ba=da;best=o}});return best};
-  const keyOf=r=>hash(m+'|'+r.tab+'|'+r.i+'|'+r.amt+'|'+r.p);
-  const live=rows.filter(r=>!r.cancel),canc=rows.filter(r=>r.cancel);
-  const pairs=[],add=[],conflicts=[],skipped=[],priceDiff=[];const paired=new Set();
-  const pair=(r,o)=>{used.add(o.id);paired.add(r);pairs.push([r,o])};
-  // same day first, then the next day, so a row never takes another day's sale of the same price
-  for(const maxd of [0,1])live.forEach(r=>{if(paired.has(r))return;const o=find(r.amt,r.day,maxd);if(o)pair(r,o)});
-  // several sheet rows of one customer and day rung as one sale (69 + 49 = 118)
-  const grp={};live.filter(r=>!paired.has(r)).forEach(r=>{const k=r.day+'|'+(r.p||r.c);(grp[k]||(grp[k]=[])).push(r)});
-  Object.values(grp).forEach(g=>{if(g.length<2)return;const o=find(r2(g.reduce((a,r)=>a+r.amt,0)),g[0].day,1);if(o)g.forEach(r=>pair(r,o))});
-  // the same sale at a slightly different price (sheet 50, register 55): the register's price stands
-  const sameWay=(a,b)=>a===b||(['pos','bog','tbc'].includes(a)&&['pos','bog','tbc'].includes(b));
-  live.forEach(r=>{if(paired.has(r))return;let best=null,ba=1e9;reg.forEach(o=>{if(used.has(o.id)||!alive(o)||o.day!==r.day||!sameWay(o.pay,r.pay))return;const da=Math.abs((+o.total||0)-r.amt);if(da<=Math.max(5,r.amt*0.1)&&da<ba){ba=da;best=o}});if(best){pair(r,best);priceDiff.push([r,best])}});
-  live.forEach(r=>{if(paired.has(r))return;if(done.has(keyOf(r)))skipped.push(r);else add.push({...r,key:keyOf(r)})});
-  canc.forEach(r=>{const o=find(r.amt,r.day,1);if(o){used.add(o.id);conflicts.push([r,o])}});
-  const attach=[];const seen=new Set();pairs.forEach(([r,o])=>{if(seen.has(o.id))return;seen.add(o.id);if((r.p||(r.a&&!/^(გაიტანს)$/i.test(r.a)))&&!custOf(o))attach.push([r,o])});
-  const regOnly=reg.filter(o=>alive(o)&&!used.has(o.id)&&o.src!=='mars');
-  return {rows,pairs,add,conflicts,attach,skipped,regOnly,priceDiff};
-}
-function sheetCh(r){if(r.pay==='wolt')return 'wolt';if(r.pay==='glovo')return 'glovo';if(r.pay==='extra')return 'extra';return r.p||(r.a&&!/^(ფილიალი)$/i.test(r.a))?'delivery':'shop'}
-function ordImport(){
-  const m=S.month;const I=S.imp&&S.imp.m===m?S.imp.plan:null;const rf=regFrom();
-  const sum=a=>a.reduce((x,r)=>x+(+r.amt||0),0);
-  return `<div class="panel"><h2>Bring ${esc(mLabel(m))} in from the order sheet</h2><p class="sub">Reads the ${esc(mLabel(m))} tab of <b>ასტრომანის შეკვეთები</b> and compares it with the register. Orders already rung on the register are not added twice — they only get the customer's phone and address. Everything else becomes an order here, with its address. You can run it again any time; nothing is added twice.</p>
-   <div class="row"><button class="btn primary" data-act="or_impread">${I?'↻ Read again':'Read the sheet'}</button>${I?`<span class="muted small">${I.rows.length} rows read</span>`:''}<span class="spacer"></span><span class="small muted">Sales book from the register since <b>${esc(mLabel(rf))}</b></span></div></div>
-  ${I?`<div class="kpis"><div class="kpi"><div class="lbl">To add</div><div class="val num">${I.add.length}</div><div class="delta">${gel(sum(I.add))} · not on the register</div></div><div class="kpi"><div class="lbl">Already on the register</div><div class="val num">${I.pairs.length}</div><div class="delta">${I.attach.length} get phone + address</div></div><div class="kpi"><div class="lbl">Cancelled in sheet, sold on register</div><div class="val num ${I.conflicts.length?'neg':''}">${I.conflicts.length}</div><div class="delta">${gel(I.conflicts.reduce((a,[r])=>a+r.amt,0))} · check these</div></div><div class="kpi"><div class="lbl">Only on the register</div><div class="val num">${I.regOnly.length}</div><div class="delta">${gel(I.regOnly.reduce((a,o)=>a+(+o.total||0),0))}</div></div></div>
-   <div class="panel"><h2>To add · ${I.add.length}</h2>${I.add.length?`<div class="tablewrap"><table><tbody>${I.add.map(r=>`<tr><td class="num">${esc(dShort(r.day))}</td><td>${chChip(sheetCh(r))}</td><td><b>${esc(r.c||'')}</b><div class="small muted num">${esc(fmtPh(r.p))}</div></td><td class="small">${esc((r.prod||'').slice(0,50))}<div class="muted">${esc((r.a||'').slice(0,60))}</div></td><td class="small">${esc(PAYS[r.pay]||r.pay)}</td><td class="r num">${gel(r.amt)}</td><td class="small muted">${esc(r.st)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Nothing new.</div>'}</div>
-   ${I.priceDiff.length?`<div class="panel"><h2>Same sale, different price</h2><p class="sub">The sheet and the register disagree on the price; the register's price is kept.</p><div class="flow">${I.priceDiff.map(([r,o])=>`<div class="ln click" data-act="or_open" data-id="${esc(o.id)}" style="cursor:pointer"><span class="k">${esc(dShort(r.day))} · ${esc(r.prod||'')} · sheet ${gel(r.amt)}</span><b class="num">register ${gel(o.total)}</b></div>`).join('')}</div></div>`:''}
-   ${I.conflicts.length?`<div class="panel"><h2>Check these</h2><p class="sub">Cancelled in the sheet but still a sale on the register. If they really were cancelled, cancel them on the register (or here under Orders) so the stock comes back.</p><div class="flow">${I.conflicts.map(([r,o])=>`<div class="ln click" data-act="or_open" data-id="${esc(o.id)}" style="cursor:pointer"><span class="k">${esc(dShort(r.day))} · ${esc(r.prod||'')} · ${esc(PAYS[r.pay]||r.pay)}</span><b class="num">${gel(r.amt)}</b></div>`).join('')}</div></div>`:''}
-   <div class="row mt"><label class="row small"><input type="checkbox" id="impBook" ${rf<=m?'checked':''}> From ${esc(mLabel(m))} on, take the sales book from the register and these orders (instead of the sheet)</label><span class="spacer"></span><button class="btn primary" data-act="or_impgo" ${I.add.length||I.attach.length?'':'disabled'}>Import ${I.add.length} order${I.add.length===1?'':'s'} + ${I.attach.length} address${I.attach.length===1?'':'es'}</button></div>`:''}`;
-}
-async function importGo(btn){
-  const I=S.imp&&S.imp.plan;const m=S.imp&&S.imp.m;if(!I)return;btn.disabled=true;btn.textContent='Importing…';let n=0;
-  try{
-    for(const r of I.add){const ch=sheetCh(r);const q=Math.max(1,Math.round(r.qty||1));const st=SHEET_ST[r.st]||'done';
-      const o={id:'s'+r.key,src:'sheet',imp:r.key,ch,at:new Date(r.day+'T12:00:00').toISOString(),day:r.day,user:{id:'sheet',name:'Order sheet'},shift:null,device:'sheet',
-        lines:[{b:null,n:r.prod||'—',q,p:r2(r.amt/q),d:0,img:null}],sub:r.amt,disc:0,total:r.amt,pay:r.pay,cash:r.amt,change:0,receipt:false,note:'',status:'ok',no:null,
-        paid:!(r.pay==='pending'||(r.pay==='cod'&&st!=='done'))};
-      if(r.p||(ADDR_CH.has(ch)&&r.a))o.dl={name:r.n||'',phone:r.p||'',addr:r.a||'',fee:0,st,seen:{at:o.at,by:'Order sheet'},log:[{st,at:o.at,by:'Order sheet'}]};
-      await S.db.doc('pos/'+o.id).set(o);n++}
-    for(const [r,o] of I.attach){const ch=o.ch||(r.pay==='extra'?'extra':'delivery');const st=SHEET_ST[r.st]||'done';
-      await S.db.doc('pos/'+o.id).set({...o,ch,dl:{name:r.n||'',phone:r.p||'',addr:r.a||'',fee:o.ship||0,st,seen:{at:o.at,by:'Order sheet'},log:[{st,at:new Date().toISOString(),by:'Order sheet'}]}});n++}
-    if($('#impBook')&&$('#impBook').checked&&regFrom()>m)await saveCfg({regFrom:m});
-    toast('Imported '+I.add.length+' orders and '+I.attach.length+' addresses for '+mLabel(m),7000);S.imp=null;S.ord.tab='list';render();
-  }catch(e){toast(errMsg(e)+' — saved '+n);btn.disabled=false;btn.textContent='Import'}
-}
 async function ordersAct(a,b){
   const F=S.of;
   if(a==='or_tab'){S.ord.tab=b.dataset.v;if(S.ord.tab==='new'&&!S.of)S.of=ofNew();S.animate=true;render();window.scrollTo({top:0});if(S.ord.tab==='new'){const f=$('#ofPaste')||$('#ofPhone');if(f)f.focus()}return}
@@ -5722,7 +5600,7 @@ async function ordersAct(a,b){
   if(a==='or_fst'){S.ord.f.st=S.ord.f.st===b.dataset.v&&b.dataset.v.startsWith('st:')?'all':b.dataset.v;S.ord.tab='list';render();if(b.closest('.pipe,.kpi')){const t=$('.ordt');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(a==='or_all'){S.ord.all=true;return render()}
   if(a==='or_call'){S.ord.call=true;return render()}
-  if(a==='or_open')return orderModal(b.dataset.id);
+  if(a==='or_open')return custOrderModal(b.dataset.id);
   if(a==='or_upd')return orderUpdate(b.dataset.id);
   if(a==='or_void')return orderVoid(b.dataset.id);
   if(a==='or_unvoid'){const o=S.pos.get(b.dataset.id);if(!o)return;const n={...o,status:'ok'};delete n.voidAt;delete n.voidBy;delete n.voidWhy;await S.db.doc('pos/'+o.id).set(n);closeModal();toast('Order restored');return}
@@ -5730,8 +5608,6 @@ async function ordersAct(a,b){
   if(a==='or_cust')return custModal(b.dataset.p);
   if(a==='or_newfor'){const c=customers().M.get(b.dataset.p);closeModal();S.of=ofNew({phone:fmtPh(c.p),name:c.n||'',addr:c.a[0]||''});S.ord.tab='new';S.view!=='orders'?go('orders'):render();return}
   if(a==='or_rebuild'){b.disabled=true;return rebuildCustomers(b)}
-  if(a==='or_impread')return importRead(b);
-  if(a==='or_impgo')return importGo(b);
   if(a==='or_linkold')return linkOldModal();
   if(a==='or_linkoldGo')return linkOldGo(b);
   if(!F)return;
@@ -5757,7 +5633,7 @@ function recon(d){
   const sa=sheet.reduce((x,s)=>x+s.a,0),ra=reg.reduce((x,o)=>x+o.a,0);
   return {sheet,reg,pairs,sheetOnly,regOnly,sa,ra,ok:!sheetOnly.length&&!regOnly.length,diff:r2(ra-sa)};
 }
-function reconPanel(d){
+function storeReconPanel(d){
   if(String(d).slice(0,7)>=regFrom())return '';
   const R=recon(d);const any=R.sheet.length||R.reg.length;
   return `<div class="panel"><div class="row" style="flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">Sheet vs register</h2><p class="sub" style="margin:2px 0 0">Every order typed in the order sheet (shop, Wolt and delivery) against what the register recorded, matched by amount. At the end of the day both sides should agree.</p></div><span class="spacer"></span>${any?(R.ok?'<span class="chip good">matches</span>':`<span class="chip bad">differs by ${gel(Math.abs(R.diff))}</span>`):''}</div>
@@ -6336,7 +6212,7 @@ function editTx(id,m){let t=S.tx.get(id);
     else S.draft={...t,amount:String(['USD','EUR'].includes(t.cur)&&t.orig>0?t.orig:t.gel),cur:t.cur!=='GEL'&&!(t.orig>0)?'GEL':t.cur||'GEL',fx:t.fx||(t.orig>0?t.gel/t.orig:fx()),employee:t.employee||'',vendor:t.vendor||'',note:t.note||'',account:t.account||'unknown'};
     (S.scrollMem||(S.scrollMem={}))[S.view]=scrollY;if(S.view!=='add')(S.stack||(S.stack=[])).push(S.view);S.navAnim='push';S.view='add';S.animate=true;render();window.scrollTo({top:0})}
 function bindView(){
-  if(S.view==='add')bindAdd();if(S.view==='overview')bindMars(); if(S.view==='owner')bindOwner();
+  if(S.view==='add')bindAdd();if(S.view==='overview')bindMars(); if(S.view==='owner')bindOwner();if(S.view==='expenses')document.querySelectorAll('[data-py]').forEach(el=>el.onclick=()=>{payYear=el.dataset.py;render()});
   bindStore();bindCount();bindTools();bindOrders();
   const tip=$('#tip');const showTip=(e,html)=>{tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
   const hide=()=>tip.hidden=true;
@@ -6376,7 +6252,6 @@ function bindView(){
   on('#cnU','input',e=>{const o=fromLink(e.target.value);if(o){e.target.value=o.u;$('#cnK').value=o.k;$('#cnMsg').textContent='Phone link recognised — press Connect'}});
   on('#cnGo','click',async()=>{const o0=fromLink($('#cnU').value);if(o0){$('#cnU').value=o0.u;$('#cnK').value=o0.k}const u=$('#cnU').value.trim(),k=$('#cnK').value.trim();const msg=$('#cnMsg');if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){msg.textContent='That doesn’t look like an Apps Script web-app URL';return}msg.textContent='Checking…';
     try{await gasCall(u,k,{action:'ping'});lsSet('af.backend',JSON.stringify({u,k}));keepLink({u,k});msg.textContent='Connected';S.view='overview';connectBackend({u,k});render()}catch(e){msg.textContent=e.message||'Could not connect'}});
-  on('#ordersFile','change',e=>{const f=e.target.files[0];if(f)readFile(f,wb=>{S.salesPreview=parseOrdersWorkbook(wb,f.name,true);openSalesPreview()})});
   document.querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{const k=th.dataset.sort;if(S.prod.sort===k)S.prod.dir*=-1;else{S.prod.sort=k;S.prod.dir=k==='n'?1:-1}render()});
   // drop zones
   const dz=(dropSel,fileSel,handler)=>{const d=$(dropSel);if(!d)return;const pick=()=>$(fileSel).click();d.addEventListener('click',pick);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
@@ -6405,7 +6280,7 @@ function drawPhoneQr(){const el=$('#phQr');if(!el)return;const v=phoneLink();if(
 function readFixedForm(){const list=fixedList().map(f=>({...f}));document.querySelectorAll('[data-fx]').forEach(el=>{const f=list[+el.dataset.fx];if(!f)return;const k=el.dataset.k;f[k]=k==='gel'?parseNum(el.value):el.value.trim()});return list}
 async function act(a,b){
   try{
-  if(a==='syncSheet'){if(!S.mcp&&!S.backend){toast('Live sync needs Google Drive connected (in Claude) or the hosted version');return}return syncSheet(b)}
+  if(a==='reload'){if(!S.backend)return;b.disabled=true;S.backend.load(true).then(()=>{S.animate=true;render()}).catch(e=>toast(errMsg(e))).finally(()=>b.disabled=false);return}
   if(a.startsWith('or_'))return ordersAct(a,b);
   if(a==='nw_bank')return nwSaveBank();
   if(a==='nw_add')return nwModal(null,b.dataset.kind);
@@ -6414,7 +6289,6 @@ async function act(a,b){
   if(a.startsWith('rc_'))return rcAct(a,b);
   if(a.startsWith('rv_'))return rvAct(a,b);
   if(a.startsWith('st_')||a.startsWith('si_')){const r=await storeAct(a,b);if(r!==false)return}
-  if(a==='pickOrders')return $('#ordersFile').click();
   if(a==='opPick')return $('#opFile')?$('#opFile').click():null;
   if(a==='opTab'){S.op.tab=b.dataset.v;S.animate=true;render();window.scrollTo({top:0});return}
   if(a==='opRank'){S.op.rank=b.dataset.v;return render()}
@@ -6525,13 +6399,13 @@ function saleModal(key){const [mk,i]=key.split(':');const r=((S.sales.get(mk)||{
    <div class="foot"><button class="btn" data-close>Close</button><button class="btn primary" id="saleGo">Open ${mShort(mk)} in Sales</button></div>`);
   $('#saleGo').onclick=()=>{closeModal();S.month=mk;lsSet('af.month',mk);go('sales')}}
 /* ============================== + : quick actions ============================== */
-const QA=[['add','Expense',IC.expenses],['product','Product',IC.products],['order','Supplier order',IC.imports],['ship','Shipment','M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01'],['bank','Bank statement',IC.bank],['sync','Sync sales','M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5'],['count','Stock count',IC.count],['search','Search',IC_SEARCH],['recap','Last month',IC.recap]];
+const QA=[['add','Expense',IC.expenses],['product','Product',IC.products],['order','Supplier order',IC.imports],['ship','Shipment','M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01'],['bank','Bank statement',IC.bank],['count','Stock count',IC.count],['search','Search',IC_SEARCH],['recap','Last month',IC.recap]];
 function openActions(){closeMore();
   modal(`<h3>New</h3><div class="qagrid">${QA.map(([k,t,ic])=>`<button class="qa" data-qa="${k}">${svg(ic,22)}<span>${t}</span></button>`).join('')}</div>`);
   $('#scrim .modal').classList.add('qam');
   document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{buzz();const k=b.dataset.qa;
     if(k==='product')return catEditModal(null);if(k==='order')return orderModal(null);if(k==='ship')return shipModal();if(k==='search')return openSearch();
-    closeModal();if(k==='sync')return act('syncSheet',$('#topSync'));if(k==='recap')return openRecap('month');go(k)})}
+    closeModal();if(k==='recap')return openRecap('month');go(k)})}
 document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'');if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(tag)&&!e.target.isContentEditable)){if($('#srQ'))return;e.preventDefault();openSearch()}});
 /* ============================== fast start + offline ============================== */
 // The saved copy of the data lives in IndexedDB: it is ~3 MB, too big for localStorage on an iPhone.
@@ -6577,7 +6451,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-15-clarity-v7';
+const BUILD='2026-12-15-tight-v8';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};

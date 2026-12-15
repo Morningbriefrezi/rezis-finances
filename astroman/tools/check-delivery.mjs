@@ -185,20 +185,11 @@ await page.click('.card[data-add="111"]'); await page.click('[data-act="pay"]');
 const rk = await page.evaluate(() => ({ nm: $('#dlName').value, ad: $('#dlAddr').value }));
 check('register: customer from the sheets fills name + address', rk.nm === 'გიორგი ნოზაძე' && rk.ad.includes('ჭავჭავაძის'), rk);
 check('register: the Mars order is on the orders board', await page.evaluate(() => openOrders().some(o => o.src === 'mars')));
-// --- import this month from the sheet
+// --- back on Mars
 await page.goto(mars + '#connect=' + link); await page.waitForFunction(() => typeof S !== 'undefined' && S.pos && S.pos.size >= 3, null, { timeout: 30000 }).catch(() => {});
-// a register sale matching the sheet's shop row (238) already exists from the test above
-await page.evaluate(() => { S.month = today().slice(0, 7); go('orders'); act('or_tab', { dataset: { v: 'import' } }) }); await page.waitForTimeout(300);
-await page.click('[data-act="or_impread"]'); await page.waitForSelector('[data-act="or_impgo"]', { timeout: 10000 }).catch(async () => console.log('   render:', await page.evaluate(() => { try { vOrders(); return 'ok ' + S.view + ' ' + S.ord.tab } catch (e) { return 'ERR ' + e.message } }), errors.slice(-2)));
-const plan = await page.evaluate(() => { const I = S.imp.plan; return { add: I.add.map(r => r.c + ' ' + r.amt), pairs: I.pairs.length, conf: I.conflicts.length, attach: I.attach.length } });
-check('import: matched sale not added twice; others added; cancelled-but-sold flagged', plan.pairs === 1 && plan.add.length === 2 && plan.conf === 1, plan);
-await page.setViewportSize({ width: 1366, height: 1500 }); await page.waitForTimeout(1300); await page.screenshot({ path: '/tmp/mars-import.png' }); await page.setViewportSize({ width: 1366, height: 860 });
-await page.click('[data-act="or_impgo"]'); await page.waitForTimeout(1500);
-const imp = [...store.values()].filter(x => x.c === 'pos' && x.d.src === 'sheet').map(x => x.d);
-check('import: sheet orders saved with address and status', imp.length === 2 && imp.some(o => o.dl && o.dl.phone === '511444733' && o.paid === false && o.dl.st === 'out' && o.ch === 'delivery'), imp.map(o => [o.total, o.ch, o.paid, o.dl && o.dl.st]));
-await page.evaluate(() => act('or_tab', { dataset: { v: 'import' } })); await page.click('[data-act="or_impread"]'); await page.waitForTimeout(1500);
-check('import twice adds nothing', await page.evaluate(() => S.imp.plan.add.length === 0));
+await page.evaluate(() => { S.month = today().slice(0, 7); go('orders') }); await page.waitForTimeout(300);
 // --- payment check: a BOG transfer order and an incoming bank payment
+await page.evaluate(async () => { const d = today(), at = new Date().toISOString(); await S.db.doc('pos/sh1').set({ id: 'sh1', src: 'mars', ch: 'shop', day: d, at, user: { id: 'mars', name: 'Mars' }, lines: [{ n: 'ვარსკვლავური რუკა ა2', q: 1, p: 125 }], sub: 125, disc: 0, total: 125, pay: 'bog', status: 'ok', paid: true, cust: { name: 'ნინო ცინდელიანი' } }); });
 await page.evaluate(async () => { await S.db.doc('bankin/k1').set({ acct: 'bog', date: today(), gel: 125, party: 'NINO', desc: 'transfer', dir: 'in', cat: '' }); await S.db.doc('bankin/k2').set({ acct: 'bog', date: today(), gel: 77, party: 'SOMEONE', desc: 'transfer', dir: 'in', cat: '' }); await S.db.doc('bankin/k3').set({ acct: 'bog', date: today(), gel: 300, party: 'WOLT GEORGIA', desc: 'payout', dir: 'in', cat: '' }); S.cfg = { ...S.cfg, regFrom: today().slice(0, 7) }; schedule() });
 await page.waitForTimeout(400);
 const pc = await page.evaluate(() => { const R = payCheck(S.month); return { ord: R.ord.map(r => r.pay + ' ' + r.a), match: R.match.map(([r, t]) => r.a + '→' + t.gel), miss: R.miss.map(r => r.pay + ' ' + r.a), stray: R.stray.map(t => t.gel), plat: R.platform.map(t => t.gel) } });
@@ -207,14 +198,14 @@ await page.evaluate(() => act('or_tab', { dataset: { v: 'pay' } })); await page.
 await page.setViewportSize({ width: 1366, height: 1500 }); await page.waitForTimeout(1300); await page.screenshot({ path: '/tmp/mars-paycheck.png' }); await page.setViewportSize({ width: 1366, height: 860 });
 await page.evaluate(() => act('or_tab', { dataset: { v: 'list' } })); await page.waitForTimeout(300);
 const mid = [...store.values()].find(x => x.c === 'pos' && x.d.src === 'mars').id;
-await page.evaluate(id => orderModal(id), mid); await page.waitForSelector('#oeLines [data-k="p"]');
+await page.evaluate(id => custOrderModal(id), mid); await page.waitForSelector('#oeLines [data-k="p"]');
 await page.fill('#oeLines [data-oe="0"][data-k="q"]', '2'); await page.fill('#oeLines [data-oe="0"][data-k="p"]', '200'); await page.fill('#omFee', '15'); await page.selectOption('#omSt', 'ready'); await page.selectOption('#omPaid', '1');
 await page.fill('#oeQ', 'მთვარ'); await page.waitForSelector('#oeSug [data-b]'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
 await page.click('[data-act="or_upd"]'); await page.waitForTimeout(900);
 const ed = store.get('pos/' + mid).d;
 check('Mars edits any order: qty, price, added product, fee, status, paid', ed.total === 2 * 200 + 32 + 15 && ed.lines.length === 2 && ed.dl.st === 'ready' && ed.paid === true && ed.ship === 15, [ed.total, ed.lines.length, ed.dl.st, ed.paid]);
 const rid = [...store.values()].find(x => x.c === 'pos' && !x.d.src && x.d.ch === 'wolt').id;
-await page.evaluate(id => orderModal(id), rid); await page.waitForSelector('#oeLines'); await page.fill('#oeLines [data-oe="0"][data-k="p"]', '35'); await page.click('[data-act="or_upd"]'); await page.waitForTimeout(900);
+await page.evaluate(id => custOrderModal(id), rid); await page.waitForSelector('#oeLines'); await page.fill('#oeLines [data-oe="0"][data-k="p"]', '35'); await page.click('[data-act="or_upd"]'); await page.waitForTimeout(900);
 check('Mars edits a register sale too', store.get('pos/' + rid).d.total === 35);
 
 // a Wolt price above the catalog: profit from the price really charged, and Wolt remembers it

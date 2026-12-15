@@ -62,7 +62,7 @@ check('when more was entered than 18%, nothing is added', !r.line && near(r.tota
 await ev(m => { S.tx.delete('tw'); S.mc = new Map(); });
 
 // order modal shows the commission
-await ev(() => orderModal('p1')); await page.waitForSelector('#omProfit');
+await ev(() => custOrderModal('p1')); await page.waitForSelector('#omProfit');
 const txt = await page.textContent('#omProfit');
 check('order window shows the profit after the platform share', /128/.test(txt) && /18%/.test(txt) && /72/.test(txt), txt);
 await page.selectOption('#omCh', 'shop'); await page.waitForTimeout(100);
