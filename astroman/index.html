@@ -1439,6 +1439,155 @@ nav.menu button{font-size:13px;line-height:1.45;min-height:34px}nav.menu .grp{le
  #main.marsPage .pagehead .actions .btn{min-height:35px}
 }
 
+
+/* Mars Glass: a single token set for overview, data pages, and navigation. */
+:root{--mgBase:#101622;--mgPanel:#192337;--mgRaised:#24334c;--mgLine:#465774;--mgText:#f1f5ff;--mgSoft:#c4d0e7;--mgAccent:#b9b7ff;--mgV:#a997ff;--mgB:#71afff;--mgT:#73dfcb;--mgG:#f4c47b;--mgRed:#ff98ad;--mgR:15px;--mgGlow:inset 0 1px 0 #ffffff17,0 5px 18px #080c181f}
+[data-theme="light"]{--mgBase:#edf3fc;--mgPanel:#fbfdff;--mgRaised:#e4edf9;--mgLine:#a6b8d2;--mgText:#172643;--mgSoft:#405776;--mgAccent:#443591;--mgV:#6850bf;--mgB:#2868be;--mgT:#08786b;--mgG:#945215;--mgRed:#ac3155;--mgGlow:inset 0 1px 0 #fff,0 5px 14px #43618c15}
+body,.content,body.marsHome,body.marsHome .content{background:var(--mgBase);color:var(--mgText)}
+.rail,.topbar,#moreInner,#tabbar,body.marsHome #tabbar{background:color-mix(in srgb,var(--mgPanel) 92%,transparent);color:var(--mgText);border-color:var(--mgLine);box-shadow:var(--mgGlow)}
+.topbar,#moreInner,#tabbar,body.marsHome #tabbar{-webkit-backdrop-filter:blur(18px) saturate(135%);backdrop-filter:blur(18px) saturate(135%)}
+nav.menu button,#moreInner button,#tabbar button,body.marsHome #tabbar button{color:var(--mgSoft);border-radius:10px}
+nav.menu button:hover,#moreInner button:hover,#tabbar button:hover{background:var(--mgRaised);color:var(--mgText)}
+nav.menu button[aria-current="page"],#moreInner button[aria-current="page"],#tabbar button[aria-current="page"],body.marsHome #tabbar button[aria-current="page"]{background:linear-gradient(135deg,color-mix(in srgb,var(--mgV) 17%,var(--mgPanel)),var(--mgRaised));color:var(--mgAccent);box-shadow:inset 0 1px 0 #ffffff1a}
+#tabbar .plus,body.marsHome #tabbar .plus{background:linear-gradient(145deg,#6b64df,#415db7);box-shadow:0 4px 13px #534eb955;color:#fff}
+#moreInner button{background:var(--mgPanel);border:1px solid var(--mgLine);box-shadow:var(--mgGlow)}
+#topTitle{display:none!important}
+body.titled .topbar .monthdial{opacity:1;transform:none;pointer-events:auto}
+.rail .brand small{display:none}
+.topbar .btn,.topbar .iconbtn,#main.marsPage .btn:not(.primary,.amber,.danger),#main.marsPage .input,#main.marsPage .seg,#main.marsPage .pill{border-color:var(--mgLine);background:var(--mgPanel);color:var(--mgText)}
+#rep{background:var(--mgBase);color:var(--mgText)}
+#rep .slide-in{background:color-mix(in srgb,var(--mgPanel) 87%,transparent);border-color:var(--mgLine)}
+#repStars{display:none}
+#main.marsPage{--mp-surface:var(--mgPanel);--mp-dim:var(--mgRaised);--mp-border:var(--mgLine);--mp-accent:var(--mgAccent);--mp-radius:var(--mgR)}
+#main.marsPage .pagehead.mgNoTitle{display:none;margin:0;padding:0;background:none;border:0}
+#main.marsPage .pagehead.mgNoTitle.mgHasTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px}
+#main.marsPage .mgNoTitle .eyebrow:not(button):not(a){display:none}
+#main.marsPage .mgNoTitle h1:not(.mgRecordKey){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#main.marsPage .mgNoTitle .mgRecordKey{display:inline-flex;width:fit-content;font-size:12px;font-weight:700;line-height:1.3;margin:0;padding:4px 7px;border-radius:7px;background:var(--mgRaised);color:var(--mgText)}
+#main.marsPage .mgNoTitle .marsPageHelp{margin:0}
+#main.marsPage .mgNoTitle .marsPageHelp summary{border:1px solid var(--mgLine);border-radius:8px;background:var(--mgPanel);padding:4px 8px;color:var(--mgAccent);font-size:11px}
+#main.marsPage .mgNoTitle .marsPageHelp[open]{padding-bottom:4px}
+#main.marsPage .mgNoTitle .mgImportant{color:var(--mgSoft);font-size:12px;line-height:1.35;margin:0}
+#main.marsPage .mgNoTitle .actions{margin:0;justify-content:flex-start}
+#main.marsPage :is(.panel:not(.empty),.ownerHero,.shipcard,.kpi,.stage,.esum){border-color:var(--mgLine);border-radius:var(--mgR);background:linear-gradient(145deg,color-mix(in srgb,var(--mgRaised) 62%,var(--mgPanel)),var(--mgPanel) 72%);box-shadow:var(--mgGlow)}
+#main.marsPage .tablewrap,#main.marsPage .ecat{border-color:var(--mgLine);background:var(--mgPanel)}
+#main.marsPage .tablewrap th,#main.marsPage .oopen .oo{background:var(--mgRaised)}
+#main.marsPage .quickline .quickfacts span{background:var(--mgPanel)}
+#main.marsPage :is(.seg,.tabs,.pills) button:is([aria-pressed=true],[aria-selected=true]){background:color-mix(in srgb,var(--mgV) 13%,var(--mgPanel));color:var(--mgAccent)}
+#main.marsPage .oopen .oo.late{border-inline-start-color:var(--mgRed)}
+.marsDash.mgDash{color:var(--mgText);padding-block:2px 24px}
+.mgDash .mgHeader{position:sticky;top:0;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding:7px 10px;border:1px solid var(--mgLine);border-radius:var(--mgR);background:color-mix(in srgb,var(--mgPanel) 94%,transparent);box-shadow:var(--mgGlow);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.mgHeaderTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
+.mgDash .marsLogo{color:var(--mgText);letter-spacing:.045em;font-size:16px;gap:6px}
+.mgDash .marsLogo img{width:28px;height:28px}
+[data-theme="light"] .mgDash .marsLogo img{filter:brightness(.34)}
+.mgHeaderButtons{display:flex;gap:5px}
+.mgBtn,.mgDash .mgBtn{min-width:32px;height:34px;border:1px solid var(--mgLine);border-radius:8px;background:var(--mgRaised);color:var(--mgText);cursor:pointer;display:inline-grid;place-items:center;padding:0 4px;font:inherit}
+.mgDash .mgProfile{font-weight:800;border-radius:50%;color:var(--mgAccent);background:color-mix(in srgb,var(--mgV) 18%,var(--mgPanel))}
+.mgDash .mgBtn:disabled{opacity:.4;cursor:default}
+.mgDash button:focus-visible,.mgDash input:focus-visible,.mgDash a:focus-visible{outline:2px solid var(--mgAccent);outline-offset:2px}
+.mgDates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(390px,60%);gap:6px}
+.mgDash .mgDate{background:var(--mgPanel);border-color:var(--mgLine);padding:1px 3px;min-height:36px;gap:2px;min-width:0;border-radius:9px;justify-content:space-between}
+.mgDash .mgDate .mgBtn{border:0;background:transparent;font-size:20px;height:31px;min-width:24px;width:24px;color:var(--mgText);padding:0}
+.mgDash .mgDate .marsDatePicker,.mgDash .mgDate label{font-size:12px;color:var(--mgText);line-height:1.15}
+.mgDash .mgDate .marsDatePicker{color-scheme:dark;padding:0;min-width:0}
+[data-theme="light"] .mgDash .mgDate .marsDatePicker{color-scheme:light}
+.mgDash .mgDate label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.mgDash .mgKpis{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.mgDash .marsCard{container-type:inline-size;padding:10px 12px;margin:0 0 8px;border:1px solid var(--mgLine);border-radius:var(--mgR);background:linear-gradient(155deg,var(--mgRaised),var(--mgPanel) 64%);color:var(--mgText);box-shadow:var(--mgGlow);min-width:0}
+.mgDash .mgKpis .marsCard,.mgDash .mgSections .marsCard{margin:0}
+.mgDash .mgDay{border-color:color-mix(in srgb,var(--mgLine) 64%,var(--mgV));background:radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--mgV) 19%,transparent),transparent 65%),linear-gradient(155deg,var(--mgRaised),var(--mgPanel) 70%)}
+.mgDash .marsCard h1,.mgDash .marsCard h2{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 4px;color:var(--mgText);font-size:clamp(12px,4.5cqi,16px);font-weight:690;line-height:1.22;overflow-wrap:anywhere}
+.mgDash .marsCard small,.mgDash .marsEmpty{color:var(--mgSoft)}
+.mgIcon{display:inline-grid;place-items:center;flex:0 0 auto;width:24px;height:24px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 24%,transparent);background:color-mix(in srgb,currentColor 12%,transparent);color:var(--mgAccent)}
+.mgIcon svg{color:inherit!important}
+.mgIcon.violet{color:var(--mgV)}.mgIcon.blue{color:var(--mgB)}.mgIcon.teal{color:var(--mgT)}.mgIcon.gold{color:var(--mgG)}
+.mgDayMain{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.mgSum{font-size:clamp(18px,9.5cqi,32px);font-weight:760;line-height:1.12;letter-spacing:-.035em;overflow-wrap:anywhere;color:var(--mgText)}
+.mgDaySum{font-size:clamp(25px,10cqi,42px);min-width:0;padding-block:4px}
+.mgSpark{flex:0 1 69px;min-width:42px;height:28px;display:flex;align-items:end;gap:3px}
+.mgSpark i{flex:1;background:linear-gradient(var(--mgB),color-mix(in srgb,var(--mgV) 65%,transparent));border-radius:3px;min-height:2px;opacity:.65}
+.mgSpark i.on{background:linear-gradient(var(--mgV),var(--mgB));opacity:1}
+.mgSpark i.neg{background:var(--mgRed)}
+.mgDayCompare{display:flex;flex-wrap:wrap;gap:2px 10px;border-top:1px solid color-mix(in srgb,var(--mgLine) 60%,transparent);padding-top:4px;color:var(--mgSoft);font-size:11px;line-height:1.3}
+.mgDayCompare b,.mgMonthPrev b{color:var(--mgText)}
+.mgDash .mgDayCompare .marsBadge{font-size:9px;padding:1px 4px;margin:0}
+.mgMonthPrev,.mgGoal{font-size:11px;line-height:1.25;color:var(--mgSoft);margin-top:4px}
+.mgGoal{display:flex;justify-content:space-between;margin-bottom:3px}
+.mgBar{display:flex;height:5px;border-radius:8px;overflow:hidden;background:var(--mgBase);gap:1px}
+.mgBar i{display:block;height:100%;border-radius:4px}
+.mgBar .violet,.mgStageLine .violet,.mgBreakdown .violet{background:var(--mgV)}
+.mgBar .blue,.mgStageLine .blue,.mgBreakdown .blue{background:var(--mgB)}
+.mgBar .teal,.mgStageLine .teal{background:var(--mgT)}
+.mgBar .gold,.mgBreakdown .gold{background:var(--mgG)}
+.mgImportNum{margin-bottom:4px}
+.mgStageLine{display:flex;flex-wrap:wrap;gap:2px 7px;margin-top:4px;font-size:10px;line-height:1.3;color:var(--mgSoft)}
+.mgStageLine i,.mgBreakdown i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.mgStageLine b{color:var(--mgText)}
+.mgTextBtn{border:0;background:none;color:var(--mgAccent);cursor:pointer;font:inherit;font-weight:650;font-size:11px;line-height:1.2;min-height:28px;padding:4px 5px 4px 0;text-align:left}
+.mgTextBtn:hover{text-decoration:underline}
+.mgSectionHead{display:flex;justify-content:space-between;align-items:center;gap:5px 9px;flex-wrap:wrap;margin:0 0 6px}
+.mgDash .mgSectionHead h2{margin:0}
+.mgContext,.mgOrderDate label{font-size:11px;color:var(--mgSoft);line-height:1.3}
+.mgOrderDate{display:flex;align-items:center;gap:4px}
+.mgOrderDate label{display:flex;align-items:center;gap:5px}
+.mgOrderDate input{background:var(--mgPanel);color:var(--mgText);border:1px solid var(--mgLine);border-radius:7px;padding:4px;font:inherit;color-scheme:dark;max-width:115px}
+[data-theme="light"] .mgOrderDate input{color-scheme:light}
+.mgOrderDate .mgBtn{min-width:25px;height:27px}
+.mgOrderStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.mgStat{border:1px solid var(--mgLine);border-radius:8px;background:var(--mgPanel);color:var(--mgText);min-width:0;padding:4px 5px 5px;text-align:left;cursor:pointer}
+.mgStat[aria-pressed="true"]{border-color:var(--mgAccent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--mgAccent) 22%,transparent);background:color-mix(in srgb,var(--mgAccent) 12%,var(--mgPanel))}
+.mgStat b{display:block;line-height:1.05;font-size:19px}
+.mgStat small{display:block;font-size:10px;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
+.mgStat.late b{color:var(--mgRed)}.mgStat.pack b{color:var(--mgG)}.mgStat.pay b{color:var(--mgB)}
+.mgDash .marsOrder{background:var(--mgPanel);border-color:var(--mgLine);color:var(--mgText);padding:6px 8px}
+.mgDash .marsOrder:hover,.mgDash .marsOrder:focus-visible{background:var(--mgRaised)}
+.mgDash .marsOrder.late{border-inline-start-color:var(--mgRed)}.mgDash .marsOrder.pack{border-inline-start-color:var(--mgG)}
+.mgDash .marsOrderTag,.mgState{background:color-mix(in srgb,var(--mgAccent) 16%,var(--mgPanel));color:var(--mgText);border-radius:5px;padding:3px 5px;font-size:10px;line-height:1.1;white-space:normal}
+.mgDash .marsOrderTag.late{background:color-mix(in srgb,var(--mgRed) 18%,var(--mgPanel));color:var(--mgRed)}
+.mgDash .marsOrderTag.due{background:color-mix(in srgb,var(--mgG) 20%,var(--mgPanel));color:var(--mgG)}
+.mgLinks{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.mgSections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.mgShiftRow,.mgMiniRow,.mgBreakdown>div{padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--mgLine) 62%,transparent)}
+.mgShiftWho,.mgMiniRow,.mgBreakdown>div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.mgMiniRow>span:first-child{min-width:0;overflow-wrap:anywhere}
+.mgMiniRow small{display:block;font-size:10px}
+.mgMiniRow b:last-child{flex-shrink:0}
+.mgState.open,.mgState.transit{color:var(--mgT)}.mgState.customs{color:var(--mgG)}
+.mgShiftTrack{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center;margin-top:4px}
+.mgShiftTrack>div{background:var(--mgPanel);border-radius:7px;padding:4px 6px;text-align:left;min-width:0}
+.mgShiftTrack>span{color:var(--mgSoft);font-size:13px}
+.mgShiftTrack small,.mgShiftTrack b{display:block;font-size:11px;overflow-wrap:anywhere}
+.mgExpense .mgSum{margin:2px 0 5px}
+.mgBreakdown{margin-bottom:4px}
+.mgTrend svg[role="img"]{width:100%;max-height:130px;color:var(--mgSoft)}
+.mgDash .marsModes{background:var(--mgPanel);border:1px solid var(--mgLine);gap:3px}
+.mgDash .marsModes button{padding:3px 6px;color:var(--mgSoft);font-size:10px;min-height:24px}
+.mgDash .marsModes button[aria-pressed=true]{color:var(--mgAccent);background:var(--mgRaised);border-color:var(--mgLine);box-shadow:none}
+.mgDash .marsEmpty{padding:8px 0}
+#marsPacked,#marsCurrent{scroll-margin-top:95px}
+@media(max-width:860px){
+ .mgDash .mgHeader{display:grid;grid-template-columns:1fr;padding:5px 7px;gap:4px;top:env(safe-area-inset-top,0px)}
+ .mgDates{width:100%}
+ .mgDash .mgKpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mgDash .mgDay{grid-column:1/-1}
+ .mgDash .mgDaySum{font-size:clamp(26px,8.5cqi,39px)}
+ .mgDash .mgHeaderButtons .mgBtn{width:32px;height:31px}
+ .mgDash .marsCard{padding:8px 9px}
+ .mgDash .mgKpis .marsCard h2{font-size:12px}
+ .mgDash .mgKpis .mgSum:not(.mgDaySum){font-size:clamp(18px,10cqi,28px)}
+ .mgStageLine{gap:2px 5px}
+ #marsPacked,#marsCurrent{scroll-margin-top:93px}
+}
+@media(max-width:510px){
+ .mgSections{grid-template-columns:1fr}
+ .mgDash .mgMonthPrev{font-size:10px}
+ .mgDash .mgDayCompare{font-size:10px}
+ .mgDash .marsCard h1,.mgDash .marsCard h2{gap:4px}
+ #main.marsPage .pagehead.mgNoTitle.mgHasTools{justify-content:flex-start}
+}
+@media(prefers-reduced-transparency:reduce){.mgDash .mgHeader,.topbar,#tabbar,#moreInner{background:var(--mgPanel);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
 </style>
 
 <div class="app">
@@ -2051,23 +2200,23 @@ function improveView(main){
 }
 
 function styleMarsPages(main){
- const view=S.view, h=main.querySelector('.pagehead');
- const active=!!h&&view!=='connect'&&view!=='overview'&&!!sectionKA[view];
+ const view=S.view,h=main.querySelector('.pagehead');
+ const active=view!=='connect'&&view!=='overview'&&!!sectionKA[view];
  main.classList.toggle('marsPage',active);
- if(!active)return;
- const title=h.querySelector('h1');
- if(title&&IC[view]){
-   const icon=document.createElement('span');icon.className='marsPageIcon';
-   icon.setAttribute('aria-hidden','true');icon.innerHTML=svg(IC[view],18);
-   title.prepend(icon);
- }
+ if(!active||!h)return;
+ h.classList.add('mgNoTitle');
+ const title=h.querySelector('h1'), entity=h.querySelector('[data-act="impBack"]');
+ if(title&&entity)title.classList.add('mgRecordKey');
  const description=h.querySelector('p');
- if(description&&description.textContent.trim().length>95&&!description.querySelector('b,strong,[role="alert"]')){
+ if(description&&description.textContent.trim()&&!description.querySelector('b,strong,[role="alert"]')){
    const info=document.createElement('details');info.className='marsPageHelp';
    const label=document.createElement('summary');label.textContent='დეტალები';
+   description.classList.remove('mhide');
    description.before(info);info.append(label,description);
- }
+ }else if(description&&description.textContent.trim())description.classList.add('mgImportant');
+ if(h.querySelector('.actions button,.actions a,.marsPageHelp,.mgImportant,[data-act="impBack"]'))h.classList.add('mgHasTools');
 }
+
 function renderShell(){
   $('#menu').innerHTML=PAGES.map((p,i)=>(p.id==='pl'?'<div class="sep"></div><div class="grp">ფინანსები</div>':p.id==='optimo'?'<div class="sep"></div><div class="grp">მაღაზია</div>':p.id==='worth'?'<div class="sep"></div><div class="grp">პირადი</div>':'')+`<button data-go="${p.id}">${svg(IC[p.id])}${sectionKA[p.id]||p.t}</button>`).join('');
   $('#tabbar').innerHTML=[['overview','Overview'],['orders','Orders'],['add',''],['expenses','Expenses'],['more','More']].map(([id,t])=>id==='add'?`<button data-go="add" aria-label="New"><span class="plus">+</span></button>`:`<button data-go="${id}">${svg(IC[id],22)}<span>${sectionKA[id]||t}</span></button>`).join('');
@@ -2239,56 +2388,115 @@ function marsChart(rows){
  return '<svg viewBox="0 0 600 205" role="img" aria-label="გაყიდვების დინამიკა"><defs><linearGradient id="marsArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ad7eff" stop-opacity=".4"/><stop offset="1" stop-color="#ad7eff" stop-opacity="0"/></linearGradient></defs>'+[35,80,125,170].map(y=>'<path d="M20 '+y+'H580" stroke="currentColor" opacity=".1"/>').join('')+'<path d="M'+pts.map(p=>p.join(',')).join(' L')+' L'+pts.at(-1)[0]+',170 L'+pts[0][0]+',170Z" fill="url(#marsArea)"/><path d="M'+pts.map(p=>p.join(',')).join(' L')+'" fill="none" stroke="#b48bff" stroke-width="3"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#d2b7ff"><title>'+rows[i].label+' · '+gel(rows[i].v)+'</title></circle>').join('')+'<text x="20" y="199" fill="currentColor" font-size="12">'+rows[0].label+'</text><text x="580" y="199" text-anchor="end" fill="currentColor" font-size="12">'+rows.at(-1).label+'</text></svg>'
 }
 
+
+const marsGlassIcon=(path,tone='')=>`<span class="mgIcon ${tone}" aria-hidden="true">${svg(path,16)}</span>`;
+const marsGlassLabel=(path,label,tone='')=>marsGlassIcon(path,tone)+`<span>${label}</span>`;
+const marsGlassClock='M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z';
+const marsGlassCal='M4 5h16v15H4zM8 2v6M16 2v6M4 10h16';
+const marsGlassCash='M3 7h18v11H3zM7 12h.01M17 12h.01M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z';
+let marsOrderFocus='all';
+function marsGlassBuild(X){
+ const shipments=shipList().filter(s=>!s.personal&&shipSt(s)!=='arrived');
+ const stages=['collecting','transit','customs'].map(k=>shipments.filter(s=>shipSt(s)===k).length);
+ const names={collecting:'გროვდება',transit:'გზაში',customs:'საბაჟოზე'};
+ const preview=shipments.slice().sort((a,b)=>stIdx(shipSt(b))-stIdx(shipSt(a))||String(b.date||'').localeCompare(String(a.date||''))).slice(0,2);
+ const shifts=[...S.shift.values()].filter(s=>s&&!s.kind&&(s.day===X.d||(!s.closedAt&&X.d===today()))).sort((a,b)=>String(b.openedAt||'').localeCompare(String(a.openedAt||'')));
+ const expenses=txOf(X.m).filter(t=>!isOwner(t)&&!t.virtual&&['opex','goods','tax'].includes(CAT[t.cat]?.g)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,3);
+ return {shipments,stages,names,preview,shifts,expenses};
+}
+function marsGlassBar(entries,kind=''){
+ const total=entries.reduce((sum,e)=>sum+Math.max(0,+e[1]||0),0)||1;
+ return `<div class="mgBar ${kind}" aria-hidden="true">${entries.map(([id,value])=>value>0?`<i class="${id}" style="width:${(value/total)*100}%"></i>`:'').join('')}</div>`;
+}
+function marsGlassSpark(d){
+ const rows=Array.from({length:7},(_,i)=>{const date=addDay(d,i-6);return {date,a:dayOf(date).a}});
+ const max=Math.max(1,...rows.map(r=>Math.abs(r.a)));
+ return `<div class="mgSpark" role="img" aria-label="ბოლო 7 დღის გაყიდვები">${rows.map(({date,a})=>`<i class="${date===d?'on':''} ${a<0?'neg':''}" style="height:${Math.max(6,Math.round(Math.abs(a)/max*100))}%" title="${date} · ${marsMoney(a)}"></i>`).join('')}</div>`;
+}
+
+
 function vOverview(){
- const X=marsModel(),{m,pm,M,P,d}=X,b=ownerReport(S.cfg.ownerAudit),owner=b?ownerSum(b.rows).net:null;
- const target=DAY_TARGET*daysIn(m);
- const progress=Math.round(M.sales/target*100),fill=Math.max(0,Math.min(100,progress));
- const hots=X.hot.filter(o=>!marsOrderDate||X.orderDay(o)===marsOrderDate);
- const rests=X.rest.filter(o=>!marsOrderDate||X.orderDay(o)===marsOrderDate);
- const scope=[...hots,...rests],late=scope.filter(X.late).length,pack=scope.filter(o=>!X.packed(o)&&openDl(o)).length;
- const button=(action,label,text,disabled=false)=>`<button data-mars="${action}" aria-label="${label}" ${disabled?'disabled':''}>${text}</button>`;
- const base=`<section class="marsDash">
-  <div class="marsTop"><a class="marsLogo" href="#overview" aria-label="ASTROMAN"><img src="brand/mark-light-160.png" alt=""/><b>ASTROMAN</b></a><div class="marsTopActions">
-   ${button('search','ძებნა',svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',21))}
-   ${button('alerts','შეტყობინებები',svg('M6 8a6 6 0 0 1 12 0v6l2 3H4l2-3V8M10 21h4',21)+(X.hot.length?'<i></i>':''))}
-   <button data-go="owner" aria-label="რეზის პროფილი">R</button>
-  </div></div>
-  <div class="marsControls">
-   <div class="marsMonth">${button('prevDay','წინა დღე','‹')}<input class="marsDatePicker" id="marsDate" type="date" aria-label="გაყიდვების დღე" value="${d}" max="${today()}">${button('nextDay','შემდეგი დღე','›',d>=today())}</div>
-   <div class="marsMonth">${button('prevMonth','წინა თვე','‹')}<label>${svg('M4 5h16v16H4zM8 2v6M16 2v6M4 11h16',16)}<span>${kaM(m)} ${m.slice(0,4)}</span><input type="month" id="marsMonth" aria-label="გაყიდვების თვე" value="${m}" max="${thisMonth()}"></label>${button('nextMonth','შემდეგი თვე','›',m>=thisMonth())}</div>
-  </div>
-  <div class="marsKpiGrid"><article class="marsHero marsCard">
-   <h1>${d===today()?'დღევანდელი გაყიდვები':'დღიური გაყიდვები'}</h1><div class="marsBig num">${marsMoney(X.day.a)}</div>
-   <div class="marsVs"><div><small>წინა დღე · ${X.prev.slice(5)}</small><b class="num">${marsMoney(X.yesterday.a)}</b>${marsBadge(X.day.a,X.yesterday.a)}</div>
-   <div><small>წინა თვის იგივე დღე · ${X.same.slice(5)}</small><b class="num">${marsMoney(X.last.a)}</b></div></div>
-  </article>
-  <div class="marsDuo">
-   <article class="marsCard marsMonthly"><h2>თვიური გაყიდვები</h2><div class="marsValue num">${marsMoney(M.sales)}</div>
-    <div class="marsGoal"><div class="marsGoalLine"><span>გეგმა ${marsMoney(target)}</span><b>${progress}%</b></div><div class="marsGoalTrack" role="meter" aria-label="თვის გეგმა" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-valuetext="${progress}%"><i style="width:${fill}%"></i></div></div>
-    <div class="marsMonthPrev"><small>წინა სრული თვე · ${kaM(pm)}</small><b class="num">${marsMoney(P.sales)}</b></div>
+ const X=marsModel(), {m,pm,M,P,d}=X, G=marsGlassBuild(X);
+ const target=DAY_TARGET*daysIn(m), progress=Math.round(M.sales/target*100), fill=Math.max(0,Math.min(100,progress));
+ const scope=X.orders.filter(o=>!marsOrderDate||X.orderDay(o)===marsOrderDate);
+ const priority=X.hot.filter(o=>scope.includes(o)), packed=X.rest.filter(o=>scope.includes(o));
+ const toPack=o=>!X.packed(o)&&openDl(o), needsPay=o=>unpaid(o);
+ const visible=priority.filter(o=>marsOrderFocus==='late'?X.late(o):marsOrderFocus==='pack'?toPack(o):marsOrderFocus==='pay'?needsPay(o):true);
+ const countBy=[['all','აქტიური',scope.length],['late','2+ დღე',scope.filter(X.late).length],['pack','შესაფუთი',scope.filter(toPack).length],['pay','გადასახდელი',scope.filter(needsPay).length]];
+ const groups=[['violet','საოპერაციო',M.opex],['blue','მარაგი',M.stock],['gold','გადასახადები',M.tax]];
+ const loaded=k=>!!S.loaded[k];
+ const btn=(key,aria,icon,off=false)=>`<button type="button" class="mgBtn" data-mars="${key}" aria-label="${aria}" ${off?'disabled':''}>${icon}</button>`;
+ const section=(icon,label,tone)=>`<h2>${marsGlassLabel(icon,label,tone)}</h2>`;
+ const state=(entry,label)=>`<span class="mgState ${entry}">${label}</span>`;
+ const more=(label,attr)=>`<button type="button" class="mgTextBtn" ${attr}>${label} <span aria-hidden="true">›</span></button>`;
+ const overview=`<section class="marsDash mgDash">
+  <header class="mgHeader">
+   <div class="mgHeaderTop"><a class="marsLogo" href="#overview" aria-label="Astroman"><img src="brand/mark-light-160.png" alt=""><b>ASTROMAN</b></a>
+   <div class="mgHeaderButtons">${btn('search','ძებნა',svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',19))}<button type="button" class="mgBtn mgProfile" data-go="owner" aria-label="რეზის პროფილი">R</button></div></div>
+   <div class="mgDates">
+    <div class="marsMonth mgDate">${btn('prevDay','წინა დღე','‹')}<input class="marsDatePicker" id="marsDate" type="date" aria-label="გაყიდვების დღე" value="${d}" max="${today()}">${btn('nextDay','შემდეგი დღე','›',d>=today())}</div>
+    <div class="marsMonth mgDate">${btn('prevMonth','წინა თვე','‹')}<label><span>${kaM(m)} ${m.slice(0,4)}</span><input type="month" id="marsMonth" aria-label="გაყიდვების თვე" value="${m}" max="${thisMonth()}"></label>${btn('nextMonth','შემდეგი თვე','›',m>=thisMonth())}</div>
+   </div>
+  </header>
+  <div class="mgKpis">
+   <article class="marsCard mgDay">
+    <h1>${marsGlassLabel(IC.sales,d===today()?'დღევანდელი გაყიდვები':'დღიური გაყიდვები','violet')}</h1>
+    <div class="mgDayMain"><div class="mgSum mgDaySum num">${marsMoney(X.day.a)}</div>${marsGlassSpark(d)}</div>
+    <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>წინა თვის იგივე დღე <b class="num">${marsMoney(X.last.a)}</b></span></div>
    </article>
-   <article class="marsCard marsProfit"><h2>საოპერაციო მოგება</h2><div class="marsValue num">${M.missing?'—':marsMoney(M.operating)}</div>
-    <small>${M.missing?'თვითღირებულება აკლია':'გადასახადებამდე'+(M.est?' · თვითღირებულება შეფასებით':'')}</small>
-    ${!M.missing&&!P.missing?`<div class="marsMonthPrev"><small>წინა სრული თვე · ${kaM(pm)}</small><b class="num">${marsMoney(P.operating)}</b></div>`:''}
+   <article class="marsCard mgSales">
+    ${section(marsGlassCal,'თვიური გაყიდვები','blue')}
+    <div class="mgSum num">${marsMoney(M.sales)}</div>
+    <div class="mgMonthPrev"><small>წინა სრული თვე</small> <b class="num">${marsMoney(P.sales)}</b></div>
+    <div class="mgGoal"><span>გეგმა</span><b>${progress}%</b></div>
+    <div class="mgBar" role="meter" aria-label="თვის გეგმა" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-valuetext="${progress}%"><i class="blue" style="width:${fill}%"></i></div>
    </article>
-  </div></div>
-  <article class="marsCard" id="marsCurrent"><div class="marsSectionHead"><h2>მიმდინარე შეკვეთები</h2>
-   <label class="marsOrderDateLabel">თარიღი <input type="date" id="marsOrderDate" value="${marsOrderDate}" aria-label="შეკვეთების თარიღი"></label>${marsOrderDate?'<button class="btn sm" data-mars="clearOrders">ყველა თარიღი</button>':''}</div>
-   <div class="marsOrderStats"><div class="marsStat late"><strong class="num">${late}</strong><small>2 დღეზე ძველი</small></div><div class="marsStat pack"><strong class="num">${pack}</strong><small>შესაფუთი</small></div><div class="marsStat"><strong class="num">${scope.length}</strong><small>სულ აქტიური</small></div></div>
-   ${marsOrderRows(hots.slice(0,8),X)}
-   <div class="marsLinkRow"><button class="btn sm" data-go="orders">ყველა შეკვეთა →</button><button class="btn sm" data-mars="packed">შეფუთული (${rests.length}) ↓</button></div>
-  </article>
-  <div class="marsDuo marsBottom"><article class="marsCard"><div class="marsSectionHead"><h2>გაყიდვების დინამიკა</h2><div class="marsModes">
-   ${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([key,label])=>`<button data-mars-mode="${key}" aria-pressed="${marsMode===key}">${label}</button>`).join('')}</div></div>
-   ${X.trend.length?marsChart(X.trend):''}</article>
-   <article class="marsCard"><h2>ფინანსები</h2>${[
-     ['products','მარაგის შესყიდვა',marsMoney(M.stock)],['pl','თვითღირებულება',M.missing?'—':marsMoney(M.cogs)+(M.est?' ≈':'')],
-     ['pl','ფულის სავარაუდო ცვლილება',marsMoney(M.cash)],['owner','რეზის საბანკო სხვაობა',owner==null?'—':ownerMoney(owner)]
-   ].map(([page,name,value])=>`<button class="marsFinance" data-go="${page}"><span>${name}${page==='owner'&&b?'<small>'+esc(b.end)+'-მდე</small>':''}</span><b class="num">${value} ›</b></button>`).join('')}</article>
+   <article class="marsCard mgImport">
+    ${section(TRUCK,'მომავალი იმპორტი','teal')}
+    <div class="mgImportNum"><b class="mgSum num">${loaded('ships')?G.shipments.length:'—'}</b> <small>გადაზიდვა</small></div>
+    ${marsGlassBar(['violet','blue','teal'].map((k,i)=>[k,G.stages[i]]),'imports')}
+    <div class="mgStageLine">${loaded('ships')?['collecting','transit','customs'].map((k,i)=>`<span><i class="${['violet','blue','teal'][i]}"></i>${G.names[k]} <b>${G.stages[i]}</b></span>`).join(''):'იტვირთება…'}</div>
+    ${more('იმპორტი','data-mars="imports"')}
+   </article>
   </div>
-  <article class="marsCard" id="marsPacked"><div class="marsSectionHead"><h2>შეფუთული და კურიერთან</h2><span>${rests.length}</span></div>${marsOrderRows(rests.slice(0,12),X)}</article>
+  <article class="marsCard mgOrders" id="marsCurrent">
+   <div class="mgSectionHead">${section(IC.orders,'მიმდინარე შეკვეთები','gold')}
+    <div class="mgOrderDate"><label>თარიღი <input type="date" id="marsOrderDate" value="${marsOrderDate}" aria-label="შეკვეთების თარიღი"></label>${marsOrderDate?btn('clearOrders','ყველა თარიღი','×'):''}</div></div>
+   <div class="mgOrderStats">${countBy.map(([k,t,n])=>`<button type="button" class="mgStat ${k}" data-mars-focus="${k}" aria-pressed="${marsOrderFocus===k}"><b class="num">${loaded('pos')?n:'—'}</b><small>${t}</small></button>`).join('')}</div>
+   ${loaded('pos')?marsOrderRows(visible.slice(0,4),X):'<div class="marsEmpty">იტვირთება…</div>'}
+   <div class="mgLinks">${more('ყველა შეკვეთა','data-go="orders"')}${packed.length?more('შეფუთული · '+packed.length,'data-mars="packed"'):''}</div>
+  </article>
+  <div class="mgSections">
+   <article class="marsCard mgShift">
+    <div class="mgSectionHead">${section(marsGlassClock,'სალაროს ცვლები','teal')}<span class="mgContext">${d.slice(5)}</span></div>
+    ${!loaded('shift')?'<div class="marsEmpty">იტვირთება…</div>':G.shifts.length?G.shifts.slice(0,3).map(s=>`<div class="mgShiftRow">
+      <div class="mgShiftWho"><b>${esc(s.user?.name||'სალარო')}</b>${state(s.closedAt?'closed':'open',s.closedAt?'დახურული':'ღია')}</div>
+      <div class="mgShiftTrack"><div><small>გახსნა · ${dtShort(s.openedAt)}</small><b class="num">${marsMoney(s.openCash)}</b></div><span aria-hidden="true">→</span><div><small>${s.closedAt?'დახურვა · '+dtShort(s.closedAt):'ჯერ არ დახურულა'}</small><b class="num">${s.closedAt?marsMoney(s.closeCash):'—'}</b></div></div></div>`).join(''):'<div class="marsEmpty">ამ დღეს ცვლა არ არის</div>'}
+    ${more('სალარო','data-mars="shifts"')}
+   </article>
+   <article class="marsCard mgExpense">
+    <div class="mgSectionHead">${section(marsGlassCash,'თვის ხარჯები','gold')}<span class="mgContext">${kaM(m)}</span></div>
+    <div class="mgSum num">${marsMoney(groups.reduce((a,g)=>a+(+g[2]||0),0))}</div>
+    ${marsGlassBar(groups.map(([id,,v])=>[id,v]))}
+    <div class="mgBreakdown">${groups.map(([color,label,value])=>`<div><span><i class="${color}"></i>${label}</span><b class="num">${marsMoney(value)}</b></div>`).join('')}</div>
+    ${G.expenses.map(t=>`<div class="mgMiniRow"><span>${esc(t.vendor||t.employee||CAT[t.cat]?.ka||'ხარჯი')} <small>${esc(String(t.date||'').slice(5))}</small></span><b class="num">${marsMoney(t.gel)}</b></div>`).join('')}
+    ${more('ხარჯები','data-go="expenses"')}
+   </article>
+   <article class="marsCard mgImportDetail">
+    <div class="mgSectionHead">${section(TRUCK,'გადაზიდვების სტატუსი','teal')}</div>
+    ${!loaded('ships')?'<div class="marsEmpty">იტვირთება…</div>':G.preview.length?G.preview.map(s=>`<div class="mgMiniRow"><span><b>${esc(s.forwarder||s.item||'გადაზიდვა')}</b><small>${esc([s.origin,s.item].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '))}</small></span>${state(shipSt(s),G.names[shipSt(s)])}</div>`).join(''):'<div class="marsEmpty">მომავალი გადაზიდვა არ არის</div>'}
+    ${more('ყველა გადაზიდვა','data-mars="imports"')}
+   </article>
+   <article class="marsCard mgTrend">
+    <div class="mgSectionHead">${section(IC.overview,'გაყიდვების დინამიკა','blue')}<div class="marsModes">${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([key,label])=>`<button type="button" data-mars-mode="${key}" aria-pressed="${marsMode===key}">${label}</button>`).join('')}</div></div>
+    ${X.trend.length?marsChart(X.trend):''}
+    <div class="mgMiniRow"><span>საოპერაციო მოგება${M.missing?'<small>თვითღირებულება აკლია</small>':M.est?'<small>თვითღირებულება შეფასებით</small>':''}</span><b class="num">${M.missing?'—':marsMoney(M.operating)}</b></div>
+    ${more('მოგება და ზარალი','data-go="pl"')}
+   </article>
+  </div>
+  ${packed.length?`<article class="marsCard" id="marsPacked"><div class="mgSectionHead">${section(IC.products,'შეფუთული და კურიერთან','blue')}<span class="mgContext">${packed.length}</span></div>${marsOrderRows(packed.slice(0,8),X)}${more('ყველა შეკვეთა','data-go="orders"')}</article>`:''}
  </section>`;
- return loadingOr(base);
+ return loadingOr(overview);
 }
 
 function bindMars(){
@@ -2296,17 +2504,23 @@ function bindMars(){
  const X=marsModel();
  const changeDate=d=>{if(!d||d>today())return;marsDate=d;if(d.slice(0,7)!==S.month)setMonth(d.slice(0,7));else render()};
  document.querySelectorAll('[data-mars-mode]').forEach(b=>b.onclick=()=>{marsMode=b.dataset.marsMode;render()});
+ document.querySelectorAll('[data-mars-focus]').forEach(b=>b.onclick=()=>{
+   const filter=b.dataset.marsFocus;marsOrderFocus=filter===marsOrderFocus?'all':filter;render();
+   document.querySelector('[data-mars-focus="'+marsOrderFocus+'"]')?.focus({preventScroll:true});
+ });
  $('#marsDate').onchange=e=>changeDate(e.target.value);
  $('#marsMonth').onchange=e=>{if(e.target.value&&e.target.value<=thisMonth()){marsDate='';setMonth(e.target.value)}};
  $('#marsOrderDate').onchange=e=>{marsOrderDate=e.target.value;render()};
  document.querySelectorAll('[data-mars]').forEach(b=>b.onclick=()=>{
- const a=b.dataset.mars;if(a==='search')openSearch();
- if(a==='alerts'){document.getElementById('marsCurrent').scrollIntoView({behavior:'smooth'});toast(X.hot.length+' შეკვეთა საჭიროებს ყურადღებას')}
- if(a==='prevMonth'||a==='nextMonth'){marsDate='';setMonth(addMonth(S.month,a==='prevMonth'?-1:1))}
- if(a==='prevDay'||a==='nextDay')changeDate(addDay(X.d,a==='prevDay'?-1:1));
- if(a==='clearOrders'){marsOrderDate='';render()}
- if(a==='packed')document.getElementById('marsPacked')?.scrollIntoView({behavior:'smooth'});
- })
+   const a=b.dataset.mars;
+   if(a==='search')openSearch();
+   if(a==='prevMonth'||a==='nextMonth'){marsDate='';setMonth(addMonth(S.month,a==='prevMonth'?-1:1))}
+   if(a==='prevDay'||a==='nextDay')changeDate(addDay(X.d,a==='prevDay'?-1:1));
+   if(a==='clearOrders'){marsOrderDate='';render()}
+   if(a==='packed')document.getElementById('marsPacked')?.scrollIntoView({behavior:'smooth'});
+   if(a==='imports'){const I=impState();I.ship=null;I.tab='ships';I.st='active';I.q='';I.fw='';go('imports')}
+   if(a==='shifts'){S.store.day=X.d;S.store.tab='live';go('store')}
+ });
 }
 
 /* ---------- today, pace, calendar ---------- */
