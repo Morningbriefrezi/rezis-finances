@@ -2181,6 +2181,66 @@ html,body{overflow-x:clip;max-width:100%}
 .ovSt button:active{transform:scale(.96)}
 .ovPay{height:48px;border-radius:12px;border:0;background:#16a34a;color:#fff;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.ovPay.cod{background:#ea580c}.ovPay span{opacity:.85}
 .ovFt{display:flex;gap:8px;margin-top:2px}.ovFt .btn{flex:1;height:42px;justify-content:center;display:inline-flex;align-items:center;gap:6px}
+/* ===== Mars v14: home shipments, sales split, expenses order ===== */
+.mgImport[data-mars]{cursor:pointer}.mgImport[data-mars]:active{transform:scale(.99)}
+.mgShips{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mgShip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-top:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;box-shadow:inset 3px 0 0 var(--sc)}
+.mgShip:first-child{border-top:0}.mgShip:hover{background:var(--surface-2)}
+.mgShip.sh-collecting{--sc:#8b5cf6}.mgShip.sh-transit{--sc:#3b82f6}.mgShip.sh-customs{--sc:#14b8a6}
+.mgShipN{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.mgShipN b{font-size:14px}
+.mgShipN small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgShipR{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.mgShipR b{font-size:13.5px}
+.shp{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.shp i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.shp.collecting{color:#6d28d9;background:#efe8ff}.shp.transit{color:#1d4ed8;background:#e3ecff}.shp.customs{color:#0f766e;background:#d9f5f1}
+/* sales */
+.sl{display:flex;flex-direction:column;gap:12px}
+.slLbl{font-size:12.5px;font-weight:700;color:var(--muted)}
+.slBig{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:2px}
+.slHd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.slCmp{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.slCmp small{font-size:12px;color:var(--muted)}
+.slBar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--surface-2);margin:12px 0 10px;gap:2px}.slBar i{display:block;height:100%}
+.slFacts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}.slFacts b{color:var(--ink)}.slFacts .neg b{color:var(--c-no)}.slSrc{margin-left:auto;font-size:11.5px}
+.slTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slT{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;box-shadow:inset 0 3px 0 var(--c);min-width:0}
+.slT[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.slTl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.slTl i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.slT b{font-size:22px;font-weight:800}.slTs{font-size:12px;color:var(--muted)}.slTs span{color:var(--ink);font-weight:700}
+.slGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.slGrid h2,.slList h2{font-size:14px;margin:0 0 8px}
+.slLeg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:6px}.slLeg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}.slLeg i.dash{border-top:2px dashed var(--ink);height:0;border-radius:0;opacity:.4;width:12px;vertical-align:3px}
+.slSvg{width:100%;height:auto;display:block}.slSvg text{font-size:13px;fill:var(--muted)}
+.slPays{display:flex;flex-direction:column;gap:8px}.slPays>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:13px}
+.slPays i{grid-column:1/-1;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--w),var(--surface-2) var(--w))}
+.slLh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.slLh .input{flex:1;min-width:160px;height:38px}
+.slLh .seg{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%}.slLh .seg button{white-space:nowrap}
+.slDay{display:flex;justify-content:space-between;padding:8px 2px 4px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}.slDay b{color:var(--ink)}
+.slR{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.slR[data-act]{cursor:pointer}.slR[data-act]:hover{background:var(--surface-2)}
+.slR>i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.slRn{display:flex;flex-direction:column;min-width:0}.slRn b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slRn small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slRp{font-size:12px;color:var(--muted);white-space:nowrap}.slRp em{font-style:normal;color:var(--c-no);font-weight:700}
+.slR>b{font-size:14px;white-space:nowrap}
+@media (max-width:860px){
+ .slBig{font-size:30px}
+ .slTiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.slT{padding:10px 9px;border-radius:12px}.slT b{font-size:16px}.slTl{font-size:11.5px}.slTs{font-size:11.5px}.slTc{display:none}
+ .slGrid{grid-template-columns:1fr}
+ .slR{grid-template-columns:8px minmax(0,1fr) auto;grid-template-areas:"d n a" "d p p"}.slR>i{grid-area:d}.slRn{grid-area:n}.slRp{grid-area:p;margin-top:-2px}.slR>b{grid-area:a}
+}
+/* expenses */
+.exTop .slBar{margin-top:10px}
+.exG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.exG>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;box-shadow:inset 0 3px 0 var(--c);min-width:0}
+.exG span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600}.exG span i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.exG b{font-size:18px}.exG small{font-size:11.5px;color:var(--muted)}
+@media (max-width:520px){.exG{gap:6px}.exG>div{padding:8px 9px}.exG b{font-size:15px}.exG span{font-size:11.5px}}
+.eside{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.eside>details{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.eside summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:700;font-size:14px}
+.eside summary::-webkit-details-marker{display:none}.eside summary span{flex:1}.eside summary>svg{color:var(--muted);transition:transform .2s}
+.eside details[open] summary>svg{transform:rotate(180deg)}
+.eside details>.panel,.eside details>div{margin:0 10px 10px!important}
+.mgBar.imports i.violet,.mgStageLine i.violet{background:#8b5cf6!important}.mgBar.imports i.blue,.mgStageLine i.blue{background:#3b82f6!important}.mgBar.imports i.teal,.mgStageLine i.teal{background:#14b8a6!important}
 </style>
 
 <div class="app">
@@ -3113,6 +3173,12 @@ function graphRowsFor(mode,m,d){
  const keys=mode==='day'?Array.from({length:7},(_,i)=>addDay(d,i-6)):Array.from({length:daysIn(m)},(_,i)=>m+'-'+String(i+1).padStart(2,'0')).filter(k=>k<=today());
  return keys.map(k=>{const s=S.sales.get(k.slice(0,7));return {label:k,v:(s?.rows||[]).filter(r=>r.d===k).reduce((a,r)=>a+(+r.a||0),0)}})
 }
+const SHIP_KA={collecting:'აგენტთან',transit:'გზაში',customs:'საბაჟოზე',arrived:'ჩამოვიდა'};
+function shipRowHome(s){const st=shipSt(s),C=shipCalc(s),L=(C.lines||[]).filter(l=>!l.personal);
+  const since=s.shippedAt||s.date,days=since?Math.max(0,Math.round((Date.parse(today())-Date.parse(since))/864e5)):null;
+  const what=L.length?L.slice(0,2).map(l=>l.n).join(', ')+(L.length>2?' +'+(L.length-2):''):(s.note||s.item||'');
+  const pcs=L.reduce((a,l)=>a+(+l.q||0),0);
+  return `<button class="mgShip sh-${st}" data-act="rv_ship" data-id="${esc(s.id)}"><span class="mgShipN"><b>${esc(s.forwarder||s.item||'სატვირთო')}</b><small>${esc(what)}</small><small class="num">${pcs?pcs+' ც · ':''}${days!=null?(st==='collecting'?'შეკვეთა ':'გამოგზავნა ')+(+String(since).slice(8))+' '+kaMs(String(since).slice(0,7))+' · '+days+' დღე':''}${s.track?' · '+esc(s.track):''}</small></span><span class="mgShipR"><span class="shp ${st}"><i></i>${SHIP_KA[st]}</span>${C.landed?`<b class="num">${marsMoney(Math.round(C.landed))}</b>`:''}</span></button>`}
 function vOverview(){
  const X=marsModel(), {m,pm,M,P,d}=X, G=marsGlassBuild(X);
  const target=DAY_TARGET*daysIn(m), progress=Math.round(M.sales/target*100), fill=Math.max(0,Math.min(100,progress));
@@ -3140,7 +3206,7 @@ function vOverview(){
     <div class="mgGoal"><span>გეგმა</span><b>${progress}%</b></div>
     <div class="mgBar" role="meter" aria-label="თვის გეგმა" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-valuetext="${progress}%"><i class="blue" style="width:${fill}%"></i></div>
    </article>
-   <article class="marsCard mgImport">
+   <article class="marsCard mgImport" data-mars="imports" role="link" tabindex="0">
     ${section(TRUCK,'იმპორტი','teal')}
     <div class="mgImportNum"><b class="mgSum num">${loaded('ships')?G.shipments.length:'—'}</b> <small>სატვირთო</small></div>
     ${marsGlassBar(['violet','blue','teal'].map((k,i)=>[k,G.stages[i]]),'imports')}
@@ -3157,6 +3223,11 @@ function vOverview(){
    <div class="mgLinks">${more('ყველა შეკვეთა','data-go="orders"')}</div>
   </article>
   <div class="mgSections">
+   <article class="marsCard mgImportDetail">
+    <div class="mgSectionHead">${section(TRUCK,'სატვირთოები','teal')}<span class="mgContext">${G.shipments.length}</span></div>
+    ${!loaded('ships')?'<div class="marsEmpty">იტვირთება…</div>':G.shipments.length?`<div class="mgShips">${G.shipments.slice().sort((a,b)=>stIdx(shipSt(b))-stIdx(shipSt(a))||String(b.shippedAt||b.date||'').localeCompare(String(a.shippedAt||a.date||''))).map(shipRowHome).join('')}</div>`:'<div class="marsEmpty">გზაში სატვირთო არ არის</div>'}
+    ${more('ყველა იმპორტი','data-mars="imports"')}
+   </article>
    <article class="marsCard mgShift">
     <div class="mgSectionHead">${section(marsGlassClock,'სალაროს ცვლები','teal')}<span class="mgContext">${d.slice(5)}</span></div>
     ${!loaded('shift')?'<div class="marsEmpty">იტვირთება…</div>':G.shifts.length?G.shifts.slice(0,3).map(s=>`<div class="mgShiftRow">
@@ -3171,11 +3242,6 @@ function vOverview(){
     <div class="mgBreakdown">${groups.map(([color,label,value])=>`<div><span><i class="${color}"></i>${label}</span><b class="num">${marsMoney(value)}</b></div>`).join('')}</div>
     ${G.expenses.map(t=>`<div class="mgMiniRow"><span>${esc(t.vendor||t.employee||CAT[t.cat]?.ka||'ხარჯი')} <small>${esc(String(t.date||'').slice(5))}</small></span><b class="num">${marsMoney(t.gel)}</b></div>`).join('')}
     ${more('ხარჯები','data-go="expenses"')}
-   </article>
-   <article class="marsCard mgImportDetail">
-    <div class="mgSectionHead">${section(TRUCK,'გადაზიდვების სტატუსი','teal')}</div>
-    ${!loaded('ships')?'<div class="marsEmpty">იტვირთება…</div>':G.preview.length?G.preview.map(s=>`<div class="mgMiniRow"><span><b>${esc(s.forwarder||s.item||'გადაზიდვა')}</b><small>${esc([s.origin,s.item].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(' · '))}</small></span>${state(shipSt(s),G.names[shipSt(s)])}</div>`).join(''):'<div class="marsEmpty">მომავალი გადაზიდვა არ არის</div>'}
-    ${more('ყველა გადაზიდვა','data-mars="imports"')}
    </article>
    <article class="marsCard mgTrend">
     <div class="mgSectionHead">${section(IC.overview,'გაყიდვების დინამიკა','blue')}<div class="marsModes">${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([key,label])=>`<button type="button" data-mars-mode="${key}" aria-pressed="${marsMode===key}">${label}</button>`).join('')}</div></div>
@@ -3675,6 +3741,7 @@ function bindAdd(){
 }
 
 /* ============================== expenses ledger ============================== */
+const EXC={opex:'#3a5cff',goods:'#14b8a6',tax:'#ef4444'};
 function vExpenses(){
   const f=S.filters;const y=S.month.slice(0,4);const months=f.all?rangeMonths():[S.month];
   let list=months.flatMap(txOf).filter(t=>!isOwner(t));
@@ -3694,27 +3761,49 @@ function vExpenses(){
   const stamp=t=>t.updatedAt||t.createdAt||t.date||'';
   const recent=list.filter(t=>!t.virtual).sort((a,b)=>stamp(b).localeCompare(stamp(a))).slice(0,8);
   const latest=recent.length?`<section class="eg"><div class="eg-h"><span>ბოლო ჩანაწერები</span><b></b></div><div class="recent">${recent.map(t=>`<div class="rrow"><button class="erow" data-edit="${t.id}" data-m="${t.month}"><span><span class="et">${esc(t.vendor||t.employee||catLabel(t.cat))}</span><small>${esc(t.date)} · ${esc(catLabel(t.cat))}${t.note?' · '+esc(t.note.slice(0,40)):''}</small></span><b class="num">${t.skipped?'skipped':gel(t.gel)}</b></button><button class="rdel" data-del="${t.id}" aria-label="წაშლა" title="წაშლა">${svg('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',17)}</button></div>`).join('')}</div></section>`:'';
-  return loadingOr(`<div class="esum mgExpenseSummary"><div><span>ჯამური გასავალი</span><b class="num">${cu(total)}<small> ₾</small></b></div><div class="esplit">${spendG.map(g=>`<span><i style="background:${g==='goods'?'var(--s2)':g==='tax'?'var(--bad)':'var(--s1)'}"></i>${titles[g]} <b class="num">${fmt(gTot(g))}</b></span>`).join('')}</div></div>
+  return loadingOr(`<section class="panel exTop"><span class="slLbl">ჯამური ხარჯი · ${f.all?esc(rangeLabel()):kaM(S.month)}</span><b class="slBig num">${marsMoney(Math.round(total))}</b><div class="slBar">${spendG.map(g=>gTot(g)>0?`<i style="width:${gTot(g)/(total||1)*100}%;background:${EXC[g]}"></i>`:'').join('')}</div><div class="exG">${spendG.map(g=>`<div style="--c:${EXC[g]}"><span><i></i>${titles[g]}</span><b class="num">${marsMoney(Math.round(gTot(g)))}</b><small class="num">${total?Math.round(gTot(g)/total*100):0}%</small></div>`).join('')}</div></section>
    <div class="toolbar mgExpenseFilters"><div class="seg" role="group" aria-label="Period"><button data-act="expMode" data-v="0" aria-pressed="${!f.all}">${kaMs(S.month)}</button><button data-act="expMode" data-v="1" aria-pressed="${f.all}">პერიოდი</button></div><input class="input grow" id="xQ" placeholder="ხარჯების ძებნა…" aria-label="ხარჯების ძებნა" value="${esc(f.q)}"></div>
    ${f.all?periodBar({noMonth:true}):''}
 <div class="pagehead mgExpenseActions"><div><div class="eyebrow">${f.all?esc(rangeLabel()):kaM(S.month)+' · '+y}</div><h1>Expenses</h1></div><div class="actions"><button class="btn" data-go="bank">Import bank statement</button><button class="btn" data-go="add">+ Expense</button></div></div>
-   ${payOrdersPanel()}${loanBox()}${latest}${groups||`<div class="panel empty"><b>No expenses ${f.q?'match':'yet'}</b>${f.q?'Try another search.':'Import a bank statement or add one by hand.'}</div>`}
-   <p class="hint" style="margin-top:12px">Tap a category to see its payments, then tap a payment to change it.</p>`);
+   ${groups||`<div class="panel empty"><b>ხარჯი ${f.q?'ვერ მოიძებნა':'ჯერ არ არის'}</b></div>`}${latest}
+   <div class="eside"><details><summary>${tile('owner',16)}<span>პირადი ანგარიში · ნაღდი</span>${svg('M6 9l6 6 6-6',18)}</summary>${payOrdersPanel()}</details>${(()=>{const L=loanBox();return L?`<details><summary>${tile('loan',16)}<span>აწარმოე საქართველოში · სესხი</span>${svg('M6 9l6 6 6-6',18)}</summary>${L}</details>`:''})()}</div>`);
 }
 /* ============================== sales ============================== */
+const sCh=r=>{if(r.ch)return r.ch==='shop'?'shop':r.ch==='wolt'||r.ch==='glovo'?'plat':'web';const c=String(r.c||'').trim().toLowerCase();if(r.pay==='wolt'||r.pay==='glovo'||/wolt|ვოლტ|glovo|გლოვო/.test(c))return 'plat';if(!c||/^ფილ|^მაღაზ/.test(c))return 'shop';return 'web'};
+const SCH=[['shop','მაღაზია','#3a5cff'],['web','ონლაინ','#8b5cf6'],['plat','Wolt · Glovo','#f59e0b']];
 function vSales(){
-  const m=S.month,M=metrics(m),doc=S.sales.get(m);
-  const q=S.salesQ.toLowerCase();const rows=(doc?.rows||[]).filter(r=>!q||[r.c,r.p,PAYS[r.pay]].join(' ').toLowerCase().includes(q));
-  const sid=sheetId();const days=m===thisMonth()?new Date().getDate():daysIn(m);
-  return loadingOr(`<div class="pagehead"><div><div class="eyebrow">${kaM(m)} · ${m.slice(0,4)}</div><h1>Sales</h1><p>${doc&&doc.virtual?`From the store register: shop, Wolt/Glovo and delivery orders, live as they are rung up. ${(doc.rows||[]).filter(r=>!r.paid).length?`<b>${gel((doc.rows||[]).filter(r=>!r.paid).reduce((a,r)=>a+r.a,0))} not paid yet.</b>`:''}`:`From your order sheet <a href="https://docs.google.com/spreadsheets/d/${esc(sid)}/edit" target="_blank" rel="noopener">ასტრომანის შეკვეთები</a>. Each month is its tab in the sheet; one sync makes every month match the sheet.`}</p></div>
-  </div>
-  <div class="kpis"><div class="kpi"><div class="lbl">Sales</div><div class="val num">${cu(M.sales)}<small>₾</small></div><div class="delta">${doc?('Updated '+new Date(doc.syncedAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Not loaded yet'}</div></div>
-  <div class="kpi"><div class="lbl">Orders</div><div class="val num">${cu(M.orders)}</div><div class="delta">${(M.orders/Math.max(1,days)).toFixed(1)} per day</div></div>
-  <div class="kpi"><div class="lbl">Average order</div><div class="val num">${cu(M.aov)}<small>₾</small></div></div>
-  <div class="kpi"><div class="lbl">Per day</div><div class="val num">${cu(M.sales/Math.max(1,days))}<small>₾</small></div><div class="delta">target 1,000 ₾ · ${pct(M.sales/Math.max(1,days),1000)}%</div></div></div>
-  <div class="grid g3"><div class="panel chart"><h2>Sales by day</h2><p class="sub">Hover or tap a bar for the day's total. Dashed line is the 1,000 ₾/day target.</p>${dailyChart(M)}</div>${channels(M)}</div>
-  <div class="toolbar mt"><input class="input grow" id="sQ" placeholder="Search customer, product, payment…" value="${esc(S.salesQ)}"><span class="muted small">${rows.length} of ${M.orders} orders</span></div>
-  ${rows.length?`<div class="tablewrap"><table class="ordl"><thead><tr><th>Date</th><th>Customer</th><th>Product</th><th>Payment</th><th class="r">Amount</th></tr></thead><tbody>${rows.slice().reverse().map((r,i,A)=>(i===0||A[i-1].d!==r.d?salesDayHead(r.d,A):'')+`<tr><td class="num">${esc(r.d||'—')}</td><td>${esc(r.c)}</td><td style="min-width:200px">${esc(r.p)}${r.no?' <span class="chip warn">not in Optimo</span>':''}</td><td>${r.pay==='unknown'?'<span class="chip warn">Not recorded</span>':r.pay==='personal'?'<span class="chip">Rezi personal</span>':esc(PAYS[r.pay]||r.pay)}</td><td class="r num">${gel(r.a)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="panel empty"><b>No sales for ${mLabel(m)}</b>${S.mcp||S.backend?'Press “Sync now” to pull them in.':'Download your order sheet and upload it here.'}</div>`}`);
+  const m=S.month,M=metrics(m),doc=S.sales.get(m),all=(doc?.rows||[]).map(r=>({...r,k:sCh(r)}));
+  const live=m===thisMonth(),days=live?new Date().getDate():daysIn(m),pm=addMonth(m,-1);
+  const prevRows=(S.sales.get(pm)?.rows||[]).filter(r=>!live||+String(r.d||'').slice(8)<=days);
+  const sum=a=>a.reduce((x,r)=>x+(+r.a||0),0),tot=sum(all)||0,prevTot=sum(prevRows);
+  const by=Object.fromEntries(SCH.map(([k])=>[k,all.filter(r=>r.k===k)]));
+  const prevBy=k=>sum(prevRows.filter(r=>sCh(r)===k));
+  const f=S.salesCh||'all',q=S.salesQ.toLowerCase();
+  const rows=all.filter(r=>(f==='all'||r.k===f)&&(!q||[r.c,r.p,PAY_KA[r.pay]].join(' ').toLowerCase().includes(q)));
+  const unpaidN=all.filter(r=>r.paid===false);
+  const tile=([k,t,c])=>{const a=sum(by[k]),n=by[k].length;return `<button class="slT" data-act="sl_ch" data-v="${k}" aria-pressed="${f===k}" style="--c:${c}"><span class="slTl"><i></i>${t}</span><b class="num">${marsMoney(a)}</b><span class="slTs"><span class="num">${tot?Math.round(a/tot*100):0}%</span> · ${n} შეკვ.${n?' · საშ. '+marsMoney(Math.round(a/n)):''}</span><span class="slTc">${marsBadge(a,prevBy(k))}</span></button>`};
+  const payBy={};all.forEach(r=>{payBy[r.pay]=(payBy[r.pay]||0)+(+r.a||0)});const pays=Object.entries(payBy).sort((a,b)=>b[1]-a[1]);const pmax=Math.max(1,...pays.map(p=>p[1]));
+  let list='',cur=null;rows.slice().reverse().forEach(r=>{if(r.d!==cur){cur=r.d;const R=rows.filter(x=>x.d===r.d);list+=`<div class="slDay"><b>${r.d===today()?'დღეს':r.d?(+r.d.slice(8))+' '+kaM(r.d.slice(0,7)):'თარიღის გარეშე'}</b><span class="num">${R.length} · ${marsMoney(sum(R))}</span></div>`}
+    list+=`<div class="slR" style="--c:${SCH.find(x=>x[0]===r.k)[2]}"${r.reg?` data-act="or_open" data-id="${esc(r.reg)}" role="button" tabindex="0"`:''}><i></i><span class="slRn"><b>${esc(r.k==='shop'&&/^ფილ/.test(String(r.c||'').trim())?'მაღაზია':r.c||'—')}</b><small>${esc(r.p||'')}</small></span><span class="slRp">${esc(PAY_KA[r.pay]||r.pay||'')}${r.paid===false?' · <em>გადაუხდელი</em>':''}</span><b class="num">${marsMoney(r.a)}</b></div>`});
+  return loadingOr(`<div class="sl">
+   <section class="slTop panel"><div class="slHd"><div><span class="slLbl">სულ გაყიდვები · ${kaM(m)}</span><b class="slBig num">${marsMoney(Math.round(tot))}</b></div><div class="slCmp">${marsBadge(tot,prevTot)}<small>${live?kaM(pm)+' 1–'+days:kaM(pm)}: <b class="num">${marsMoney(prevTot)}</b></small></div></div>
+    <div class="slBar">${SCH.map(([k,,c])=>{const a=sum(by[k]);return a>0?`<i style="width:${a/(tot||1)*100}%;background:${c}"></i>`:''}).join('')}</div>
+    <div class="slFacts"><span><b class="num">${all.length}</b> შეკვეთა</span><span>საშუალო <b class="num">${marsMoney(Math.round(all.length?tot/all.length:0))}</b></span><span>დღეში <b class="num">${marsMoney(Math.round(tot/Math.max(1,days)))}</b></span>${unpaidN.length?`<span class="neg">გადაუხდელი <b class="num">${marsMoney(sum(unpaidN))}</b></span>`:''}<span class="slSrc">${doc&&doc.virtual?'სალაროდან და Mars-ის შეკვეთებიდან, ცოცხლად':'შეკვეთების ცხრილიდან'}</span></div></section>
+   <div class="slTiles">${SCH.map(tile).join('')}</div>
+   <div class="slGrid"><section class="panel"><h2>დღეების მიხედვით</h2>${salesStack(m,all)}</section>
+    <section class="panel"><h2>გადახდის მეთოდი</h2><div class="slPays">${pays.map(([k,v])=>`<div><span>${esc(PAY_KA[k]||k)}</span><b class="num">${marsMoney(Math.round(v))}</b><i style="--w:${v/pmax*100}%"></i></div>`).join('')||'<div class="muted">—</div>'}</div></section></div>
+   <section class="panel slList"><div class="slLh"><div class="seg" role="group" aria-label="არხი"><button data-act="sl_ch" data-v="all" aria-pressed="${f==='all'}">ყველა</button>${SCH.map(([k,t])=>`<button data-act="sl_ch" data-v="${k}" aria-pressed="${f===k}">${t}</button>`).join('')}</div><input class="input" id="sQ" placeholder="ძებნა: კლიენტი, პროდუქტი…" value="${esc(S.salesQ)}"></div>
+    ${list||'<div class="marsEmpty">გაყიდვა არ არის</div>'}</section></div>`);
+}
+function salesStack(m,all){
+  const n=daysIn(m),v=Array.from({length:n},()=>({shop:0,web:0,plat:0}));all.forEach(r=>{if(r.d&&r.d.startsWith(m))v[+r.d.slice(8)-1][r.k]+=+r.a||0});
+  const W=640,H=200,pl=34,pb=22,pt=8,iw=W-pl-6,ih=H-pt-pb;const max=Math.max(1100,...v.map(x=>x.shop+x.web+x.plat));const step=max>4000?2000:max>2000?1000:500;const top=Math.ceil(max/step)*step;
+  const sy=x=>pt+ih-(x/top)*ih,bw=iw/n;let g='';for(let t=0;t<=top;t+=step)g+=`<line x1="${pl}" x2="${W-6}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--line)"/><text x="${pl-5}" y="${sy(t)+4}" text-anchor="end">${t>=1000?t/1000+'k':t}</text>`;
+  g+=`<line x1="${pl}" x2="${W-6}" y1="${sy(DAY_TARGET)}" y2="${sy(DAY_TARGET)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".35"/>`;
+  let b='';v.forEach((x,i)=>{const X=pl+i*bw+1,w=Math.max(2,bw-2);let y0=pt+ih;SCH.forEach(([k,,c])=>{const h=ih*(x[k]/top);if(h>0.3){b+=`<rect class="gy" x="${X}" y="${y0-h}" width="${w}" height="${h}" fill="${c}"/>`;y0-=h}});
+    if((i+1)%5===0||i===0)b+=`<text x="${X+w/2}" y="${H-5}" text-anchor="middle">${i+1}</text>`;
+    b+=`<rect class="dhit hitbar" data-d="${i+1}" data-v="${x.shop+x.web+x.plat}" data-s="${x.shop}" data-w="${x.web}" data-p="${x.plat}" x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent"/>`});
+  return `<div class="slLeg">${SCH.map(([,t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i class="dash"></i>${fmt(DAY_TARGET)} ₾ გეგმა</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="გაყიდვები დღეების მიხედვით" id="dailySvg" class="slSvg">${g}${b}</svg>`;
 }
 function salesDayHead(d,A){const R=A.filter(x=>x.d===d);return `<tr class="dayrow"><td colspan="5">${d?esc(new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})):'No date'}${d===today()?' · <b>today</b>':''} · ${R.length} order${R.length>1?'s':''}<b class="num r">${gel(R.reduce((a,x)=>a+x.a,0))}</b></td></tr>`}
 function dailyChart(M){
@@ -6174,7 +6263,6 @@ function ordPayCheck(){
 }
 async function ordersAct(a,b){
   const F=S.of;
-  if(a==='oo_f'){ooF=b.dataset.v;render();return}
   if(a==='or_tab'){S.ord.tab=b.dataset.v;if(S.ord.tab==='new'&&!S.of)S.of=ofNew();S.animate=true;render();window.scrollTo({top:0});if(S.ord.tab==='new'){const f=$('#ofPaste')||$('#ofPhone');if(f)f.focus()}return}
   if(a==='or_fch'){S.ord.f.ch=b.dataset.v;return render()}
   if(a==='or_fst'){S.ord.f.st=S.ord.f.st===b.dataset.v&&b.dataset.v.startsWith('st:')?'all':b.dataset.v;S.ord.tab='list';render();if(b.closest('.pipe,.kpi')){const t=$('.ordt');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}return}
@@ -6800,7 +6888,7 @@ function bindView(){
   const tip=$('#tip');const showTip=(e,html)=>{tip.innerHTML=html;tip.hidden=false;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'};
   const hide=()=>tip.hidden=true;
   document.querySelectorAll('#trendSvg .hit').forEach(h=>{h.addEventListener('pointermove',e=>{const d=trendChart.data[+h.dataset.i];showTip(e,`<div class="t">${esc(d.long)}${d.src?' · '+COGS_SRC[d.src]:''}</div><div class="r"><span>Sales</span><b class="num">${gel(d.sales)}</b></div><div class="r"><span>Cost of goods</span><span class="num">${gel(d.cogs)}</span></div><div class="r"><span>Running costs</span><span class="num">${gel(d.opex)}</span></div><div class="r"><span>Taxes</span><span class="num">${gel(d.tax)}</span></div><div class="r"><span>Net profit</span><b class="num ${d.net<0?'neg':''}">${gel(d.net)}</b></div>`)});h.addEventListener('pointerleave',hide);h.addEventListener('click',()=>{hide();const d=trendChart.data[+h.dataset.i];if(d.isYear)setRange({p:'year',y:d.m});else setMonth(d.m)})});
-  document.querySelectorAll('#dailySvg .dhit').forEach(h=>{h.addEventListener('pointermove',e=>showTip(e,`<div class="t">${h.dataset.d} ${mLabel(S.month)}</div><div class="r"><span>Sales</span><b class="num">${gel(+h.dataset.v)}</b></div><div class="r"><span>vs 1,000 ₾ target</span><span class="num">${pct(+h.dataset.v,1000)}%</span></div>`));h.addEventListener('pointerleave',hide)});
+  document.querySelectorAll('#dailySvg .dhit').forEach(h=>{h.addEventListener('pointermove',e=>showTip(e,`<div class="t">${h.dataset.d} ${kaM(S.month)}</div><div class="r"><span>სულ</span><b class="num">${gel(+h.dataset.v)}</b></div>${h.dataset.s!=null?`<div class="r"><span>მაღაზია</span><span class="num">${gel(+h.dataset.s)}</span></div><div class="r"><span>ონლაინ</span><span class="num">${gel(+h.dataset.w)}</span></div><div class="r"><span>Wolt · Glovo</span><span class="num">${gel(+h.dataset.p)}</span></div>`:''}`));h.addEventListener('pointerleave',hide)});
   const PD=pacePanel.data;document.querySelectorAll('#paceSvg .phit').forEach(h=>{const i=+h.dataset.i;h.addEventListener('pointermove',e=>{const x=$('#paceX');if(x){const X=+h.getAttribute('x')+ +h.getAttribute('width')/2;x.setAttribute('x1',X);x.setAttribute('x2',X);x.setAttribute('opacity','.35')}
     const c=i<PD.upto?PD.cur[i]:null,p=PD.prev[i];showTip(e,`<div class="t">Day ${i+1}</div>${c!=null?`<div class="r"><span>${mShort(PD.m)} so far</span><b class="num">${gel(c)}</b></div>`:''}${p!=null?`<div class="r"><span>${mShort(PD.pm)} by then</span><span class="num">${gel(p)}</span></div>`:''}${c!=null&&p?`<div class="r"><span>Difference</span><b class="num ${c<p?'neg':''}">${c>=p?'+':''}${gel(c-p)}</b></div>`:''}<div class="r"><span>Target by then</span><span class="num">${gel(DAY_TARGET*(i+1))}</span></div>`)});h.addEventListener('pointerleave',()=>{hide();const x=$('#paceX');if(x)x.setAttribute('opacity','0')})});
   const st=$('.strip');if(st)st.scrollLeft=st.scrollWidth;
@@ -6864,6 +6952,8 @@ function readFixedForm(){const list=fixedList().map(f=>({...f}));document.queryS
 async function act(a,b){
   try{
   if(a==='reload'){if(!S.backend)return;b.disabled=true;S.backend.load(true).then(()=>{S.animate=true;render()}).catch(e=>toast(errMsg(e))).finally(()=>b.disabled=false);return}
+  if(a==='sl_ch'){S.salesCh=S.salesCh===b.dataset.v&&b.classList.contains('slT')?'all':b.dataset.v;render();return}
+  if(a==='oo_f'){ooF=b.dataset.v;render();return}
   if(a.startsWith('or_'))return ordersAct(a,b);
   if(a==='nw_bank')return nwSaveBank();
   if(a==='nw_add')return nwModal(null,b.dataset.kind);
@@ -7034,7 +7124,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-16-orders-v13';
+const BUILD='2026-12-16-polish-v14';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
