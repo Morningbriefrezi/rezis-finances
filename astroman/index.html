@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090D1C">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mars">
@@ -2241,6 +2241,69 @@ html,body{overflow-x:clip;max-width:100%}
 .eside details[open] summary>svg{transform:rotate(180deg)}
 .eside details>.panel,.eside details>div{margin:0 10px 10px!important}
 .mgBar.imports i.violet,.mgStageLine i.violet{background:#8b5cf6!important}.mgBar.imports i.blue,.mgStageLine i.blue{background:#3b82f6!important}.mgBar.imports i.teal,.mgStageLine i.teal{background:#14b8a6!important}
+/* ===== Mars v15: product list, product sheet, larger header, no blur on phone ===== */
+@media (max-width:860px){
+ *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .scrim{background:rgba(15,18,28,.28)!important}
+ .hx{gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px!important}
+ .hxBrand img{width:38px!important;height:38px!important}
+ .hxDate{height:46px!important;border-radius:14px!important}
+ .hxDate #mPrev,.hxDate #mNext{width:44px!important}
+ .hxDate #hxPick{font-size:16px!important;gap:6px;padding:0 4px!important}.hxDate #hxPick>svg{display:none}.hxDate #hxPick b{font-size:16px}.hxDate #hxPick small{font-size:13px}
+ .hxDate #mPrev,.hxDate #mNext{width:40px!important}
+ .hx #topSearch,.hx #topRecap,.hx #topBack{width:44px!important;height:44px!important;border-radius:14px!important}
+ .hxDate #hxPick small.cy{display:none}
+ .hx #topSearch svg,.hx #topRecap svg{width:22px;height:22px}
+ .hx:has(.hxDate[hidden]) .hxPage b{font-size:17px}
+}
+/* product list */
+.plist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pr2{display:grid;grid-template-columns:52px minmax(0,1fr) auto 96px;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;border:0;border-top:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;border-radius:0;box-shadow:none;min-height:0}
+.pr2:first-child{border-top:0}.pr2:hover{background:var(--surface-2)}.pr2.dim{opacity:.55}
+.prI{width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;flex:none}
+.prI img{width:100%;height:100%;object-fit:cover}.prI .ph{font-size:13px;font-weight:700;color:var(--muted)}
+.prN{display:flex;flex-direction:column;gap:2px;min-width:0}.prN b{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prN small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prS{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.prS>span{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;font-size:12px;color:var(--ink-2);background:var(--surface-2);white-space:nowrap}
+.prS>span b{color:var(--ink)}
+.prS .ok{color:var(--c-done);background:var(--c-done-bg)}.prS .ok b{color:var(--c-done)}
+.prS .zero{opacity:.6}.prS .neg{color:var(--c-no);background:var(--c-no-bg)}.prS .neg b{color:var(--c-no)}
+.prS .inc{color:var(--c-ready);background:var(--c-ready-bg)}.prS .inc b{color:var(--c-ready)}
+.prP{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.prP b{font-size:15px;white-space:nowrap}.prP s{font-size:11.5px;color:var(--muted);margin-left:5px;font-weight:500}
+.prP small{font-size:11.5px;font-weight:700;color:var(--c-done)}.prP small.low{color:var(--c-cod)}.prP .np{font-style:normal;color:var(--c-no);font-size:12.5px}
+.pfilters .pills{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:2px}.pfilters .pills button{flex:none}
+.ptoolsb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media (max-width:860px){
+ .pr2{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"i n p" "i s s";gap:4px 10px;padding:10px 12px}
+ .prI{grid-area:i;width:56px;height:56px}.prN{grid-area:n}.prS{grid-area:s;justify-content:flex-start}.prP{grid-area:p;align-self:start}
+ .ptools{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ptools #psQ{grid-column:1/-1}
+ .pprod .ptop h2{font-size:15px}
+}
+/* product sheet */
+.pvHd{display:flex;gap:12px;align-items:center}.pvHd>div{flex:1;min-width:0}.pvHd h3{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.pvImg{width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.pvImg img{width:100%;height:100%;object-fit:cover}.pvImg .ph{font-weight:700;color:var(--muted)}
+.pvPrice{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pvPrice>b{font-size:26px;font-weight:800}.pvPrice s{color:var(--muted);font-size:15px}
+.pvStock{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.pvStock>div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 3px 0 var(--c-done-dot,#22c55e)}
+.pvStock small{font-size:12px;color:var(--muted);font-weight:600}.pvStock b{font-size:20px}
+.pvStock .zero{box-shadow:inset 0 3px 0 var(--line-2)}.pvStock .zero b{color:var(--muted)}
+.pvStock .neg{box-shadow:inset 0 3px 0 #ef4444}.pvStock .neg b{color:var(--c-no)}
+.pvStock .inc{box-shadow:inset 0 3px 0 #3b82f6}.pvStock .inc b{color:var(--c-ready)}
+.pvStock .tot{background:var(--surface-2);box-shadow:none}.pvStock .tot.low b{color:var(--c-cod)}
+.pv .ovItems b{font-size:14px}
+/* edit form */
+.pe{display:flex;flex-direction:column;gap:10px}
+.peImg{display:flex;align-items:center;gap:12px}
+.peImg .pdrop{width:84px;height:84px;min-height:0!important;border-radius:14px;overflow:hidden;flex:none;padding:0!important}
+.peImg .pdrop img{width:100%;height:100%;object-fit:cover}.peImg .pdhint{display:none}
+.peImgT{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:12.5px;color:var(--muted)}
+.pe2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pe .field{margin:0}.pe .field>span{font-size:12.5px}
+.pe .input{height:44px;font-size:16px}
+.peChk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.pe .ovFt .peDel{flex:0 0 46px;padding:0}
 </style>
 
 <div class="app">
@@ -2937,7 +3000,7 @@ function hxHead(){
   const y=S.month.slice(0,4),yr=y===today().slice(0,4)?'':' '+y;let lab,end;
   if(v==='overview'){const d=ovDay();end=d>=today();const wd=KA_DAYS[new Date(d+'T12:00').getDay()].slice(0,3);
     lab=d===today()?`<b>დღეს</b><small>${+d.slice(8)} ${kaMs(d.slice(0,7))}</small>`:d===addDay(today(),-1)?`<b>გუშინ</b><small>${+d.slice(8)} ${kaMs(d.slice(0,7))}</small>`:`<b>${+d.slice(8)} ${kaMs(d.slice(0,7))}${yr}</b><small>${wd}</small>`}
-  else{end=S.month>=thisMonth();lab=`<b>${kaM(S.month)}</b><small>${y}</small>`}
+  else{end=S.month>=thisMonth();lab=`<b>${kaM(S.month)}</b><small class="${yr?'':'cy'}">${y}</small>`}
   $('#hxPick').innerHTML=ico('cal',16)+`<span>${lab}</span>`;$('#mNext').disabled=end;
   $('#mPrev').setAttribute('aria-label',v==='overview'?'წინა დღე':'წინა თვე');$('#mNext').setAttribute('aria-label',v==='overview'?'შემდეგი დღე':'შემდეგი თვე');
 }
@@ -3072,7 +3135,7 @@ function starfield(cv){
 }
 
 function skyfield(){}
-function applyTheme(t){document.documentElement.dataset.theme=t==='light'?'light':'dark';document.querySelector('meta[name=theme-color]').content=t==='light'?'#F2F4F9':'#090D1C'}
+function applyTheme(t){document.documentElement.dataset.theme=t==='light'?'light':'dark';document.querySelector('meta[name=theme-color]').content=t==='light'?'#FFFFFF':'#090D1C'}
 {let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(skyfield,200)})}
 
 /* ============================== overview ============================== */
@@ -3508,7 +3571,7 @@ function stockRows(M){
   return {rows:rows.concat(fresh),inc};
 }
 function vStock(){
-  const M=opModel();const up=S.canWrite?`<button class="btn" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} Upload Optimo files</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
+  const M=opModel();const up=S.canWrite?`<button class="btn" data-act="opPick">${svg('M12 16V4M7 9l5-5 5 5M4 20h16')} Optimo ფაილები</button><input type="file" id="opFile" accept=".xlsx,.xls,.csv" multiple hidden>`:'';
   const head=(sub)=>`<div class="pagehead"><div><div class="eyebrow">Products · პროდუქცია</div><h1>Products</h1><p>${sub}</p></div><div class="actions"><button class="btn" data-act="newOrder">+ Import order</button>${up}</div></div>${prodTabs()}`;
   if(!M||!M.D.stock)return loadingOr(head('Every product with its picture, stock, price and profit. The register sells exactly what is here.')+`<div class="drop" data-act="opPick" role="button" tabindex="0">${svg('M12 16V4M7 9l5-5 5 5M4 20h16',28)}<b>Upload the Optimo stock list and sale history</b><span>StockItems.xlsx and SaleHistory….xlsx</span></div>`);
   const {rows,inc}=stockRows(M);const P=S.prod;const sf=P.sf||'all';const st=M.D.stock;
@@ -3534,10 +3597,10 @@ function vStock(){
   const noCost=vis.filter(x=>(Math.max(0,x.lq)+whPos(x))>0&&!(+x.cost)).length;
   const incSell=sellTotals(incoming().map(r=>({...lineSell({sku:r.sku,unit:r.qty?r.land/r.qty:0}),q:+r.qty||0,land:+r.land||0}))).v;
   const kpis=`<div class="kpis stock4">
-   <div class="kpi"><div class="lbl">In the store</div><div class="val num">${cu(valStore)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore)}</b> pieces · ${vis.filter(x=>x.lq>0).length} products · at cost</div></div>
-   <div class="kpi"><div class="lbl">In the warehouse</div><div class="val num">${cu(valWh)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totWh)}</b> pieces · ${vis.filter(x=>whQ(x)>0).length} products · at cost</div></div>
-   <div class="kpi"><div class="lbl">On the way</div><div class="val num">${cu(incLand)}<small>₾</small></div><div class="delta"><b class="num">${fmt(incQty)}</b> pieces · ${inc.length} line${inc.length===1?'':'s'} · landed cost · sells for <b class="num" style="color:var(--accent)">${gel(incSell)}</b></div></div>
-   <div class="kpi sum"><div class="lbl">Total stock</div><div class="val num">${cu(valStore+valWh+incLand)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore+totWh+incQty)}</b> pieces · worth <b class="num">${gel(shelf+incSell)}</b> at selling prices, ${gel(incSell)} of it on the way${noCost?` · <span style="color:var(--warn)">${noCost} without cost</span>`:''}</div></div></div>`;
+   <div class="kpi"><div class="lbl">მაღაზიაში</div><div class="val num">${cu(valStore)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore)}</b> ც · თვითღირ.</div></div>
+   <div class="kpi"><div class="lbl">საწყობში</div><div class="val num">${cu(valWh)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totWh)}</b> ც · თვითღირ.</div></div>
+   <div class="kpi"><div class="lbl">გზაში</div><div class="val num">${cu(incLand)}<small>₾</small></div><div class="delta"><b class="num">${fmt(incQty)}</b> ც · გაიყიდება <b class="num">${cu(incSell)}</b></div></div>
+   <div class="kpi sum"><div class="lbl">სულ მარაგი</div><div class="val num">${cu(valStore+valWh+incLand)}<small>₾</small></div><div class="delta"><b class="num">${fmt(totStore+totWh+incQty)}</b> ც · გასაყიდად <b class="num">${cu(shelf+incSell)}</b></div></div></div>`;
   const q=(P.sq||'').toLowerCase();
   const cats=[...new Set(all.map(x=>x.cat||'სხვადასხვა'))].sort();
   const test=(x,k)=>k==='all'?!x.hidden:k==='in'?x.lq>0&&!x.hidden:k==='way'?x.inc>0:k==='out'?x.lq===0&&!x.inc&&!x.hidden:k==='neg'?x.lq<0:k==='nocost'?!x.hidden&&(x.lq>0||whPos(x)>0)&&!(+x.cost>0):k==='noimg'?!x.img&&!x.hidden:k==='sale'?x.sale>0&&x.sale<x.price:k==='noprice'?!(+x.price>0)&&!x.hidden:k==='new'?!!x.fromOrder:k==='hidden'?!!x.hidden:true;
@@ -3548,17 +3611,18 @@ function vStock(){
   const shown=P.sfull||q?fl:fl.slice(0,120);
   const noImg=cnt('noimg');
   const card=x=>{const onSale=x.sale>0&&x.sale<x.price;const wh=whQ(x);const noPrice=!(+x.price>0);
+    return `<button class="pcard pr2 ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="prI">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\'ph\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}</span><span class="prN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ${esc(x.cat||'სხვადასხვა')}</small></span><span class="prS"><span class="${x.lq<0?'neg':x.lq===0?'zero':'ok'}">მაღ. <b>${x.lq}</b></span><span class="${wh?'':'zero'}">საწ. <b>${wh}</b></span>${x.inc?`<span class="inc">გზაში <b>+${fmt(x.inc)}</b></span>`:''}</span><span class="prP"><b class="num">${noPrice?'<em class="np">ფასი არა</em>':onSale?`${gel(x.sale)}<s>${gel(x.price)}</s>`:gel(x.price)}</b>${x.mg!=null&&!noPrice?`<small class="num ${x.mg<0.25?'low':''}">${Math.round(x.mg*100)}%</small>`:''}</span></button>`;
     return `<button class="pcard ${x.hidden?'dim':''}" data-act="st_edit" data-b="${esc(x.b)}" title="${esc(x.n)}"><span class="pi">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`}<span class="pq ${x.lq<0?'neg':x.lq===0?'zero':''}" title="In the store">${x.lq}</span>${x.inc?`<span class="pinc" title="On the way">+${fmt(x.inc)}</span>`:''}${!x.img?'<span class="pnoimg">no picture</span>':''}${x.fromOrder&&noPrice?'<span class="pnew">new</span>':''}</span>
     <span class="pt"><b class="pn">${esc(x.n)}</b><span class="prow"><span class="pp num">${noPrice?'<em class="np">no price</em>':onSale?`<s>${gel(x.price)}</s> <em>${gel(x.sale)}</em>`:gel(x.price)}</span>${x.mg!=null&&!noPrice?`<span class="pmg num ${x.mg<0.25?'low':''}" title="მიმდინარე ფასი და კატალოგის თვითღირებულება · საკომისიოს გარეშე">${Math.round(x.mg*100)}%</span>`:''}</span>
     <span class="pst"><span class="${x.lq<0?'neg':x.lq===0?'zero':''}"><i>store</i><b>${x.lq}</b></span><span class="${wh?'':'zero'}"><i>wh</i><b>${wh}</b></span>${x.inc?`<span class="inc"><i>way</i><b>+${fmt(x.inc)}</b></span>`:''}</span>
     <span class="pcode num">${esc(x.b)}${x.cost?` · cost ${gel(x.cost,x.cost<20?2:0)}`:''}</span></span></button>`};
-  const main=`<div class="panel pprod"><div class="ptop"><div><h2>All products</h2><p class="sub">Tap a product to change price, sale price, stock, picture or code. The register follows within a minute. Sold and profit are for ${esc(per)}.</p></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ Add product</button></div></div>
-   <div class="ptools"><input class="input grow" id="psQ" placeholder="Search product or barcode…" value="${esc(P.sq||'')}">
-    <select class="input" id="psCat" aria-label="Category"><option value="">All categories</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    <select class="input" id="psSort" aria-label="Sort"><option value="sold" ${sort==='sold'?'selected':''}>Best selling</option><option value="n" ${sort==='n'?'selected':''}>Name</option><option value="sv" ${sort==='sv'?'selected':''}>Stock value</option><option value="q" ${sort==='q'?'selected':''}>Total stock</option><option value="price" ${sort==='price'?'selected':''}>Price</option><option value="mg" ${sort==='mg'?'selected':''}>Margin</option><option value="profit" ${sort==='profit'?'selected':''}>Profit</option></select></div>
-   <div class="pfilters"><div class="pills" role="group" aria-label="Show">${[['all','All',cnt('all')],['in','In stock',cnt('in')],['out','Out',cnt('out')],['neg','Below zero',cnt('neg')],['nocost','თვითღირებულების გარეშე',cnt('nocost')],['way','On the way',cnt('way')],['new','New arrivals',cnt('new')],['noprice','No price',cnt('noprice')],['sale','On sale',cnt('sale')],['noimg','No picture',noImg],['hidden','Hidden',cnt('hidden')]].map(([k,t,n])=>`<button data-act="psFilter" data-v="${k}" aria-pressed="${sf===k}" class="${(k==='neg'&&n)||(k==='nocost'||k==='noprice'&&n)?'warn':''}">${t}<b>${n}</b></button>`).join('')}</div>
-    <div class="ptoolsb">${noImg?`<button class="btn sm amber" data-act="st_pickNext">Pick pictures · ${noImg}</button>`:''}<button class="btn sm ghost" data-act="st_dups">Find duplicates</button><button class="btn sm ghost" data-act="st_sync" title="Stock, prices, costs and new items from the Optimo stock list">↻ Update from Optimo</button></div></div>
-   ${all.length?(shown.length?`<div class="pgrid">${shown.map(card).join('')}</div>${fl.length>shown.length?`<div class="row mt"><button class="btn" data-act="psFull">Show all ${fl.length}</button></div>`:''}`:'<div class="empty"><b>Nothing matches</b></div>')
+  const main=`<div class="panel pprod"><div class="ptop"><div><h2>პროდუქცია <span class="ooN">${fl.length}</span></h2></div><div class="actions"><button class="btn sm primary" data-act="st_add">+ დამატება</button></div></div>
+   <div class="ptools"><input class="input grow" id="psQ" placeholder="ძებნა: სახელი ან კოდი…" value="${esc(P.sq||'')}">
+    <select class="input" id="psCat" aria-label="კატეგორია"><option value="">ყველა კატეგორია</option>${cats.map(c=>`<option ${P.scat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    <select class="input" id="psSort" aria-label="Sort"><option value="sold" ${sort==='sold'?'selected':''}>ყველაზე გაყიდვადი</option><option value="n" ${sort==='n'?'selected':''}>სახელი</option><option value="sv" ${sort==='sv'?'selected':''}>მარაგის ღირებულება</option><option value="q" ${sort==='q'?'selected':''}>რაოდენობა</option><option value="price" ${sort==='price'?'selected':''}>ფასი</option><option value="mg" ${sort==='mg'?'selected':''}>მარჟა</option><option value="profit" ${sort==='profit'?'selected':''}>მოგება</option></select></div>
+   <div class="pfilters"><div class="pills" role="group" aria-label="Show">${[['all','ყველა',cnt('all')],['in','მარაგში',cnt('in')],['out','ამოწურული',cnt('out')],['neg','მინუსში',cnt('neg')],['way','გზაში',cnt('way')],['sale','ფასდაკლება',cnt('sale')],['nocost','უთვითღირ.',cnt('nocost')],['noprice','უფასო',cnt('noprice')],['new','ახალი',cnt('new')],['noimg','უსურათო',noImg],['hidden','დამალული',cnt('hidden')]].filter(([k,,n])=>k==='all'||n).map(([k,t,n])=>`<button data-act="psFilter" data-v="${k}" aria-pressed="${sf===k}" class="${(k==='neg'&&n)||(k==='nocost'||k==='noprice'&&n)?'warn':''}">${t}<b>${n}</b></button>`).join('')}</div>
+    <div class="ptoolsb">${noImg?`<button class="btn sm" data-act="st_pickNext">სურათები · ${noImg}</button>`:''}<button class="btn sm ghost" data-act="st_dups">დუბლიკატები</button><button class="btn sm ghost" data-act="st_sync" title="მარაგი, ფასები და თვითღირებულება Optimo-დან">↻ Optimo</button></div></div>
+   ${all.length?(shown.length?`<div class="plist">${shown.map(card).join('')}</div>${fl.length>shown.length?`<div class="row mt"><button class="btn" data-act="psFull">ყველას ჩვენება · ${fl.length}</button></div>`:''}`:'<div class="empty"><b>Nothing matches</b></div>')
    :`<div class="empty"><b>No catalog yet</b><span>Press “Update from Optimo list” to build it from the stock list you uploaded.</span></div>`}</div>`;
   return loadingOr(head(`${fmt(totStore)} pieces in the store, ${fmt(totWh)} in the warehouse · ${vis.length} products on the register${noImg?' · '+noImg+' without picture':''}. Values follow every change you make here.`)+kpis+`<div class="grid g3"><div>${main}</div><div class="stack">${incP}${negPanel(all)}${unP}</div></div>`);
 }
@@ -5666,24 +5730,37 @@ function storeSetup(){
    <div class="ln"><span class="k"><b>4.</b> Pin the app to the taskbar. For a barcode scanner, plug it in (USB, keyboard mode) — scanning adds the product. For a receipt printer, set it as the default printer and choose 80 mm paper once in the print dialog.</span></div>
    <div class="ln"><span class="k"><b>5.</b> Full step-by-step guide: <a href="https://github.com/Rezimod/rezis-finances/blob/main/astroman/store/README.md" target="_blank" rel="noopener">store/README.md</a>.</span></div></div></div></div>`;
 }
+function prodView(b){
+  const x=S.catalog.get(b);if(!x)return catEditModal(b);
+  const lq=catLive(x),wh=whQ(x),inc=(incBy().get(String(x.b))||{}).q||0;
+  const onSale=x.sale>0&&x.sale<x.price,price=onSale?+x.sale:(+x.price||0),cost=+x.cost||0,net=price/(x.vat==='ჩვეულებრივი'?1.18:1),mg=price>0&&cost>0?(net-cost)/net:null;
+  const M=opModel(),m=M?M.items.find(y=>String(y.b)===String(x.b)):null;
+  const img=x.img?`<img src="${esc(x.img)}" alt="" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x.n))}</span>`;
+  const low=x.min>0&&lq+wh<=x.min;
+  modal(`<div class="ov pv">
+   <div class="pvHd"><span class="pvImg">${img}</span><div><h3>${esc(x.n)}</h3><div class="ovMeta">${esc(x.cat||'სხვადასხვა')} · <span class="num">${esc(x.b)}</span></div></div></div>
+   <div class="pvPrice"><b class="num">${price?gel(price):'ფასი არ აქვს'}</b>${onSale?`<s class="num">${gel(x.price)}</s><span class="opill pay-no">ფასდაკლება</span>`:''}${x.hidden?'<span class="opill st-new">სალაროში დამალული</span>':''}</div>
+   <div class="pvStock"><div class="${lq<0?'neg':lq===0?'zero':''}"><small>მაღაზიაში</small><b class="num">${lq}</b></div><div class="${wh?'':'zero'}"><small>საწყობში</small><b class="num">${wh}</b></div>${inc?`<div class="inc"><small>გზაში</small><b class="num">+${fmt(inc)}</b></div>`:''}<div class="tot ${low?'low':''}"><small>სულ</small><b class="num">${lq+wh}</b></div></div>
+   <div class="ovItems"><div><span>თვითღირებულება</span><b class="num">${cost?gel(cost,cost<20?2:0):'—'}</b></div><div><span>მოგება ერთზე</span><b class="num ${mg!=null&&mg<.25?'neg':''}">${mg!=null?gel(Math.round(net-cost))+' · '+Math.round(mg*100)+'%':'—'}</b></div>${x.sold?`<div><span>წელს გაყიდული</span><b class="num">${fmt(x.sold)} ც</b></div>`:''}${m&&m.sq?`<div><span>Optimo პერიოდში</span><b class="num">${fmt(m.sq)} ც · ${gel(Math.round(m.profit))} მოგება</b></div>`:''}</div>
+   ${x.storeNote?`<div class="ovNote">${esc(x.storeNote)}</div>`:''}
+   <div class="ovFt"><button class="btn" data-act="st_editF" data-b="${esc(x.b)}">${ico('edit',16)} რედაქტირება</button><button class="btn" data-close>დახურვა</button></div></div>`);
+}
 function catEditModal(b){
   const x=b?S.catalog.get(b):null;const cats=[...new Set([...S.catalog.values()].map(y=>y.cat||'სხვადასხვა'))].sort();
   const M=opModel();const m=x&&M?M.items.find(y=>String(y.b)===String(x.b)):null;const lq=x?catLive(x):0;
   const vats=['დაუბეგრავი','ჩვეულებრივი','ნულოვანი'];
-  modal(`<h3>${x?esc(x.n):'New product'}</h3><p class="sub">${x?'Everything here is what the register shows. Store and warehouse counts are yours; the Optimo stock list only refreshes cost and its own count. A name or price you change here stays.':'A product that is not in Optimo yet. Give it the code you will print on its label.'}</p>
-   <div class="pedit"><div class="pimg"><div class="pdrop" id="ceDrop" data-b="${esc(x?x.b:'')}" title="Drop a picture here, click to choose one, or paste">${x&&x.img?`<img src="${esc(x.img)}" alt="" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x?x.n:''))}</span>`}<span class="pdhint">drop a picture · click · paste</span></div><input type="file" id="ceFile" accept="image/*" hidden>
-     <div class="stack">${x?`<button class="btn sm" data-act="st_img" data-b="${esc(x.b)}">Pick from astroman.ge</button>`:''}<label class="field"><span>Picture URL</span><input class="input small" id="ceImg" value="${esc(x?x.img||'':'')}" placeholder="https://…"></label></div></div>
-   <div class="stack">
-    <label class="field"><span>Name</span><input class="input" id="ceN" value="${esc(x?x.n:'')}"></label>
-    <div class="grid g2"><label class="field"><span>Code / barcode</span><input class="input num" id="ceB" value="${esc(x?x.b:'')}" placeholder="e.g. 10123"></label><label class="field"><span>Category</span><input class="input" id="ceC" list="ceCats" value="${esc(x?x.cat||'':'')}"><datalist id="ceCats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label></div>
-    <div class="grid g2"><label class="field"><span>Price ₾${x&&!(+x.price>0)?' <span class="chip bad" style="padding:0 6px">not set — the register will not sell it</span>':''}</span><input class="input num" id="ceP" inputmode="decimal" value="${x&&+x.price>0?x.price:''}"></label><label class="field"><span>Sale price ₾ (empty = no sale)</span><input class="input num" id="ceS" inputmode="decimal" value="${x&&x.sale>0?x.sale:''}"></label></div>
-    <div class="grid g2"><label class="field"><span>Cost ₾ (from Optimo)</span><input class="input num" id="ceK" inputmode="decimal" value="${x?x.cost||'':''}"></label><label class="field"><span>VAT</span><select class="input" id="ceV">${vats.map(v=>`<option ${x&&x.vat===v?'selected':''}>${v}</option>`).join('')}</select></label></div>
-    <div class="grid g2"><label class="field"><span>In the store now</span><input class="input num" id="ceQ" inputmode="numeric" value="${x?lq:0}"></label><label class="field"><span>In the warehouse</span><input class="input num" id="ceW" inputmode="numeric" value="${x?whQ(x):0}"></label></div>
-    <div class="grid g2"><label class="field"><span>Total</span><input class="input num" id="ceTot" value="${x?lq+whQ(x):0}" readonly tabindex="-1" style="opacity:.7"></label><label class="field"><span>Reorder below</span><input class="input num" id="ceMin" inputmode="numeric" value="${x?x.min||0:0}"></label></div>
-    <label class="field"><span>Store note (from the count)</span><input class="input" id="ceNote" value="${esc(x?x.storeNote||'':'')}" placeholder="e.g. one without box"></label>
-    ${x?`<label class="row"><input type="checkbox" id="ceH" ${x.hidden?'checked':''}> Hidden from the register</label>`:''}
-    ${x?`<div class="small muted">${m?`Sold ${fmt(m.sq)} · ${gel(m.rev)} revenue · ${gel(m.profit)} profit`:'No sales in the selected Optimo period'}${x.sold?` · ${fmt(x.sold)} sold this year`:''}${x.countedAt?` · store counted ${esc(x.countedAt)}`:''}${x.q!=null&&x.qs!=null?` · Optimo count ${fmt(x.q)}`:''}</div>`:''}
-    <div class="row"><button class="btn primary" data-act="st_saveEdit" data-b="${esc(x?x.b:'')}">Save</button>${x?`<button class="btn danger" data-act="st_del" data-b="${esc(x.b)}">Delete</button>`:''}<span class="spacer"></span><button class="btn" data-close>Cancel</button></div></div></div>`,true);
+  modal(`<h3>${x?'რედაქტირება':'ახალი პროდუქტი'}</h3>
+   <div class="pe">
+    <div class="peImg"><div class="pdrop" id="ceDrop" data-b="${esc(x?x.b:'')}" title="სურათის შეცვლა">${x&&x.img?`<img src="${esc(x.img)}" alt="" onerror="this.outerHTML='<span class=\\'ph\\'>${esc(posInitials(x.n))}</span>'">`:`<span class="ph">${esc(posInitials(x?x.n:''))}</span>`}</div><input type="file" id="ceFile" accept="image/*" hidden>
+     <div class="peImgT"><span>შეეხე სურათს შესაცვლელად</span>${x?`<button class="btn sm" data-act="st_img" data-b="${esc(x.b)}">astroman.ge-დან</button>`:''}</div></div>
+    <input type="hidden" id="ceImg" value="${esc(x?x.img||'':'')}"><input type="hidden" id="ceV" value="${esc(x&&x.vat||'დაუბეგრავი')}"><input type="hidden" id="ceMin" value="${x?x.min||0:0}"><input type="hidden" id="ceNote" value="${esc(x?x.storeNote||'':'')}">
+    <label class="field"><span>სახელი</span><input class="input" id="ceN" value="${esc(x?x.n:'')}"></label>
+    <div class="pe2"><label class="field"><span>ფასი ₾</span><input class="input num" id="ceP" inputmode="decimal" value="${x&&+x.price>0?x.price:''}"></label><label class="field"><span>ფასდაკლებით ₾</span><input class="input num" id="ceS" inputmode="decimal" placeholder="—" value="${x&&x.sale>0?x.sale:''}"></label></div>
+    <div class="pe2"><label class="field"><span>მაღაზიაში</span><input class="input num" id="ceQ" inputmode="numeric" value="${x?lq:0}"></label><label class="field"><span>საწყობში</span><input class="input num" id="ceW" inputmode="numeric" value="${x?whQ(x):0}"></label></div>
+    <div class="pe2"><label class="field"><span>თვითღირებულება ₾</span><input class="input num" id="ceK" inputmode="decimal" value="${x?x.cost||'':''}"></label><label class="field"><span>კატეგორია</span><input class="input" id="ceC" list="ceCats" value="${esc(x?x.cat||'':'')}"><datalist id="ceCats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label></div>
+    <label class="field"><span>კოდი / შტრიხკოდი</span><input class="input num" id="ceB" value="${esc(x?x.b:'')}"></label>
+    ${x?`<label class="peChk"><input type="checkbox" id="ceH" ${x.hidden?'checked':''}> სალაროში დამალვა</label>`:''}
+    <div class="ovFt"><button class="btn primary" data-act="st_saveEdit" data-b="${esc(x?x.b:'')}">შენახვა</button>${x?`<button class="btn danger peDel" data-act="st_del" data-b="${esc(x.b)}" aria-label="წაშლა">${svg('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',17)}</button>`:''}<button class="btn" data-close>გაუქმება</button></div></div>`);
 }
 let SITE=null;
 function loadSite(){if(SITE)return Promise.resolve(SITE);return fetch(storeDir()+'site-products.json',{cache:'force-cache'}).then(r=>r.json()).then(j=>{SITE=j;return j})}
@@ -5744,7 +5821,8 @@ async function storeAct(a,b){
   if(a==='st_refresh'){if(!S.backend)return;b.disabled=true;try{await S.backend.load()}catch(e){toast(errMsg(e))}b.disabled=false;render();return}
   if(a==='st_order')return storeOrderModal(b.dataset.id);
   if(a==='st_void'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to void';return}const o=S.pos.get(b.dataset.id);if(!o)return;const {id,...rest}=o;await S.db.doc('pos/'+o.id).set({...rest,status:'void',voidAt:new Date().toISOString(),voidBy:{id:'owner',name:'Owner'},voidWhy:'Voided from the finance desk'});closeModal();toast('Sale voided');return}
-  if(a==='st_edit')return catEditModal(b.dataset.b);
+  if(a==='st_edit')return prodView(b.dataset.b);
+  if(a==='st_editF')return catEditModal(b.dataset.b);
   if(a==='st_add')return catEditModal(null);
   if(a==='st_saveEdit'){const orig=b.dataset.b;const bc=$('#ceB').value.trim();if(!bc){toast('Type a code or barcode');return}const n=$('#ceN').value.trim();if(!n){toast('Type a name');return}
     const cur=orig?S.catalog.get(orig):null;if(bc!==orig&&S.catalog.has(bc)){toast('That code is already used by '+S.catalog.get(bc).n);return}
@@ -7060,7 +7138,7 @@ function openSearch(q){closeMore();S.srIdx=searchItems();S.srAll=null;
   setTimeout(()=>inp.focus(),PHONE()?260:0)}
 function srOpen(k,id,m){closeModal();
   if(k==='page')return go(id,'tab');
-  if(k==='prod')return catEditModal(id);
+  if(k==='prod')return prodView(id);
   if(k==='pos')return storeOrderModal(id);
   if(k==='order')return orderModal(id);
   if(k==='ship')return openShip(id);
@@ -7124,7 +7202,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-16-polish-v14';
+const BUILD='2026-12-16-products-v15';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
