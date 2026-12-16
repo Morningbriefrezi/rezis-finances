@@ -1912,7 +1912,7 @@ nav.menu button[aria-current="page"]{background:linear-gradient(90deg,color-mix(
 
 
 /* Fintech purple: one visual system across Mars. */
-:root{--mgBase:#0b0817;--mgPanel:#171128;--mgRaised:#211839;--mgLine:#382950;--mgText:#f5f2ff;--mgSoft:#c2b7d8;--mgAccent:#c39aff;--mgV:#a060ff;--mgB:#ae8bff;--mgT:#42e1b0;--mgG:#efc984;--mgRed:#ff94b3;--mgGlow:0 5px 18px #05030d33;--ink:#f5f2ff;--ink-2:#c2b7d8;--muted:#ad9dc7;--bg:#0b0817;--surface:#171128;--surface-2:#211839;--surface-3:#2e2146;--line:#382950;--line-2:#55406f;--brand:#a060ff;--brand-bg:#a060ff20;--accent:#a060ff;--accent-ink:#fff;--good:#42e1b0;--bad:#ff94b3;--warn:#efc984;--glass:#171128}
+:root:not([data-theme="light"]){--mgBase:#0b0817;--mgPanel:#171128;--mgRaised:#211839;--mgLine:#382950;--mgText:#f5f2ff;--mgSoft:#c2b7d8;--mgAccent:#c39aff;--mgV:#a060ff;--mgB:#ae8bff;--mgT:#42e1b0;--mgG:#efc984;--mgRed:#ff94b3;--mgGlow:0 5px 18px #05030d33;--ink:#f5f2ff;--ink-2:#c2b7d8;--muted:#ad9dc7;--bg:#0b0817;--surface:#171128;--surface-2:#211839;--surface-3:#2e2146;--line:#382950;--line-2:#55406f;--brand:#a060ff;--brand-bg:#a060ff20;--accent:#a060ff;--accent-ink:#fff;--good:#42e1b0;--bad:#ff94b3;--warn:#efc984;--glass:#171128}
 :root[data-theme=light]{--mgBase:#f3eff9;--mgPanel:#fff;--mgRaised:#eee6f8;--mgLine:#dacde9;--mgText:#251536;--mgSoft:#604d76;--mgAccent:#7138bb;--mgV:#7138bb;--mgB:#7753bb;--mgT:#08795d;--mgG:#88560d;--mgRed:#aa2851;--mgGlow:0 4px 16px #3213540b;--bg:#f3eff9;--surface:#fff;--surface-2:#eee6f8;--surface-3:#e3d6f2;--ink:#251536;--ink-2:#604d76;--muted:#6e5a82;--line:#dacde9;--line-2:#c3aed8;--brand:#7138bb;--brand-bg:#7138bb14;--accent:#7138bb;--accent-ink:#fff;--good:#08795d;--bad:#aa2851;--warn:#88560d;--glass:#fff}
 body,.content,body.marsHome .content{background:var(--mgBase)!important;color:var(--mgText)}
 .rail,.topbar,#moreInner,#tabbar,body.marsHome #tabbar{background:var(--mgPanel)!important;border-color:var(--mgLine)!important;color:var(--mgText)}
@@ -1992,6 +1992,8 @@ nav.menu button svg,#tabbar button svg,#moreInner button svg{color:currentColor}
  #main .finDetail{font-size:11px}
 }
 
+
+.mgDash .mgTrend svg[role=img]{width:100%;height:auto;max-height:200px!important}.mgDash .mgTrend{padding-bottom:12px!important}.mgDash .mgTrend .mgMiniRow{font-size:12px}
 </style>
 
 <div class="app">
@@ -6688,7 +6690,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-16-purple-fintech-v1';
+const BUILD='2026-12-16-purple-fintech-v2';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
