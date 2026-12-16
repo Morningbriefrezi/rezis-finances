@@ -2115,6 +2115,33 @@ body.deepMgmt{--mgBase:#0c0818;--mgPanel:#18122a;--mgRaised:#241a3d;--mgLine:#34
 .deepMgmt #tabbar button:focus-visible{outline:2px solid #ba83ff!important;outline-offset:-2px}
 .deepMgmt #tabbar .plus{display:grid;place-items:center;border-radius:50%!important;font-size:30px!important;line-height:1!important}
 .deepMgmt .emh{display:none!important}
+
+.deepMgmt .gxMonthTrigger{position:relative!important;display:flex!important;align-items:center;justify-content:center;flex:1!important;width:auto!important;min-width:0!important;height:40px!important;padding:7px 10px!important;border:0!important;background:#241839!important;border-radius:8px;color:#f0e4ff!important;font:inherit;font-size:13px!important;line-height:1.4;cursor:pointer}
+.deepMgmt .mgDate:has(.gxMonthTrigger){min-width:190px;flex:1}
+.gxMonthHead{display:flex;align-items:center;justify-content:space-between;margin:5px 0 20px}
+.gxMonthHead>b{font-size:23px}
+.gxMonthGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.gxMonthGrid button{min-height:54px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.gxMonthGrid button[aria-pressed=true]{background:#7131c7;color:#fff;border-color:#b777ff}
+.gxMonthGrid button:disabled{opacity:.25;cursor:default}
+.gxMonthGrid button:focus-visible{outline:2px solid #c78dff;outline-offset:2px}
+.deepMgmt .gxPageMonth{display:flex;justify-content:flex-end;margin-bottom:16px}
+.deepMgmt .gxPageMonth .btn{font-size:13px;min-height:42px;padding:10px 16px;background:#241839;color:#eee0ff;border-color:#6e439b}
+.deepMgmt .gxTotals{display:flex;justify-content:space-between;gap:14px;align-items:start;padding:5px 0 15px}
+.deepMgmt .gxTotals>div:last-child{text-align:right}
+.deepMgmt .gxTotals small{display:block;color:#bdacd3;font-size:11px;line-height:1.6}
+.deepMgmt .gxTotals b{display:block;font-size:22px;font-weight:700;color:#f1e7ff;line-height:1.5;font-variant-numeric:tabular-nums}
+.deepMgmt .gxTotals>div:last-child b{font-size:17px}
+.deepMgmt .gxPlot{overflow-x:auto;scrollbar-width:thin}
+.deepMgmt .gxChart{display:block;width:100%;height:auto;min-width:520px;color:#c1afd7}
+.deepMgmt .gxChart [data-gx]{cursor:pointer;outline:0}
+.deepMgmt .gxChart [data-gx]:focus circle:last-child{stroke:#fff;stroke-width:2}
+.deepMgmt .gxValues{margin-top:10px;font-size:11px;color:#bda6d3}
+.deepMgmt .gxValues summary{padding:7px 0;cursor:pointer;color:#d2adff}
+.deepMgmt .gxValues button{display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #39254f;background:none;color:#dfccec;padding:10px 0;font:inherit;font-size:12px;cursor:pointer}
+.deepMgmt .gxWarning{font-size:11px;color:#edc179;line-height:1.6;padding:8px 10px;border:1px solid #705724;border-radius:7px}
+@media(max-width:860px){.deepMgmt .mgDates{grid-template-columns:1fr!important;gap:9px!important}.deepMgmt .gxMonthTrigger{min-height:44px!important;font-size:14px!important}.deepMgmt .gxPageMonth{justify-content:stretch}.deepMgmt .gxPageMonth button{width:100%}.deepMgmt .gxTotals b{font-size:21px}.deepMgmt .gxTotals small{font-size:10px}.gxMonthGrid{gap:8px}.gxMonthGrid button{font-size:12px;min-height:51px}}
+
 </style>
 
 <div class="app">
@@ -2787,7 +2814,7 @@ function fintechReadability(main){
 function deepCompose(main){
  const active=!!S.db&&!['connect','store','add','count'].includes(S.view);
  document.body.classList.toggle('deepMgmt',active);if(!active||S.view==='overview')return;
- main.classList.add('dvDataPage');
+ main.classList.add('dvDataPage');const controls=document.createElement('div');controls.className='gxPageMonth';controls.innerHTML='<button class="btn" data-open-month>'+kaM(S.month)+' '+S.month.slice(0,4)+' ▾</button>';main.prepend(controls);
  const kpis=main.querySelector('.kpis');
  if(kpis&&kpis.children.length&&kpis.children[0].classList.contains('kpi')){
  const lead=kpis.children[0];lead.classList.add('dvLeadingMetric');
@@ -2872,7 +2899,7 @@ function deeper(){
   const C=[['pay','Payment methods','Match sales to each bank account',IC.bank],['items','Best sellers','Items and profit from Optimo',IC.products],['cats','Spending by category','Where the money went this month',IC.expenses],['cal','Sales calendar','Every selling day, weekday averages',IC.sales],['year',thisMonth().slice(0,4)+' so far','Revenue, costs and margin by month',IC.pl]];
   return `<div class="sech"><h2>Go deeper</h2></div><div class="deep">${C.map(([k,t,s,ic])=>`<button class="dcard" data-act="deeper" data-k="${k}" title="${s}"><span class="dic">${svg(ic,18)}</span><span class="dt"><b>${t}</b><small>${s}</small></span><span class="dgo">→</span></button>`).join('')}</div>`;
 }
-let marsMode='day',marsDate='',marsOrderDate='';
+let marsMode='month',marsDate='',marsOrderDate='';
 
 const marsMoney=(n)=>n==null||!Number.isFinite(+n)?'—':gel(+n,Math.abs(+n%1)>.00001?2:0);
 const marsBadge=(a,b)=>{
@@ -2884,10 +2911,7 @@ function marsModel(){
  const m=S.month,M=metrics(m),pm=addMonth(m,-1),P=metrics(pm);
  const d=marsDate&&marsDate.startsWith(m)?marsDate:m===thisMonth()?today():m+'-'+String(daysIn(m)).padStart(2,'0');
  const prev=addDay(d,-1),same=pm+'-'+String(Math.min(+d.slice(-2),daysIn(pm))).padStart(2,'0');
- const trend=Array.from({length:marsMode==='day'?7:marsMode==='month'?daysIn(m):12},(_,i)=>{
-   const key=marsMode==='day'?addDay(d,i-6):marsMode==='month'?m+'-'+String(i+1).padStart(2,'0'):m.slice(0,4)+'-'+String(i+1).padStart(2,'0');
-   return {label:key,v:marsMode==='year'?metrics(key).sales:dayOf(key).a};
- }).filter(r=>r.label<=(marsMode==='year'?thisMonth():today()));
+ const trend=graphRowsFor(marsMode,m,d);
  const orders=[...S.pos.values()].filter(o=>o&&o.status!=='void'&&o.lines&&(unpaid(o)||openDl(o)));
  const packed=o=>['ready','out','done'].includes(o.dl?.st);
  const orderDay=o=>o.day||String(o.at||'').slice(0,10);
@@ -2940,12 +2964,45 @@ function marsGlassSpark(d){
 
 
 
-function deepChart(rows){
- if(!rows.length)return '<div class="dvEmpty">—</div>';
- const values=rows.map(r=>r.v),lo=Math.min(0,...values),hi=Math.max(1,...values),span=hi-lo||1;
- const pts=rows.map((r,i)=>[18+i*764/Math.max(1,rows.length-1),152-(r.v-lo)/span*126]);
- return '<svg class="dvChart" viewBox="0 0 800 180" preserveAspectRatio="none" role="img" aria-label="გაყიდვების დინამიკა"><defs><linearGradient id="dvFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a35cff" stop-opacity=".5"/><stop offset="1" stop-color="#a35cff" stop-opacity="0"/></linearGradient></defs>'+[26,68,110,152].map(y=>'<path d="M18 '+y+'H782" stroke="currentColor" opacity=".1"/>').join('')+'<path d="M'+pts.map(p=>p.join(',')).join(' L')+' L782 162 L18 162Z" fill="url(#dvFill)"/><path d="M'+pts.map(p=>p.join(',')).join(' L')+'" fill="none" stroke="#c689ff" stroke-width="2.8" vector-effect="non-scaling-stroke"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#edc9ff"><title>'+rows[i].label+' · '+gel(rows[i].v)+'</title></circle>').join('')+'</svg>'
+
+let graphPoint='';
+function graphRowsFor(mode,m,d){
+ if(mode==='year')return Array.from({length:12},(_,i)=>m.slice(0,4)+'-'+String(i+1).padStart(2,'0')).filter(k=>k<=thisMonth()).map(k=>({label:k,v:metrics(k).sales}));
+ const keys=mode==='day'?Array.from({length:7},(_,i)=>addDay(d,i-6)):Array.from({length:daysIn(m)},(_,i)=>m+'-'+String(i+1).padStart(2,'0')).filter(k=>k<=today());
+ return keys.map(k=>{const s=S.sales.get(k.slice(0,7));return {label:k,v:(s?.rows||[]).filter(r=>r.d===k).reduce((a,r)=>a+(+r.a||0),0)}})
 }
+function graphSummary(X){
+ const rows=X.trend,total=rows.reduce((s,r)=>s+r.v,0),point=rows.find(r=>r.label===graphPoint)||rows.at(-1);
+ const diff=marsMode==='month'?X.M.sales-total:0;
+ const period=marsMode==='day'?'7 დღე':marsMode==='month'?kaM(X.m)+' '+X.m.slice(0,4):X.m.slice(0,4);
+ return '<div class="gxTotals"><div><small>'+period+' · ჯამი</small><b>'+gel(total,2)+'</b></div><div><small>'+(point?point.label:'—')+(point?.label===today()?' · მიმდინარე დღე':'')+'</small><b>'+(point?gel(point.v,2):'—')+'</b></div></div>'+ (Math.abs(diff)>.009?'<p class="gxWarning">თარიღის დაზუსტება სჭირდება '+gel(diff,2)+' · თვის სრული გაყიდვები '+gel(X.M.sales,2)+'</p>':'')
+}
+function deepChart(rows){
+ if(!rows.length)return '<div class="dvEmpty">გაყიდვები არ არის</div>';
+ const vals=rows.map(r=>r.v),hi=Math.max(0,...vals),lo=Math.min(0,...vals);
+ const range=Math.max(1,hi-lo),step=10**Math.floor(Math.log10(range/4)),unit=step*([1,2,5,10].find(x=>range/4<=step*x)||10),bottom=Math.floor(lo/unit)*unit,top=Math.max(bottom+unit,Math.ceil(hi/unit)*unit),span=top-bottom;
+ const x=i=>50+i*680/Math.max(1,rows.length-1),y=v=>160-(v-bottom)/span*135,pts=rows.map((r,i)=>[x(i),y(r.v)]);
+ let lines='';for(let v=bottom;v<=top+unit*.01;v+=unit)lines+='<g><path d="M50 '+y(v)+'H730" stroke="currentColor" opacity=".15"/><text x="43" y="'+(y(v)+4)+'" text-anchor="end" fill="currentColor" font-size="11">'+fmt(v,Math.abs(unit)<1?2:0)+'</text></g>';
+ const baseline=y(0),selected=rows.findIndex(r=>r.label===graphPoint),idx=selected>=0?selected:rows.length-1;
+ const ticks=[...new Set([0,Math.floor((rows.length-1)/2),rows.length-1])];
+ return '<svg class="gxChart" viewBox="0 0 750 200" role="img" aria-label="გაყიდვები ლარში"><defs><linearGradient id="gxFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aa5bff" stop-opacity=".35"/><stop offset="1" stop-color="#aa5bff" stop-opacity=".02"/></linearGradient></defs>'+lines+'<text x="50" y="13" fill="currentColor" font-size="10">₾</text><path d="M'+pts.map(p=>p.join(',')).join(' L')+' L'+x(rows.length-1)+' '+baseline+' L'+x(0)+' '+baseline+'Z" fill="url(#gxFill)"/><path d="M'+pts.map(p=>p.join(',')).join(' L')+'" fill="none" stroke="#c689ff" stroke-width="2.5"/>'+rows.map((r,i)=>'<g role="button" tabindex="0" aria-label="'+r.label+' '+gel(r.v,2)+'" data-gx="'+r.label+'"><title>'+r.label+' · '+gel(r.v,2)+'</title><circle cx="'+x(i)+'" cy="'+y(r.v)+'" r="14" fill="transparent"/><circle cx="'+x(i)+'" cy="'+y(r.v)+'" r="'+(i===idx?5:3)+'" fill="'+(i===idx?'#f0daff':'#c689ff')+'"/></g>').join('')+ticks.map(i=>'<text x="'+x(i)+'" y="190" text-anchor="'+(i===0?'start':i===rows.length-1?'end':'middle')+'" fill="currentColor" font-size="11">'+rows[i].label.slice(5)+'</text>').join('')+'</svg><details class="gxValues"><summary>ზუსტი თანხები · '+rows.length+'</summary><div>'+rows.map(r=>'<button data-gx="'+r.label+'"><span>'+r.label+'</span><b>'+gel(r.v,2)+'</b></button>').join('')+'</div></details>'
+}
+let monthGridYear=0;
+function openMonthGrid(y){
+ monthGridYear=y||+S.month.slice(0,4);
+ const year=monthGridYear,months=Array.from({length:12},(_,i)=>year+'-'+String(i+1).padStart(2,'0'));
+ modal('<div class="gxMonthHead"><button class="btn" id="gxPrevYear" aria-label="წინა წელი">‹</button><b>'+year+'</b><button class="btn" id="gxNextYear" aria-label="შემდეგი წელი" '+(year>=+thisMonth().slice(0,4)?'disabled':'')+'>›</button></div><div class="gxMonthGrid">'+months.map((m,i)=>'<button data-gx-month="'+m+'" '+(m>thisMonth()?'disabled':'')+' aria-pressed="'+(m===S.month)+'">'+KA_MONTHS[i]+'</button>').join('')+'</div><button class="btn primary" id="gxThisMonth">მიმდინარე თვე</button>');
+ $('#gxPrevYear').onclick=()=>openMonthGrid(year-1);$('#gxNextYear').onclick=()=>openMonthGrid(year+1);
+ const choose=m=>{marsDate='';graphPoint='';closeModal();setMonth(m)};
+ document.querySelectorAll('[data-gx-month]').forEach(b=>b.onclick=()=>choose(b.dataset.gxMonth));
+ $('#gxThisMonth').onclick=()=>choose(thisMonth())
+}
+document.addEventListener('click',e=>{
+ const open=e.target.closest('[data-open-month]');if(open){openMonthGrid();return}
+ const point=e.target.closest('[data-gx]');if(point){graphPoint=point.dataset.gx;render()}
+});
+document.addEventListener('keydown',e=>{const p=e.target.closest('[data-gx]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();graphPoint=p.dataset.gx;render()}});
+
 function deepAllocation(entries,totalLabel){
  const colors=['#9a4dff','#c396ff','#45deb3','#758dff','#edc179'];
  const rows=entries.filter(x=>x[1]>0),total=rows.reduce((s,r)=>s+r[1],0);
@@ -2964,7 +3021,7 @@ function vOverview(){
    <div class="mgHeaderButtons">${btn('search','ძებნა',svg('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5',19))}<button type="button" class="mgBtn mgProfile" data-go="owner" aria-label="რეზის პროფილი">R</button></div></div>
    <div class="mgDates">
     <div class="marsMonth mgDate">${btn('prevDay','წინა დღე','‹')}<input class="marsDatePicker" id="marsDate" type="date" aria-label="გაყიდვების დღე" value="${d}" max="${today()}">${btn('nextDay','შემდეგი დღე','›',d>=today())}</div>
-    <div class="marsMonth mgDate">${btn('prevMonth','წინა თვე','‹')}<label><span>${kaM(m)} ${m.slice(0,4)}</span><input type="month" id="marsMonth" aria-label="გაყიდვების თვე" value="${m}" max="${thisMonth()}"></label>${btn('nextMonth','შემდეგი თვე','›',m>=thisMonth())}</div>
+    <div class="marsMonth mgDate">${btn('prevMonth','წინა თვე','‹')}<button type="button" class="gxMonthTrigger" data-open-month aria-label="თვის არჩევა">${kaM(m)} ${m.slice(0,4)} ▾</button>${btn('nextMonth','შემდეგი თვე','›',m>=thisMonth())}</div>
    </div>
   </header>
  <div class="dvWorkspace">
@@ -2975,7 +3032,7 @@ function vOverview(){
  <div class="dvHeroFoot"><span>${d}</span><span>${X.day.n} შეკვეთა</span><span>წინა თვე · იგივე დღე ${marsMoney(X.last.a)}</span></div>
  </article>
  <article class="dvPanel dvPerformance"><div class="dvPanelHead"><h2>გაყიდვები</h2><div class="marsModes">${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([k,t])=>'<button data-mars-mode="'+k+'" aria-pressed="'+(marsMode===k)+'">'+t+'</button>').join('')}</div></div>
- <div class="dvChartValue">${marsMoney(X.trend.at(-1)?.v||0)}</div>${deepChart(X.trend)}<div class="dvAxis"><span>${X.trend[0]?.label||''}</span><span>${X.trend.at(-1)?.label||''}</span></div></article>
+ ${graphSummary(X)}<div class="gxPlot">${deepChart(X.trend)}</div><div class="dvAxis"><span>${X.trend[0]?.label||''}</span><span>${X.trend.at(-1)?.label||''}</span></div></article>
  <div class="dvMetricPair"><button class="dvMetric" data-go="sales"><span class="dvMetricIcon">${svg(IC.sales,22)}</span><div><small>თვე</small><b>${marsMoney(M.sales)}</b><em>${kaM(m)} · ${progress}% გეგმა</em></div></button><button class="dvMetric dvMint" data-go="pl"><span class="dvMetricIcon">${svg(IC.pl,22)}</span><div><small>საოპერაციო მოგება</small><b>${M.missing?'—':marsMoney(M.operating)}</b><em>${M.missing?'აკლია თვითღირებულება':M.est?'შეფასებით · გადასახადებამდე':'გადასახადებამდე'}</em></div></button></div>
  <article class="dvPanel"><div class="dvPanelHead"><h2>ხარჯების განაწილება</h2>${more('ყველა','data-go="expenses"')}</div>${deepAllocation([['ოპერაცია',M.opex],['მარაგი',M.stock],['გადასახადი',M.tax]],'გასავალი')}</article>
  </div>
@@ -2993,13 +3050,13 @@ function bindMars(){
  if(S.view!=='overview'||!$('#marsDate'))return;
  const X=marsModel();
  const changeDate=d=>{if(!d||d>today())return;marsDate=d;if(d.slice(0,7)!==S.month)setMonth(d.slice(0,7));else render()};
- document.querySelectorAll('[data-mars-mode]').forEach(b=>b.onclick=()=>{marsMode=b.dataset.marsMode;render()});
+ document.querySelectorAll('[data-mars-mode]').forEach(b=>b.onclick=()=>{marsMode=b.dataset.marsMode;graphPoint="";render()});
  document.querySelectorAll('[data-mars-focus]').forEach(b=>b.onclick=()=>{
    const filter=b.dataset.marsFocus;marsOrderFocus=filter===marsOrderFocus?'all':filter;render();
    document.querySelector('[data-mars-focus="'+marsOrderFocus+'"]')?.focus({preventScroll:true});
  });
  $('#marsDate').onchange=e=>changeDate(e.target.value);
- $('#marsMonth').onchange=e=>{if(e.target.value&&e.target.value<=thisMonth()){marsDate='';setMonth(e.target.value)}};
+ if($('#marsMonth'))$('#marsMonth').onchange=e=>{if(e.target.value&&e.target.value<=thisMonth()){marsDate='';setMonth(e.target.value)}};
  $('#marsOrderDate').onchange=e=>{marsOrderDate=e.target.value;render()};
  document.querySelectorAll('[data-mars]').forEach(b=>b.onclick=()=>{
    const a=b.dataset.mars;
@@ -6799,7 +6856,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-16-rebuilt-layout-v2';
+const BUILD='2026-12-16-month-chart-accuracy-v1';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
