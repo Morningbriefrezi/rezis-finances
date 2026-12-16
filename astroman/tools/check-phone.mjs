@@ -77,7 +77,7 @@ await page.evaluate(() => go('orders')); await page.waitForTimeout(500);
 await page.screenshot({ path: '/tmp/phone-mars-orders.png' });
 const card = await page.evaluate(() => { const tr = document.querySelector('table.ordt tbody tr'); return tr ? getComputedStyle(tr).display : null; });
 check('Mars orders list shows cards on phone', card === 'grid', card);
-await page.evaluate(() => { const b = [...document.querySelectorAll('#main .tabs button')].find(b => /Customers|მომხმარებ/.test(b.textContent)); b && b.click(); }); await page.waitForTimeout(500);
+await page.evaluate(() => { const b = [...document.querySelectorAll('#main .tabs button')].find(b => /Customers|მომხმარებ|კლიენტ/.test(b.textContent)); b && b.click(); }); await page.waitForTimeout(500);
 check('Mars customers list shows cards on phone', await page.evaluate(() => { const tr = document.querySelector('table.custt tbody tr'); return tr && getComputedStyle(tr).display === 'grid'; }));
 await page.screenshot({ path: '/tmp/phone-mars-customers.png' });
 // typing hides the tab bar; leaving the field brings it back

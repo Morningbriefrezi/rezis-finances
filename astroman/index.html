@@ -2105,6 +2105,82 @@ svg[aria-label="გაყიდვების დინამიკა"] path[s
 .mgDash .mgStat.pack b{color:var(--c-new)!important}.mgDash .mgStat.pay b{color:var(--c-no)!important}
 .mgDash .mgStat[aria-pressed="true"] b{color:var(--acc-ink)!important}
 .mgLi{box-shadow:inset 3px 0 0 var(--sc,transparent)}
+/* ===== Mars v13: solid header, no sideways scroll, order sheet, compact order rows ===== */
+html,body{overflow-x:clip;max-width:100%}
+.hx,.topbar,#tabbar,#moreInner,body.marsHome #tabbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hx{background:var(--surface)!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
+#tabbar{background:var(--surface)!important;box-shadow:0 -1px 0 var(--line)!important}
+.hxBrand img{image-rendering:auto}
+.scrim{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,12,20,.42)!important}
+.modal{overflow-x:hidden!important;max-width:100%}
+.modal *{max-width:100%}
+.modal .ofgrid,.modal .oline{min-width:0}
+@media (max-width:860px){
+ .hx{display:flex!important;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px!important}
+ .hxTop,.hxSub{display:contents!important}
+ .hxPage,#topTheme,#topSync,#topAdd,.hxBrand span,#topTitle,.hxTop .spacer{display:none!important}
+ #topBack{order:-1}.hxBrand{order:0;flex:none}.hxBrand img{width:30px;height:30px}
+ .hxDate{order:1;flex:1 1 auto;min-width:0;height:38px!important;box-shadow:none!important}
+ .hxDate #hxPick{flex:1;min-width:0;justify-content:center}.hxDate #hxPick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hxDate #mPrev,.hxDate #mNext{width:38px;flex:none}
+ #topSearch{order:2;margin-left:auto}#topRecap{order:3}
+ .hx #topSearch,.hx #topRecap,.hx #topBack{width:38px!important;height:38px!important;box-shadow:none!important}
+ .hx:has(.hxDate[hidden]) .hxPage{display:flex!important;order:1;flex:1;min-width:0}
+ .modal{touch-action:pan-y}
+}
+.hxMx{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font:inherit;font-size:12px;padding:8px 4px;cursor:pointer}
+@media (min-width:861px){.hxMx{display:none}}
+/* orders tabs */
+.ortabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px!important;margin:0 0 12px!important;overflow:visible!important;background:var(--surface-2);border-radius:12px;border:1px solid var(--line)}
+.ortabs button{min-width:0;height:38px;padding:0 6px!important;border-radius:9px!important;font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
+.ortabs button b{font-weight:600;opacity:.7;font-size:12px}
+@media (max-width:520px){.ortabs button b{display:none}.ortabs button{font-size:12.5px!important}}
+#main .pagehead:has(+ .ortabs){display:none}
+@media (min-width:861px){.ortabs{max-width:620px}}
+/* rows */
+.oo2{cursor:pointer;grid-template-columns:52px minmax(0,220px) minmax(0,1fr) 270px 84px 40px!important;align-items:center}
+.oo2:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.oo2 .oTm{display:none}
+.oCall{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c-ok-bg);color:var(--c-ok);text-decoration:none;flex:none}
+.oCall.none{background:none}
+.oCall:active{transform:scale(.92)}
+@media (max-width:900px){
+ .oo2{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"w m" "i c" "p c"!important;gap:2px 10px!important;padding:10px 12px 10px 14px!important;align-items:center}
+ .oo2 .oT{display:none}
+ .oo2 .oW{grid-area:w;flex-direction:row;align-items:baseline;gap:8px}.oo2 .oW b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oo2 .oW small{display:none}
+ .oo2 .oI{grid-area:i}.oo2 .oI small{display:none}.oo2 .oI span{font-size:13px;color:var(--ink-2)}
+ .oo2 .oP{grid-area:p;justify-content:flex-start;margin-top:4px;flex-wrap:nowrap;min-width:0;overflow:hidden}
+ .oo2 .oP .opill{height:22px;padding:0 8px;font-size:11.5px;flex:none}
+ .oo2 .oTm{display:inline;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.oo2 .oTm em{font-style:normal;color:var(--c-no);font-weight:700}
+ .oo2 .oM{grid-area:m;font-size:15px}
+ .oo2 .oCall{grid-area:c;justify-self:end;align-self:end}
+ .ooday{padding:7px 12px!important}
+}
+/* order sheet */
+.ov{display:flex;flex-direction:column;gap:10px}
+.ovHd{display:flex;align-items:flex-start;gap:12px}.ovHd>div{flex:1;min-width:0}
+.ovHd h3{margin:0;font-size:19px;line-height:1.25;overflow-wrap:anywhere}.ovMeta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.ovTot{font-size:22px;white-space:nowrap}
+.ovPills{display:flex;gap:6px;flex-wrap:wrap}.ovPills .opill{height:26px;font-size:12.5px}
+.ovCall{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:var(--c-ok-bg);color:var(--c-ok);text-decoration:none}
+.ovCall svg{flex:none}.ovCall span{display:flex;flex-direction:column}.ovCall b{font-size:17px;color:var(--ink)}.ovCall small{font-size:12px;font-weight:700}
+.ovAddr{display:flex;align-items:flex-start;gap:10px;padding:2px 4px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}.ovAddr svg{flex:none;color:var(--muted);margin-top:1px}
+.ovItems{border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.ovItems>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px;border-top:1px solid var(--line)}.ovItems>div:first-child{border-top:0}
+.ovItems>div span{min-width:0;overflow-wrap:anywhere}.ovItems>div.m{color:var(--muted);font-size:13px}
+.ovNote{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;font-size:13px;background:var(--c-new-bg);color:var(--ink);border-radius:10px;padding:8px 12px}
+.ovLbl{font-size:12px;font-weight:700;color:var(--muted);margin:2px 0 -4px}
+.ovSt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.ovSt button{height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 2px;white-space:nowrap}
+.ovSt button i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.9}
+.ovSt button.st-new i{background:#f59e0b}.ovSt button.st-ready i{background:#3b82f6}.ovSt button.st-out i{background:#8b5cf6}.ovSt button.st-done i{background:#22c55e}
+.ovSt button[aria-pressed="true"].st-new{background:var(--c-new-bg);color:var(--c-new);border-color:#f59e0b}
+.ovSt button[aria-pressed="true"].st-ready{background:var(--c-ready-bg);color:var(--c-ready);border-color:#3b82f6}
+.ovSt button[aria-pressed="true"].st-out{background:var(--c-out-bg);color:var(--c-out);border-color:#8b5cf6}
+.ovSt button[aria-pressed="true"].st-done{background:var(--c-done-bg);color:var(--c-done);border-color:#22c55e}
+.ovSt button:active{transform:scale(.96)}
+.ovPay{height:48px;border-radius:12px;border:0;background:#16a34a;color:#fff;font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.ovPay.cod{background:#ea580c}.ovPay span{opacity:.85}
+.ovFt{display:flex;gap:8px;margin-top:2px}.ovFt .btn{flex:1;height:42px;justify-content:center;display:inline-flex;align-items:center;gap:6px}
 </style>
 
 <div class="app">
@@ -2734,7 +2810,7 @@ function renderShell(){
   S.month=lsGet('af.month')||thisMonth();fillMonthSel();
 }
 /* ============================== Mars v11: brand header, icon navigation, date sheet, motion ============================== */
-const ICO={
+const ICO={phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',edit:'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4',
  overview:'M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5',
  recap:'M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.4l-5.3 2.9 1.1-5.9L3.4 9.3l6-.8z',
  sales:'M3 17l6-6 4 4 8-8M15 7h6v6',
@@ -2786,7 +2862,7 @@ function hxShell(){
   const nb=(id,lab)=>`<button data-go="${id}" title="${esc(sectionKA[id]||lab)}">${tile(id)}<span>${esc(lab)}</span></button>`;
   $('#menu').innerHTML=NAV_GROUPS.map(([g,ids],i)=>(i?`<div class="sep"></div><div class="grp">${g}</div>`:'')+ids.map(id=>nb(id,sectionKA[id])).join('')).join('');
   $('#tabbar').innerHTML=['overview','orders','add','expenses','more'].map(id=>id==='add'?`<button data-go="add" aria-label="ახალი ჩანაწერი"><span class="plus">${ico('add',24)}</span></button>`:`<button data-go="${id}" aria-label="${NAV_SHORT[id]}">${ico(id,22)}<span>${NAV_SHORT[id]}</span></button>`).join('');
-  $('#moreInner').innerHTML='<div class="grab"></div>'+NAV_GROUPS.map(([g,ids])=>{const list=ids.filter(id=>!['overview','orders','expenses'].includes(id));return list.length?`<div class="hxGrp">${g||'მთავარი'}</div>`+list.map(id=>nb(id,NAV_SHORT[id])).join(''):''}).join('');
+  $('#moreInner').innerHTML='<div class="grab"></div>'+NAV_GROUPS.map(([g,ids])=>{const list=ids.filter(id=>!['overview','orders','expenses'].includes(id));return list.length?`<div class="hxGrp">${g||'მთავარი'}</div>`+list.map(id=>nb(id,NAV_SHORT[id])).join(''):''}).join('')+`<div class="hxGrp">აპი</div><button class="hxMx" onclick="document.getElementById('topTheme').click()">${tile('settings')}<span>თემა</span></button><button class="hxMx" onclick="document.getElementById('topSync').click()">${tile('tools')}<span>განახლება</span></button>`;
   $('#topBack').innerHTML=ico('back',22);$('#topSearch').innerHTML=ico('search',20);$('#topRecap').innerHTML=ico('recap',20);$('#topSync').innerHTML=ico('sync',19);$('#topAdd').innerHTML=ico('add',20)+'<span>ჩანაწერი</span>';
   $('#mPrev').innerHTML=ico('back',18);$('#mNext').innerHTML=ico('next',18);
 }
@@ -5747,9 +5823,8 @@ function customers(){
 function vOrders(){
   const T=S.ord.tab;const m=S.month;
   const C=customers();const L=monthOrders(m);
-  const tabs=[['list','შეკვეთები · '+fmt(L.filter(o=>o.status!=='void').length)],['new','+ შეკვეთა'],['customers','მომხმარებლები · '+fmt(C.M.size)],['pay','ჩარიცხვები']];
-  const head=`<div class="pagehead"><div><div class="eyebrow">${esc(mLabel(m))} · შეკვეთები</div><h1>Orders</h1></div><div class="actions"><button class="btn primary" data-act="or_tab" data-v="new">+ New order</button></div></div>
-  <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${T===k}" data-act="or_tab" data-v="${k}">${t}</button>`).join('')}</div>`;
+  const tabs=[['list','შეკვეთები',fmt(L.filter(o=>o.status!=='void').length)],['new','+ ახალი',''],['customers','კლიენტები',fmt(C.M.size)],['pay','ჩარიცხვები','']];
+  const head=`<div class="tabs ortabs" role="tablist">${tabs.map(([k,t,n])=>`<button role="tab" aria-selected="${T===k}" data-act="or_tab" data-v="${k}">${t}${n?` <b class="num">${n}</b>`:''}</button>`).join('')}</div>`;
   const body=T==='new'?ordNew():T==='customers'?ordCustomers():T==='pay'?ordPayCheck():ordList(L);
   return loadingOr(head+body);
 }
@@ -5760,6 +5835,7 @@ const stPill=o=>{const st=o.dl?.st||'new';return `<span class="opill st-${st}"><
 const isCod=o=>o.pay==='cod';
 const payPill=o=>isCod(o)?(unpaid(o)?`<span class="opill pay-cod"><i></i>COD · ასაღები</span>`:`<span class="opill pay-ok"><i></i>COD · აღებული</span>`):unpaid(o)?`<span class="opill pay-no"><i></i>გადაუხდელი</span>`:`<span class="opill pay-ok"><i></i>${esc(PAY_SHORT[o.pay]||'გადახდილი')}</span>`;
 let ooF='all';
+const shortAddr=a=>String(a||'').replace(/^(ქ\.\s*)?თბილისი,?\s*/,'').split(',')[0].trim();
 function openOnline(){
   const all=[...S.pos.values()].filter(o=>o&&o.lines&&openDl(o)).sort((a,b)=>String(b.at||b.day||'').localeCompare(String(a.at||a.day||'')));
   if(!all.length)return `<div class="panel oopen none"><h2>ღია შეკვეთები</h2><span class="muted small">ყველა მიტანა დასრულებულია</span></div>`;
@@ -5769,13 +5845,13 @@ function openOnline(){
   const loc=o=>{const d=new Date(o.at);return isNaN(d)?{day:o.day||'',t:''}:{day:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}};
   const dayLab=d=>d===today()?'დღეს':d===addDay(today(),-1)?'გუშინ':(+d.slice(8))+' '+kaM(d.slice(0,7))+(d.slice(0,4)===today().slice(0,4)?'':' '+d.slice(0,4));
   const row=o=>{const cu=custOf(o)||{},E=loc(o),old=days(o)>2,ago=Math.floor(days(o));
-    const where=o.dl.pick?'მაღაზიიდან გაიტანს':(cu.addr||'');
-    return `<button class="oo2 s-${esc(o.dl.st||'new')} ${old?'late':''}" data-act="or_open" data-id="${esc(o.id)}">
+    const where=o.dl.pick?'მაღაზიიდან გაიტანს':(cu.addr||''),ph=String(cu.phone||'').replace(/\D/g,'');
+    return `<div class="oo2 s-${esc(o.dl.st||'new')} ${old?'late':''}" role="button" tabindex="0" data-act="or_open" data-id="${esc(o.id)}">
       <span class="oT num"><b>${E.t||'—'}</b>${old?`<small>${ago} დღე</small>`:''}</span>
       <span class="oW"><b>${esc(cu.name||'—')}</b><small class="num">${esc(fmtPh(cu.phone))}</small></span>
       <span class="oI"><span>${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${esc(where)}${chOf(o)==='extra'?' · Extra.ge':''}</small></span>
-      <span class="oP">${stPill(o)}${payPill(o)}</span>
-      <b class="oM num">${gel(+o.total||0)}</b></button>`};
+      <span class="oP">${stPill(o)}${payPill(o)}<span class="oTm num">${old?`<em>${ago} დღე</em>`:E.t}${where?' · '+esc(shortAddr(where)):''}</span></span>
+      <b class="oM num">${gel(+o.total||0)}</b>${ph?`<a class="oCall" href="tel:${ph}" aria-label="დარეკვა ${esc(cu.name||'')}" onclick="event.stopPropagation()">${ico('phone',18)}</a>`:'<i class="oCall none"></i>'}</div>`};
   let h='',cur='';for(const o of L){const d=loc(o).day;if(d!==cur){cur=d;const k=L.filter(x=>loc(x).day===d);h+=`<div class="ooday"><b>${dayLab(d)}</b><span class="num">${k.length} · ${gel(k.reduce((s,x)=>s+(+x.total||0),0))}</span></div>`}h+=row(o)}
   const chips=F.map(([k,t,f])=>{const n=all.filter(f).length;return k!=='all'&&!n?'':`<button class="ooc c-${k}" data-act="oo_f" data-v="${k}" aria-pressed="${ooF===k}"><i></i>${t} <b>${n}</b></button>`}).join('');
   return `<div class="panel oopen"><div class="oohd"><h2>ღია შეკვეთები <span class="ooN">${all.length}</span></h2>${late?`<span class="ooLate">${late} · 2+ დღე</span>`:''}</div><div class="oochips">${chips}</div><div class="oolist">${h||'<div class="ooempty">ამ ფილტრით შეკვეთა არ არის</div>'}</div></div>`;
@@ -5957,6 +6033,28 @@ async function ofSave(btn){
   catch(e){toast(errMsg(e));btn.disabled=false}
 }
 /* ---------- one order ---------- */
+function orderView(id){
+  const o=S.pos.get(id);if(!o)return;const cu=custOf(o)||{},pick=!!(o.dl&&o.dl.pick),st=o.dl&&o.dl.st,ph=String(cu.phone||'').replace(/\D/g,'');
+  const steps=pick?[['new','შესაფუთი'],['ready','შეფუთული'],['done','გაიტანა']]:[['new','შესაფუთი'],['ready','შეფუთული'],['out','კურიერთან'],['done','მიტანილი']];
+  const addr=pick?'':String(cu.addr||'');const when=new Date(o.at);const t=isNaN(when)?'':(+o.day.slice(8))+' '+kaMs(o.day.slice(0,7))+' · '+String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0');
+  const due=unpaid(o),cod=isCod(o),sub=o.lines.reduce((a,l)=>a+(+l.q||0)*(+l.p||0),0);
+  modal(`<div class="ov">
+   <div class="ovHd"><div><h3>${esc(cu.name||'შეკვეთა')}</h3><div class="ovMeta">${o.no?'№'+o.no+' · ':''}${esc(t)}${chOf(o)==='extra'?' · Extra.ge':''}${o.status==='void'?' · <b class="neg">გაუქმებული</b>':''}</div></div><b class="ovTot num">${gel(+o.total||0)}</b></div>
+   <div class="ovPills">${o.dl?stPill(o):''}${payPill(o)}</div>
+   ${ph?`<a class="ovCall" href="tel:${ph}">${ico('phone',20)}<span><b class="num">${esc(fmtPh(cu.phone))}</b><small>დარეკვა</small></span></a>`:''}
+   ${addr?`<a class="ovAddr" href="https://maps.google.com/?q=${encodeURIComponent(addr)}" target="_blank" rel="noopener">${ico('pin',18)}<span>${esc(addr)}</span></a>`:pick?`<div class="ovAddr">${ico('pin',18)}<span>მაღაზიიდან გაიტანს</span></div>`:''}
+   <div class="ovItems">${o.lines.map(l=>`<div><span>${l.q>1?`<b>${l.q}×</b> `:''}${esc(l.n)}</span><b class="num">${gel((+l.q||0)*(+l.p||0))}</b></div>`).join('')}${o.ship?`<div class="m"><span>მიტანა</span><span class="num">${gel(o.ship)}</span></div>`:''}${o.disc?`<div class="m"><span>ფასდაკლება</span><span class="num">−${gel(o.disc)}</span></div>`:''}</div>
+   ${o.note?`<div class="ovNote" onclick="this.style.webkitLineClamp='unset'">${esc(o.note)}</div>`:''}
+   ${o.dl&&o.status!=='void'?`<div class="ovLbl">სტატუსი</div><div class="ovSt" style="--n:${steps.length}">${steps.map(([k,l])=>`<button class="st-${k}" data-act="or_st" data-id="${esc(o.id)}" data-v="${k}" aria-pressed="${st===k}"><i></i>${l}</button>`).join('')}</div>`:''}
+   ${due&&o.status!=='void'?`<button class="ovPay ${cod?'cod':''}" data-act="or_paid" data-id="${esc(o.id)}">${svg('M5 12.5l4.5 4.5L19 7',20)}${cod?'კურიერმა თანხა აიღო':'გადახდილია'} <span class="num">${gel(+o.total||0)}</span></button>`:''}
+   <div class="ovFt"><button class="btn" data-act="or_edit" data-id="${esc(o.id)}">${ico('edit',16)} რედაქტირება</button><button class="btn" data-close>დახურვა</button></div></div>`);
+}
+async function orderMark(id,k){
+  const o=S.pos.get(id);if(!o||!o.dl&&k!=='paid')return;const now=new Date().toISOString();
+  const dl=o.dl?{...o.dl,log:[...(o.dl.log||[]),{st:k,at:now,by:'Mars'}]}:undefined;const n={...o};
+  if(k==='paid'){n.paid=true;n.paidAt=now;if(dl)n.dl=dl}else{if(o.dl.st===k)return;dl.st=k;n.dl=dl}
+  buzz();await S.db.doc('pos/'+id).set(n);toast(k==='paid'?'გადახდილად მოინიშნა':'სტატუსი · '+(n.dl.pick&&k==='done'?'გაიტანა':ST_KA[k]));orderView(id);render();
+}
 function custOrderModal(id){
   const o=S.pos.get(id);if(!o)return;const c=chOf(o);const cu=custOf(o)||{};
   S.oe={id,ch:c,lines:o.lines.map(l=>({...l})),q:''};
@@ -6082,7 +6180,10 @@ async function ordersAct(a,b){
   if(a==='or_fst'){S.ord.f.st=S.ord.f.st===b.dataset.v&&b.dataset.v.startsWith('st:')?'all':b.dataset.v;S.ord.tab='list';render();if(b.closest('.pipe,.kpi')){const t=$('.ordt');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}return}
   if(a==='or_all'){S.ord.all=true;return render()}
   if(a==='or_call'){S.ord.call=true;return render()}
-  if(a==='or_open')return custOrderModal(b.dataset.id);
+  if(a==='or_open')return orderView(b.dataset.id);
+  if(a==='or_edit')return custOrderModal(b.dataset.id);
+  if(a==='or_st')return orderMark(b.dataset.id,b.dataset.v);
+  if(a==='or_paid')return orderMark(b.dataset.id,'paid');
   if(a==='or_upd')return orderUpdate(b.dataset.id);
   if(a==='or_void')return orderVoid(b.dataset.id);
   if(a==='or_unvoid'){const o=S.pos.get(b.dataset.id);if(!o)return;const n={...o,status:'ok'};delete n.voidAt;delete n.voidBy;delete n.voidWhy;await S.db.doc('pos/'+o.id).set(n);closeModal();toast('Order restored');return}
@@ -6933,7 +7034,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-16-colour-v12';
+const BUILD='2026-12-16-orders-v13';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
