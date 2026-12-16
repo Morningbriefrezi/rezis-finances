@@ -75,8 +75,8 @@ const r = await page.evaluate(() => { const o = [...S.pos.values()].find(x => x.
 check('Mars shows “Cash 200 + BOG transfer 299”', /Cash 200/.test(r.label) && /BOG transfer 299/.test(r.label), r.label);
 check('payment check looks for the 299 BOG part in the bank (not the 200 cash)', JSON.stringify(r.checked) === JSON.stringify([['bog', 299]]), r.checked);
 await page.evaluate(() => { S.animate = false; go('store'); }); await page.waitForTimeout(2000);
-const k = await page.evaluate(() => [...document.querySelectorAll('#main .kpi')].map(x => x.textContent.replace(/\s+/g, ' ')).find(x => /Cash taken/.test(x)));
-check('Store page: cash taken counts only the cash part', /Cash taken ?200/.test(k) && /BOG transfer 299/.test(k), k);
+const k = await page.evaluate(() => [...document.querySelectorAll('#main .kpi')].map(x => x.textContent.replace(/\s+/g, ' ')).find(x => /Cash taken|ნაღდი/.test(x)));
+check("Store page: cash taken counts only the cash part", /(Cash taken|ნაღდი) ?200/.test(k) && /BOG transfer 299/.test(k), k.slice(0,400));
 // manager edits the cash part in Mars
 await page.evaluate(() => custOrderModal([...S.pos.values()].find(x => x.pay === 'split').id)); await page.waitForSelector('#omSplitCash');
 await page.fill('#omSplitCash', '250'); await page.click('[data-act="or_upd"]');
