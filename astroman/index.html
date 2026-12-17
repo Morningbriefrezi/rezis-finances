@@ -2512,6 +2512,30 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .impBoard .plBars>div{grid-template-columns:minmax(0,15em) 1fr auto}
 .tabs button[aria-selected=true] .muted,.seg button[aria-pressed=true] .muted{color:inherit;opacity:.8}
 @media (max-width:520px){.impMon{gap:3px;height:140px}.impMon em{font-size:9px}}
+
+/* Imports: compact value strip */
+.impStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.impSt{position:relative;display:flex;flex-direction:column;gap:1px;min-width:0;padding:10px 12px 9px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font:inherit;text-align:left;color:inherit;cursor:pointer;overflow:hidden}
+.impSt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.impSt>span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.impSt>span i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.impSt>b{font-size:22px;font-weight:700;line-height:1.2}
+.impSt>small{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.impSt.zero>b,.impSt.zero>small{color:var(--muted);font-weight:500}
+.impSt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.impWay{margin:0!important}
+.impWay h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.impWay h2 small{font-size:12px;font-weight:500;color:var(--muted);font-family:var(--f-ui)}
+.impWayG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.impWayG>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--surface-2);min-width:0}
+.impWayG span{font-size:12px;color:var(--muted);font-weight:600}
+.impWayG b{font-size:20px;font-weight:700}
+.impWayG small{font-size:11.5px;color:var(--muted)}
+.impWayG .hl b{color:#0E8F8E}.impWayG .good b{color:var(--good)}
+@media (max-width:760px){.impStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.impStrip{gap:6px}.impSt{padding:8px 10px 7px 12px}.impSt>b{font-size:18px}.impSt>span{font-size:11px}.impSt>small{font-size:11px}
+ .impWayG{gap:6px}.impWayG>div{padding:8px 9px}.impWayG b{font-size:15px}.impWayG span{font-size:10.5px}.impWayG small{display:none}
+ .impMon{height:110px}.impBoard .plDonut svg{width:104px;height:104px}.impBoard .plLeg{gap:6px}}
 </style>
 
 <div class="app">
@@ -3137,7 +3161,7 @@ function renderShell(){
   $('#mNext').onclick=()=>hxStep(1);
   $('#hxPick').onclick=()=>openPicker();
   $('#topTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';lsSet('af.theme3',t);applyTheme(t);hxHead();render()};
-  window.addEventListener('hashchange',route);
+  window.addEventListener('hashchange',()=>{if((location.hash||'').slice(1)!==S.view)route()});
   S.month=lsGet('af.month')||thisMonth();fillMonthSel();
 }
 /* ============================== Mars v11: brand header, icon navigation, date sheet, motion ============================== */
@@ -3271,13 +3295,19 @@ function fillMonthSel(){
   const ms=monthsAvailable();if(!ms.includes(S.month))ms.push(S.month);ms.sort();
   $('#monthSel').innerHTML=ms.slice().reverse().map(m=>`<option value="${m}" ${m===S.month?'selected':''}>${mShort(m)} ${m.slice(0,4)}</option>`).join('');
 }
-function route(){const h=(location.hash||'').slice(1);if(PAGES.some(p=>p.id===h)||h==='add'){S.view=h}S.animate=true;render();if(h==='search'&&S.view!=='connect')setTimeout(()=>openSearch(),300)}
+function route(){const h=(location.hash||'').slice(1);if(PAGES.some(p=>p.id===h)||h==='add'){S.view=h}try{if(!(history.state&&history.state.mars))history.replaceState({mars:1,v:S.view},'')}catch(e){}S.animate=true;render();if(h==='search'&&S.view!=='connect')setTimeout(()=>openSearch(),300)}
 // how: 'tab' (tab bar, More, sidebar: starts fresh), 'back', or nothing (a link inside a page: Back returns here).
-function go(v,how){if(REP)closeRecap();if(v==='recap'){closeMore();return openRecap('month')}fillMonthSel();(S.scrollMem||(S.scrollMem={}))[S.view]=scrollY;
+function go(v,how){const pop=how==='pop';if(REP)closeRecap();if(v==='recap'){closeMore();return openRecap('month')}fillMonthSel();(S.scrollMem||(S.scrollMem={}))[S.view]=scrollY;
   const st=S.stack||(S.stack=[]),at=st.indexOf(v);
   if(how==='tab')st.length=0;else if(at>=0){st.length=at;how='back'}else if(v!==S.view&&S.view!=='add'&&S.view!=='connect')st.push(S.view);
-  S.navAnim=how==='back'?'back':how==='tab'?'fade':'push';const keep=how==='tab'||how==='back';S.view=v;if(!KEEP_LINK)try{history.replaceState(null,'','#'+v)}catch(e){}if(v==='add'&&how!=='owner')S.draft=null;S.animate=true;render();$('#main').focus({preventScroll:true});window.scrollTo({top:keep&&S.scrollMem[v]||0});topState()}
-function goBack(){const st=S.stack||[];if(st.length)go(st[st.length-1],'back')}
+  S.navAnim=how==='back'?'back':how==='tab'?'fade':'push';const keep=how==='tab'||how==='back';S.view=v;if(!pop)navPush({v});if(v==='add'&&how!=='owner')S.draft=null;S.animate=true;render();$('#main').focus({preventScroll:true});window.scrollTo({top:keep&&S.scrollMem[v]||0});topState()}
+function goBack(){if(history.state&&history.state.mars&&history.length>1)return history.back();const st=S.stack||[];if(st.length)go(st[st.length-1],'back')}
+// Every page change and every opened shipment is a browser history entry, so Chrome's back button walks back through Mars.
+function navPush(st){try{history.pushState({mars:1,...st},'',KEEP_LINK?location.href:'#'+st.v)}catch(e){}}
+addEventListener('popstate',e=>{const st=e.state;if(!st||!st.mars)return route();
+  if($('#modalRoot').firstElementChild){try{if(REP)closeRecap();else closeModal()}catch(x){$('#modalRoot').innerHTML=''}}
+  const I=impState();I.ship=st.ship||null;
+  if(st.v!==S.view)go(st.v,'pop');else{S.animate=true;render();window.scrollTo({top:0})}});
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 // Phone top bar: Back when a page was opened from another page; the page title slides in once the big title scrolls away.
 
@@ -4589,7 +4619,7 @@ function shipCalc(s){
   r.usdRate=usdRateOf(r,s);S.mc.set(k,r);return r}
 const shipYear=s=>(s.arrivedAt||s.shippedAt||s.date||'').slice(0,4);
 const shipName=s=>(s.forwarder||'Shipment')+(s.track?' · '+s.track:'');
-function openShip(id){const I=impState();I.ship=id;if(S.view!=='imports')return go('imports');S.animate=true;render();window.scrollTo({top:0})}
+function openShip(id){const I=impState();I.ship=id;if(S.view!=='imports')go('imports','pop');else{S.animate=true;render();window.scrollTo({top:0})}navPush({v:'imports',ship:id})}
 
 // ---- dollars first, lari in brackets ----
 // The lari per dollar a shipment was really bought at: its dollar orders (at the rate paid), else its dollar goods or
@@ -4644,19 +4674,19 @@ function vImports(){
   const sumO=a=>[a.reduce((x,o)=>x+orderUsd(o),0),a.reduce((x,o)=>x+orderCalc(o).gelTotal,0)];
   const sumS=a=>a.reduce((x,s)=>{const C=shipCalc(s);x[0]+=C.landed/C.usdRate;x[1]+=C.landed;return x},[0,0]);
   const payG=toPay.reduce((x,o)=>x+rem(o)*orderCalc(o).rate,0),payU=toPay.reduce((x,o)=>{const c=orderCalc(o);return x+(c.cur==='USD'?rem(o):rem(o)*c.rate/fx())},0);
-  const ST=(k,lbl,c,n,[u,g],sub)=>`<button class="plt click" data-act="impStage" data-v="${k}" style="--c:${c}"><span><i></i>${lbl}</span><b class="num">${cu(n)} <small>· ${gel(g)}</small></b><small>$${fmt(u)} · ${sub}</small></button>`;
+  const ST=(k,lbl,c,n,[u,g])=>`<button class="impSt${n?'':' zero'}" data-act="impStage" data-v="${k}" style="--c:${c}"><span><i></i>${lbl}</span><b class="num">${cu(n)}</b><small class="num">${n?gel(g):'—'}${n&&u?` · $${fmt(u)}`:''}</small></button>`;
   const inc=incoming().map(r=>{const L=lineSell({sku:r.sku,unit:r.qty?r.land/r.qty:0});return {...L,q:+r.qty||0,land:+r.land||0}});const IT=sellTotals(inc);
-  const T=(lbl,v,c,sub,cls='')=>`<div class="plt ${cls}" style="--c:${c}"><span><i></i>${lbl}</span><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
-  const pipe=`<div class="plBoard novbox impBoard"><div class="plGrid">
-   ${ST('pay','გადასახდელი','var(--bad)',toPay.length,[payU,payG],'ბოლომდე გადაუხდელი')}
-   ${ST('wait','სატვირთოს ელოდება','var(--s1)',waiting.length,sumO(waiting),'შეკვეთა სატვირთოს გარეშე')}
-   ${ST('way','გზაში','#0EA5A4',trucks.length,sumS(trucks),trucks.length?loading+' იტვირთება · '+(trucks.length-loading)+' გზაში':'გზაში არაფერია')}
-   ${ST('done','ჩამოსული '+yNow,'var(--good)',done.length,sumS(done),'მაღაზიაშია')}
-  </div>${inc.length?`<h2 class="plH">გზაში მყოფი მარაგი <small>ჯერ არ არის მაღაზიაში</small></h2><div class="plGrid">
-   ${T('ცალი',fmt(IT.q),'var(--ink)',inc.length+' პოზიცია'+(IT.np?' · '+IT.np+' ფასის გარეშე':''))}
-   ${T('თვითღირებულება ადგილზე',gel(IT.land),'#8E97A9','ტრანსპორტი, საბაჟო და დღგ ჩათვლით')}
-   ${T('გასაყიდი ღირებულება',gel(IT.v),'#0EA5A4','მოსალოდნელი მოგება '+gel(IT.v-IT.land)+(IT.land?' · +'+Math.round((IT.v-IT.land)/IT.land*100)+'%':''),'hero')}
-  </div>`:''}${impCharts(ships,trucks,yNow)}</div>`;
+  const W=(lbl,v,sub,cls='')=>`<div class="${cls}"><span>${lbl}</span><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  const pipe=`<div class="plBoard novbox impBoard"><div class="impStrip">
+   ${ST('pay','გადასახდელი','var(--bad)',toPay.length,[payU,payG])}
+   ${ST('wait','სატვირთოს ელოდება','var(--s1)',waiting.length,sumO(waiting))}
+   ${ST('way','გზაში','#0EA5A4',trucks.length,sumS(trucks))}
+   ${ST('done','ჩამოსული '+yNow,'var(--good)',done.length,sumS(done))}
+  </div>${inc.length?`<div class="panel impWay"><h2>გზაში მყოფი მარაგი <small>${fmt(IT.q)} ც · ${inc.length} პოზიცია${IT.np?' · '+IT.np+' ფასის გარეშე':''}</small></h2><div class="impWayG">
+   ${W('თვითღირებულება',gel(IT.land),'ადგილზე, ყველა ხარჯით')}
+   ${W('გასაყიდი ღირებულება',gel(IT.v),'მაღაზიის ფასებით','hl')}
+   ${W('მოსალოდნელი მოგება',gel(IT.v-IT.land),IT.land?'+'+Math.round((IT.v-IT.land)/IT.land*100)+'% თვითღირებულებაზე':'','good')}
+  </div></div>`:''}${impCharts(ships,trucks,yNow)}</div>`;
   const nAct=trucks.length;
   const tabs=`<div class="tabs" role="tablist">${[['ships','სატვირთოები',nAct||''],['orders','შეკვეთები',orders.length||''],['products','თვითღირებულებები','']].map(([k,t,n])=>`<button role="tab" aria-selected="${I.tab===k}" data-act="impTab" data-v="${k}">${t}${n?` <span class="muted">${n}</span>`:''}</button>`).join('')}</div>`;
   const fws=[...new Set(ships.map(s=>s.forwarder).filter(Boolean))].sort();
@@ -4998,7 +5028,7 @@ function impProducts(ships,fwSel){
 
 /* ---------- one shipment ---------- */
 // a shipment line's product and its selling price; with no price yet it is valued at 300% of its landed cost
-function lineSell(l){const b=wayProduct(l.sku);const x=b?S.catalog.get(b):null;const price=x&&+x.price>0?+x.price:0;return {x,price,each:price||l.unit*MARKUP}}
+function lineSell(l){const b=wayProduct(l.sku);const x=b?S.catalog.get(b):null;const price=x&&+x.price>0?+x.price/(+x.pack>1?+x.pack:1):0;return {x,price,each:price||l.unit*MARKUP}}
 function sellTotals(rows){return rows.reduce((a,r)=>{a.v+=r.q*r.each;a.v3+=r.land*MARKUP;a.land+=r.land;a.q+=r.q;if(!r.price)a.np++;return a},{v:0,v3:0,land:0,q:0,np:0})}
 function vShipView(s){
   const C=shipCalc(s);const st=C.st;const R=C.usdRate;
@@ -5398,7 +5428,7 @@ async function impAct(a,b){const I=impState();
   if(a==='impStage'){const v=b.dataset.v;if(v==='pay'||v==='wait'){I.tab='orders';I.of=v==='wait'?'loose':'pay'}else{I.tab='ships';I.st=v==='way'?'active':'done';I.y=v==='done'?String(new Date().getFullYear()):''}I.q='';I.fw='';S.animate=true;return render()}
   if(a==='impClear'){I.sel.clear();return render()}
   if(a==='impPut'){const ids=[...I.sel].filter(id=>S.ships.get(id));if(ids.length)putModal(ids);return}
-  if(a==='impBack'){I.ship=null;S.animate=true;render();window.scrollTo({top:0});return}
+  if(a==='impBack'){if(history.state&&history.state.ship)return history.back();I.ship=null;S.animate=true;render();window.scrollTo({top:0});return}
   if(a==='impVat'){await saveCfg({impVat:vatInCost()?'reclaim':'cost'});S.mc=new Map();return render()}
   if(a==='shipEdit')return shipModal(I.ship);
   if(a==='shipAddOrders')return addOrdersModal(I.ship);
@@ -6665,7 +6695,7 @@ function stockShipModal(id){
    <div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:12px"><b>Where does it go?</b><div class="seg" role="group" aria-label="Put everything in"><button data-skall="qw" aria-pressed="${dto==='qw'}">🏬 Warehouse</button><button data-skall="qs" aria-pressed="${dto==='qs'}">🛍 Store</button></div><span class="small muted">for every line · change single lines below</span></div>
    <datalist id="skCats">${cats.map(x=>`<option value="${esc(x.n)} · ${esc(x.b)}">`).join('')}</datalist>
    <div class="tablewrap"><table><thead><tr><th>From the invoice</th><th>Product on the register</th><th class="r">ცალი</th><th>Where</th></tr></thead><tbody>
-   ${L.map((l,i)=>{const lb=wayProduct(l.sku);const m=(lb&&S.catalog.get(lb))||(l.sku&&S.catalog.get(String(l.sku)));const unit=l.q?l.landed/l.q:0;return `<tr><td><b>${esc(l.n)}</b><div class="small muted">${l.sku?'barcode '+esc(l.sku)+' · ':''}${gel(unit,2)} landed each</div></td><td><input class="input" list="skCats" data-sk="${i}" value="${m?esc(m.n+' · '+m.b):''}" placeholder="type to search · empty = new product"></td><td class="r"><input class="input num" data-skq="${i}" inputmode="numeric" value="${l.q}" style="max-width:80px"></td><td><select class="input" data-skw="${i}"><option value="qw" ${dto==='qw'?'selected':''}>Warehouse</option><option value="qs" ${dto==='qs'?'selected':''}>მაღაზია</option></select></td></tr>`}).join('')}</tbody></table></div>
+   ${L.map((l,i)=>{const lb=wayProduct(l.sku);const m=(lb&&S.catalog.get(lb))||(l.sku&&S.catalog.get(String(l.sku)));const unit=l.q?l.landed/l.q:0;return `<tr><td><b>${esc(l.n)}</b><div class="small muted">${l.sku?'barcode '+esc(l.sku)+' · ':''}${gel(unit,2)} landed each${m&&+m.pack>1?' · პაკეტში '+m.pack+' ც':''}</div></td><td><input class="input" list="skCats" data-sk="${i}" value="${m?esc(m.n+' · '+m.b):''}" placeholder="type to search · empty = new product"></td><td class="r"><input class="input num" data-skq="${i}" inputmode="numeric" value="${l.q}" style="max-width:80px"></td><td><select class="input" data-skw="${i}"><option value="qw" ${dto==='qw'?'selected':''}>Warehouse</option><option value="qs" ${dto==='qs'?'selected':''}>მაღაზია</option></select></td></tr>`}).join('')}</tbody></table></div>
    <label class="row"><input type="checkbox" id="skCost" checked> Write the landed cost as the product cost</label>
    <div class="row"><button class="btn primary" data-act="st_stockGo" data-id="${esc(id)}">Put in stock</button><span class="spacer"></span><button class="btn" data-close>Later</button></div>`,true);
   document.querySelectorAll('#modalRoot [data-skall]').forEach(b=>b.onclick=()=>{const v=b.dataset.skall;try{localStorage.setItem('mars.skTo',v)}catch(e){}document.querySelectorAll('#modalRoot [data-skall]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#modalRoot [data-skw]').forEach(x=>x.value=v)});
@@ -6674,13 +6704,17 @@ async function stockShipGo(id){
   const s=S.ships.get(id);if(!s||s.stocked)return;const L=shipCalc(s).lines.filter(l=>!l.personal);const writeCost=$('#skCost').checked;const done=[];
   // a save cut off halfway leaves some products marked with this shipment (inShips): a second try must not add those again
   const inS=x=>(x.inShips||[]).includes(id);const had=new Map([...S.catalog.values()].filter(inS).map(x=>[String(x.b),x]));
+  // a pack product (e.g. 100 pieces of clothing sold as one) takes the pieces of every line linked to it, counted in packs
+  const packs=new Map();
   for(let i=0;i<L.length;i++){const l=L[i];const q=parseNum($(`[data-skq="${i}"]`).value);if(!(q>0))continue;const to=$(`[data-skw="${i}"]`).value;const v=$(`[data-sk="${i}"]`).value.trim();
     let b=null;const m=v.match(/ · ([^·]+)$/);if(m&&S.catalog.has(m[1].trim()))b=m[1].trim();else if(!v){const f=[...had.values()].find(x=>x.n===l.n);if(f)b=f.b}else{const f=[...S.catalog.values()].find(x=>x.n===v||nrm(x.n)===nrm(v));if(f)b=f.b;else{toast('Product not found: '+v);return}}
     const unit=l.q?l.landed/l.q:0;
+    const cp=b&&S.catalog.get(b);if(cp&&+cp.pack>1&&!had.has(String(b))){const P=packs.get(b)||{q:0,land:0,to,n:cp.n};P.q+=q;P.land+=unit*q;packs.set(b,P);continue}
     if(b&&had.has(String(b))){}
     else if(b){const cur=S.catalog.get(b);const patch={[to]:(to==='qs'?storeQ(cur):whQ(cur))+q,inShips:[...(cur.inShips||[]).filter(k=>k!==id),id]};if(to==='qw')patch.qwT=new Date().toISOString();if(writeCost&&unit>0){patch.cost=r2(unit);patch.costEdited=true}await saveCat(b,patch)}
     else{b=l.sku&&!S.catalog.has(String(l.sku))?String(l.sku):'I'+uid('').slice(0,8);await saveCat(b,{b,n:l.n,cat:'სხვადასხვა',price:unit>0?Math.round(unit*MARKUP):0,sale:null,cost:writeCost?r2(unit):0,vat:'',q:0,qs:to==='qs'?q:0,qw:to==='qw'?q:0,min:0,sold:0,img:null,big:null,wooId:null,hidden:false,countedAt:new Date().toISOString(),nameEdited:true,priceEdited:true,costEdited:writeCost,storeNote:'from shipment '+(s.arrivedAt||''),inShips:[id]})}
     done.push({b,q,to,n:l.n})}
+  for(const [b,P] of packs){const cur=S.catalog.get(b);const n=Math.round(P.q/cur.pack*100)/100;const patch={[P.to]:(P.to==='qs'?storeQ(cur):whQ(cur))+n,inShips:[...(cur.inShips||[]).filter(k=>k!==id),id]};if(P.to==='qw')patch.qwT=new Date().toISOString();if(writeCost&&P.land>0&&n>0){patch.cost=r2(P.land/n);patch.costEdited=true}await saveCat(b,patch);done.push({b,q:n,to:P.to,n:P.n})}
   if(!done.length){toast('Nothing to add');return}
   const {id:_,...rest}=s;await S.db.doc('ships/'+id).set({...rest,stocked:{at:new Date().toISOString(),lines:done}});closeModal();
   const w=done.filter(x=>x.to==='qw').reduce((a,x)=>a+x.q,0),st=done.filter(x=>x.to==='qs').reduce((a,x)=>a+x.q,0);toast('In stock · '+[w?w+' pcs to the warehouse':'',st?st+' pcs to the store':''].filter(Boolean).join(' · '));
@@ -6896,6 +6930,7 @@ function wayProduct(sku){const k=String(sku||'');if(!k)return '';let mv=S.mc.get
   const b=mv.get(k)||k;return S.catalog.has(b)&&!goneSet().has(b)?b:''}
 function incBy(){if(S.mc.has('#inc'))return S.mc.get('#inc');const m=new Map();
   incoming().forEach(s=>{const b=wayProduct(s.sku);if(!b)return;const o=m.get(b)||(m.set(b,{q:0,land:0}),m.get(b));o.q+=+s.qty||0;o.land+=+s.land||0});
+  m.forEach((o,b)=>{const pk=+(S.catalog.get(b)||{}).pack;if(pk>1)o.q=Math.round(o.q/pk*100)/100});
   S.mc.set('#inc',m);return m}
 // link on-the-way lines to a product: writes the code into the order line (or the old-style shipment)
 async function linkWay(refs,b){const by=new Map();refs.forEach(r=>{const id=r.li<0?r.s:r.o;if(id)by.set(id,(by.get(id)||[]).concat(r))});
@@ -7462,7 +7497,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-17-imports-v18';
+const BUILD='2026-12-17-imports-v19';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
