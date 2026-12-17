@@ -2555,6 +2555,40 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 #main .mgDash .mgOrderStats .mgStat{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;height:30px;min-height:0!important;padding:0 11px!important;border-radius:999px!important;width:auto;flex:none}
 #main .mgDash .mgOrderStats .mgStat b{font-size:13px!important;line-height:1}
 #main .mgDash .mgOrderStats .mgStat small{font-size:12.5px!important;line-height:1;margin:0!important}
+
+/* expenses card: left column on wide screens, with the other widgets elsewhere */
+#main .mgDash .mgExp-side{display:none}
+@media (min-width:1100px){#main .mgDash .mgExp-side{display:block;margin:12px 0 0!important}#main .mgDash .mgExp-main{display:none}}
+
+/* home: less empty space */
+#main .mgDash{padding-block:0 16px!important}
+#main .mgDash .marsCard{padding:14px 16px!important}
+#main .mgDash .marsCard h1,#main .mgDash .marsCard h2{margin-bottom:8px!important}
+#main .mgDash .mgSections{gap:12px!important;align-items:start!important}
+#main .mgDash .mgSections>.marsCard{height:auto!important;align-self:start}
+#main .mgDash .mgKpis .marsCard{min-height:0!important}
+#main .mgDash .mgDayCompare{padding-top:8px!important;margin-top:6px!important}
+#main .mgDash .mgShiftRow{margin-bottom:8px!important}
+#main .mgDash .mgTextBtn{margin-top:6px!important}
+@media (min-width:1100px){
+ #main .mgDash .mgCols{gap:12px}
+ #main .mgDash .mgLeft .mgKpis{gap:10px}
+ #main .mgDash .mgExp-side{margin-top:10px!important}
+ #main .mgDash .mgRight{gap:12px}
+ #main .mgDash .mgSections{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-auto-flow:row dense}
+ #main .mgDash .mgSections .mgImportDetail{grid-column:1;grid-row:1/span 2}
+ #main .mgDash .mgSections .mgShift{grid-column:2;grid-row:1}
+ #main .mgDash .mgSections .mgTrend{grid-column:2;grid-row:2}
+}
+@media (max-width:520px){#main .mgDash .marsCard{padding:12px!important}#main .mgDash .mgKpis,#main .mgDash .mgSections{gap:8px!important}#main .mgDash .mgKpis{margin-bottom:8px!important}}
+#main .mgDash .mgSectionHead{margin-bottom:8px!important}
+#main .mgDash .mgShip{padding:7px 10px!important}
+#main .mgDash .mgShiftTrack>div{padding:8px 10px!important}
+#main .mgDash .mgShiftWho{margin-bottom:4px!important}
+#main .mgDash .mgDayChips{margin:2px 0 8px!important}
+#main .mgDash .mgOrderStats{margin:0 0 8px!important}
+#main .mgDash .mgSections>.marsCard{margin:0!important}
+#main .mgDash .mgTextBtn{min-height:0!important;height:auto!important;padding:4px 0!important}
 </style>
 
 <div class="app">
@@ -3513,6 +3547,14 @@ function vOverview(){
  const section=(icon,label,tone)=>`<h2>${marsGlassLabel(icon,label,tone)}</h2>`;
  const state=(entry,label)=>`<span class="mgState ${entry}">${label}</span>`;
  const more=(label,attr)=>`<button type="button" class="mgTextBtn" ${attr}>${label} <span aria-hidden="true">›</span></button>`;
+ const expCard=place=>`   <article class="marsCard mgExpense mgExp-${place}">
+    <div class="mgSectionHead">${section(marsGlassCash,'თვის ხარჯები','gold')}<span class="mgContext">${kaM(m)}</span></div>
+    <div class="mgSum num">${marsMoney(groups.reduce((a,g)=>a+(+g[2]||0),0))}</div>
+    ${marsGlassBar(groups.map(([id,,v])=>[id,v]))}
+    <div class="mgBreakdown">${groups.map(([color,label,value])=>`<div><span><i class="${color}"></i>${label}</span><b class="num">${marsMoney(value)}</b></div>`).join('')}</div>
+    ${G.expenses.map(t=>`<div class="mgMiniRow"><span>${esc(t.vendor||t.employee||CAT[t.cat]?.ka||'ხარჯი')} <small>${esc(String(t.date||'').slice(5))}</small></span><b class="num">${marsMoney(t.gel)}</b></div>`).join('')}
+    ${more('ხარჯები','data-go="expenses"')}
+   </article>`;
  const overview=`<section class="marsDash mgDash"><div class="mgCols"><aside class="mgLeft">
   <div class="mgKpis">
    <article class="marsCard mgDay">
@@ -3534,7 +3576,7 @@ function vOverview(){
     <div class="mgStageLine">${loaded('ships')?['collecting','transit','customs'].map((k,i)=>`<span><i class="${['violet','blue','teal'][i]}"></i>${G.names[k]} <b>${G.stages[i]}</b></span>`).join(''):'იტვირთება…'}</div>
     ${more('იმპორტი','data-mars="imports"')}
    </article>
-  </div></aside><div class="mgRight">
+  </div>${expCard('side')}</aside><div class="mgRight">
   <article class="marsCard mgOrders" id="marsCurrent">
    <div class="mgSectionHead">${section(IC.orders,'მიმდინარე შეკვეთები','gold')}
     </div>
@@ -3556,14 +3598,7 @@ function vOverview(){
       <div class="mgShiftTrack"><div><small>გახსნა · ${dtShort(s.openedAt)}</small><b class="num">${marsMoney(s.openCash)}</b></div><span aria-hidden="true">→</span><div><small>${s.closedAt?'დახურვა · '+dtShort(s.closedAt):'ჯერ არ დახურულა'}</small><b class="num">${s.closedAt?marsMoney(s.closeCash):'—'}</b></div></div></div>`).join(''):'<div class="marsEmpty">ამ დღეს ცვლა არ არის</div>'}
     ${more('სალარო','data-mars="shifts"')}
    </article>
-   <article class="marsCard mgExpense">
-    <div class="mgSectionHead">${section(marsGlassCash,'თვის ხარჯები','gold')}<span class="mgContext">${kaM(m)}</span></div>
-    <div class="mgSum num">${marsMoney(groups.reduce((a,g)=>a+(+g[2]||0),0))}</div>
-    ${marsGlassBar(groups.map(([id,,v])=>[id,v]))}
-    <div class="mgBreakdown">${groups.map(([color,label,value])=>`<div><span><i class="${color}"></i>${label}</span><b class="num">${marsMoney(value)}</b></div>`).join('')}</div>
-    ${G.expenses.map(t=>`<div class="mgMiniRow"><span>${esc(t.vendor||t.employee||CAT[t.cat]?.ka||'ხარჯი')} <small>${esc(String(t.date||'').slice(5))}</small></span><b class="num">${marsMoney(t.gel)}</b></div>`).join('')}
-    ${more('ხარჯები','data-go="expenses"')}
-   </article>
+${expCard('main')}
    <article class="marsCard mgTrend">
     <div class="mgSectionHead">${section(IC.overview,'გაყიდვების დინამიკა','blue')}<div class="marsModes">${[['day','7 დღე'],['month','თვე'],['year','წელი']].map(([key,label])=>`<button type="button" data-mars-mode="${key}" aria-pressed="${marsMode===key}">${label}</button>`).join('')}</div></div>
     ${X.trend.length?marsChart(X.trend):''}
@@ -7531,7 +7566,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-17-home-v22';
+const BUILD='2026-12-17-home-v24';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
