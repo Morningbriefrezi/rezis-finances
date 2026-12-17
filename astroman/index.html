@@ -2591,6 +2591,25 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 #main .mgDash .mgTextBtn{min-height:0!important;height:auto!important;padding:4px 0!important}
 #main .marsDash.mgDash{max-width:none!important;margin:0!important}
 @media (min-width:1500px){#main .mgDash .mgCols{grid-template-columns:380px minmax(0,1fr)}}
+
+/* Store page */
+.stDay{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stDay>span{display:flex;align-items:baseline;gap:6px;padding:0 4px;font-size:14px}
+.stDay>span small{color:var(--muted);font-size:12px}
+.stDay .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);align-self:center}
+.stTop span{display:flex;align-items:center;gap:6px}
+.stTop span img,.stTop span .thumb{width:22px!important;height:22px!important;border-radius:5px;flex:none;object-fit:cover}
+.stShifts{display:flex;flex-direction:column}
+.stShifts>div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.stShifts>div:last-child{border-bottom:0}
+.stShifts span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+.stShifts span small{flex-basis:100%;color:var(--muted);font-size:12px}
+.stShifts>div>b{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.stShifts>div>b small{font-size:11.5px;font-weight:500}
+.stLists{align-items:start}.stLists .stack{display:flex;flex-direction:column;gap:12px}.stLists .stack>.panel{margin:0!important}
+.stBoard .plGrid .plt.hero{grid-column:span 2}
+.stHrs{height:120px}
+@media (max-width:520px){.stDay>span small{display:none}}
 </style>
 
 <div class="app">
@@ -6004,38 +6023,59 @@ function catLive(x){let q=storeQ(x);const c=String(x.countedAt||'');S.pos.forEac
 function vStore(){
   const T=S.store.tab;
   const tabs=[['live','ცოცხლად'],['history','ისტორია'],['setup','პარამეტრები']];
-  const head=`<div class="pagehead"><div><div class="eyebrow">Store · სალარო</div><h1>Store sales</h1><p>What the consultants ring up on the register, as it happens. Kept apart from the books, like the Optimo pages.</p></div><div class="actions"><a class="btn" href="${esc(storeLink()||storeDir())}" target="_blank" rel="noopener" title="Opens the register already connected on this device">სალაროს გახსნა ↗</a></div></div>
+  const head=`<div class="pagehead"><div><div class="eyebrow">სალარო</div><h1>მაღაზია</h1></div><div class="actions"><a class="btn" href="${esc(storeLink()||storeDir())}" target="_blank" rel="noopener" title="Opens the register already connected on this device">სალაროს გახსნა ↗</a></div></div>
   <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${T===k}" data-act="st_tab" data-v="${k}">${t}</button>`).join('')}</div>`;
   const body=T==='history'?storeHistory():T==='setup'?storeSetup():storeLive();
   return loadingOr(head+body);
 }
+const KA_PAY={cash:'ნაღდი',pos:'ბარათი',card_bog:'BOG ტერმინალი',card_tbc:'TBC ტერმინალი',bog:'BOG გადარიცხვა',tbc:'TBC გადარიცხვა',wolt:'Wolt',glovo:'Glovo',extra:'Extra.ge',cod:'ადგილზე გადახდა',personal:'რეზის ანგარიში',pending:'გადარიცხვას ელოდება',installment:'განვადება',other:'სხვა',transfer:'გადარიცხვა',split:'ნაღდი + ბარათი'};
+const PAY_C={cash:'var(--good)',pos:'var(--s1)',card_bog:'#F97316',card_tbc:'#0EA5E9',wolt:'#0EA5A4',glovo:'var(--s2)',extra:'#7C3AED',bog:'#F97316',tbc:'#0EA5E9'};
 function storeLive(){
   const t=today();const d=S.store.day&&S.store.day<=t?S.store.day:t;const isT=d===t;const R=regDay(d);const all=posOrders(d);
   const by={};R.L.forEach(o=>payParts(o).forEach(([k,v])=>{by[k]=(by[k]||0)+v}));
   const byU={};R.L.forEach(o=>{const k=o.user?o.user.name:'?';const u=byU[k]||(byU[k]={n:0,a:0});u.n++;u.a+=o.total});
   const shifts=[...S.shift.values()].filter(s=>s&&!s.kind&&(s.day===d||(!s.closedAt&&isT))).sort((a,b)=>String(b.openedAt).localeCompare(String(a.openedAt)));
-  const drawer=shifts.filter(s=>!s.closedAt).reduce((a,s)=>a+shiftExpected(s),0);
+  const open=shifts.filter(s=>!s.closedAt);const drawer=open.reduce((a,s)=>a+shiftExpected(s),0);
   const voids=all.filter(o=>o.status==='void');
   const items=new Map();R.L.forEach(o=>o.lines.forEach(l=>{const it=items.get(l.b)||{b:l.b,n:l.n,q:0,a:0,img:l.img};it.q+=l.q;it.a+=Math.max(0,l.q*l.p-(+l.d||0));items.set(l.b,it)}));
   const top=[...items.values()].sort((a,b)=>b.a-a.a).slice(0,8);
   const setup=!(S.cfg.pos&&S.cfg.pos.key);
-  return `${setup?`<div class="banner">The register is not set up yet: paste the register key and add the consultants under <a href="#store" data-act="st_tab" data-v="setup">სალაროს პარამეტრები</a>, then open the device link on the shop computer.</div>`:''}
-  <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:14px"><div><div class="eyebrow"><span class="dot"></span>${isT?'Today':'Day view'} · ${KA_DAYS[new Date(d+'T12:00').getDay()]}</div><h2 style="margin:0;font-family:var(--f-display);font-size:22px">${dLong(d)}</h2></div><span class="spacer"></span>
-   <div class="actions"><span class="ago small muted">Checks the register every 30 s while this page is open</span><button class="btn sm" data-act="st_day" data-d="${addDay(d,-1)}">‹</button>${isT?'':`<button class="btn sm" data-act="st_day" data-d="${t}">Today</button>`}<button class="btn sm" data-act="st_day" data-d="${addDay(d,1)}" ${isT?'disabled':''}>›</button><button class="btn sm" data-act="st_refresh">↻ განახლება</button></div></div>
-  <div class="kpis"><div class="kpi"><div class="lbl">Register sales${isT?' so far':''}</div><div class="val num">${cu(R.a)}<small>₾</small></div><div class="delta">${R.n} sale${R.n===1?'':'s'}${R.n?' · avg '+gel(R.a/R.n):''}</div></div>
-   <div class="kpi"><div class="lbl">ნაღდი</div><div class="val num">${cu(by.cash||0)}<small>₾</small></div><div class="delta">${Object.entries(by).filter(([k])=>k!=='cash').map(([k,v])=>(POSPAY[k]||k)+' '+gel(v)).join(' · ')||'no card payments'}</div></div>
-   <div class="kpi"><div class="lbl">უჯრაში ახლა</div><div class="val num">${cu(drawer)}<small>₾</small></div><div class="delta">${shifts.filter(s=>!s.closedAt).length?'expected cash in open shifts':'no open shift'}</div></div>
-   <div class="kpi"><div class="lbl">გაუქმებული</div><div class="val num">${cu(voids.length)}</div><div class="delta">${voids.length?gel(voids.reduce((a,o)=>a+o.total,0))+' cancelled':'nothing cancelled'}</div></div></div>
-  <div class="grid g3b"><div class="stack">${storeReconPanel(d)}<div class="panel"><div class="row"><h2 style="margin:0">Sales</h2><span class="spacer"></span><span class="muted small">${all.length?'newest first':''}</span></div>
-   ${all.length?`<div class="olist mt">${all.map(o=>storeOrderRow(o)).join('')}</div>`:`<div class="empty"><b>${isT?'დღეს ჯერ გაყიდვა არ არის':'No register sales on this day'}</b>${isT?'<span>Sales show up here within a minute of the consultant pressing Confirm.</span>':''}</div>`}</div></div>
-  <div class="stack"><div class="panel"><h2>კონსულტანტების მიხედვით</h2><p class="sub">ვინ რა გაყიდა დღეს.</p>${Object.keys(byU).length?`<div class="flow">${Object.entries(byU).sort((a,b)=>b[1].a-a[1].a).map(([k,u])=>`<div class="ln"><span class="k"><b>${esc(k)}</b><div class="small muted">${u.n} sale${u.n===1?'':'s'}</div></span><span class="v num">${gel(u.a)}</span></div>`).join('')}</div>`:'<div class="muted">—</div>'}</div>
-   <div class="panel mt"><h2>ცვლები</h2><p class="sub">Opened with the cash in the drawer; closed with the counted cash.</p>${shifts.length?`<div class="flow">${shifts.map(s=>{const E=shiftExpected(s);const diff=s.closedAt?r2(s.closeCash-E):null;return `<div class="ln"><span class="k"><b>${esc(s.user?s.user.name:'?')}</b> ${s.closedAt?'<span class="chip">closed</span>':'<span class="chip good">ღია</span>'}<div class="small muted">${dtShort(s.openedAt)} → ${s.closedAt?dtShort(s.closedAt):'…'} · opened with ${gel(s.openCash)}${(s.moves||[]).length?' · '+s.moves.length+' cash move'+(s.moves.length>1?'s':''):''}</div></span><span class="v num">${s.closedAt?`${gel(s.closeCash)}<div class="small ${Math.abs(diff)<0.01?'muted':diff<0?'neg':''}">${Math.abs(diff)<0.01?'matches':(diff>0?'+':'−')+gel(Math.abs(diff))+' vs expected'}</div>`:`${gel(E)}<div class="small muted">მოსალოდნელი</div>`}</span></div>`}).join('')}</div>`:'<div class="muted">No shift on this day.</div>'}</div>
-   ${top.length?`<div class="panel mt"><h2>Sold today</h2><div class="flow">${top.map(it=>`<div class="ln"><span class="k row" style="gap:8px">${thumb(it,30)}<span><b>${esc(it.n)}</b><div class="small muted">×${fmt(it.q)}</div></span></span><span class="v num">${gel(it.a)}</span></div>`).join('')}</div></div>`:''}</div></div>`;
+  const T=(lbl,v,c,sub,cls='')=>`<div class="plt ${cls}" style="--c:${c}"><span><i></i>${lbl}</span><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  const pays=Object.entries(by).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]);const pc=k=>PAY_C[k]||'#8E97A9';const pl=k=>KA_PAY[k]||POSPAY[k]||k;
+  const yd=regDay(addDay(d,-1));
+  const tiles=`<div class="plGrid">
+   ${T('გაყიდვები',gel(R.a),'var(--good)',R.n?R.n+' გაყიდვა · საშ. '+gel(R.a/R.n)+(yd.a?' · გუშინ '+gel(yd.a):''):'ჯერ არაფერია','hero')}
+   ${T('ნაღდი',gel(by.cash||0),pc('cash'),R.a?Math.round((by.cash||0)/R.a*100)+'% გაყიდვების':'',by.cash?'':'zero')}
+   ${pays.filter(([k])=>k!=='cash').map(([k,v])=>T(esc(pl(k)),gel(v),pc(k),Math.round(v/(R.a||1)*100)+'% გაყიდვების')).join('')}
+   ${T('უჯრაში ახლა',gel(drawer),'#8E97A9',open.length?open.length+' ღია ცვლა · მოსალოდნელი ნაღდი':'ღია ცვლა არ არის',drawer?'':'zero')}
+   ${T('გაუქმებული',fmt(voids.length),'var(--bad)',voids.length?gel(voids.reduce((a,o)=>a+o.total,0)):'არაფერი',voids.length?'':'zero')}
+  </div>`;
+  // payment split donut
+  const Rr=52,L=2*Math.PI*Rr;let off=0;const tot=pays.reduce((a,x)=>a+x[1],0)||1;
+  const arcs=pays.map(([k,v])=>{const len=v/tot*L;const g=`<circle r="${Rr}" cx="70" cy="70" fill="none" stroke="${pc(k)}" stroke-width="22" stroke-dasharray="${Math.max(0,len-1.5)} ${L}" stroke-dashoffset="${-off}"><title>${esc(pl(k))} ${gel(v)}</title></circle>`;off+=len;return g}).join('');
+  const donut=pays.length?`<div class="panel plCard"><h2>გადახდის მეთოდები</h2><div class="plDonut"><svg viewBox="0 0 140 140" role="img" aria-label="Payment split"><circle r="${Rr}" cx="70" cy="70" fill="none" stroke="var(--surface-2)" stroke-width="22"/><g transform="rotate(-90 70 70)">${arcs}</g><text x="70" y="66" text-anchor="middle" class="dk">${R.n}</text><text x="70" y="84" text-anchor="middle" class="dl">გაყიდვა</text></svg>
+    <div class="plLeg">${pays.map(([k,v])=>`<div style="--c:${pc(k)}"><i></i><span>${esc(pl(k))}</span><b class="num">${gel(v)}</b><small>${Math.round(v/tot*100)}%</small></div>`).join('')}</div></div></div>`:'';
+  // sales by hour
+  const hrs=Array(24).fill(0);R.L.forEach(o=>{const h=new Date(o.at).getHours();if(h>=0)hrs[h]+=+o.total||0});
+  const used=hrs.map((v,h)=>[h,v]).filter(([,v])=>v>0);let h0=used.length?used[0][0]:10,h1=used.length?used[used.length-1][0]:20;while(h1-h0<7){if(h0>0)h0--;if(h1-h0<7&&h1<23)h1++}const hm=Math.max(1,...hrs);
+  const hours=R.n?`<div class="panel plCard"><h2>გაყიდვები საათების მიხედვით</h2><div class="impMon stHrs" style="grid-template-columns:repeat(${h1-h0+1},1fr)">${hrs.slice(h0,h1+1).map((v,i)=>`<div title="${h0+i}:00 · ${gel(v)}"><em class="num">${v?fmt(v):''}</em><i style="height:${v/hm*100}%"></i><span>${h0+i}</span></div>`).join('')}</div></div>`:'';
+  // consultants
+  const us=Object.entries(byU).sort((x,y)=>y[1].a-x[1].a);const um=Math.max(1,...us.map(x=>x[1].a));
+  const cons=us.length?`<div class="panel plCard"><h2>კონსულტანტები</h2><div class="plBars">${us.map(([k,u])=>`<div><span>${esc(k)} <em>${u.n} გაყ.</em></span><div class="wt"><i style="width:${u.a/um*100}%"></i></div><b class="num">${gel(u.a)}</b></div>`).join('')}</div></div>`:'';
+  // top products
+  const tm=Math.max(1,...top.map(x=>x.a));
+  const prods=top.length?`<div class="panel plCard"><h2>${isT?'დღეს გაყიდული':'გაყიდული'}</h2><div class="plBars stTop">${top.map(it=>`<div><span>${thumb(it,22)}${esc(it.n)} <em>×${fmt(it.q)}</em></span><div class="wt"><i style="width:${it.a/tm*100}%;background:var(--good)"></i></div><b class="num">${gel(it.a)}</b></div>`).join('')}</div></div>`:'';
+  const shiftP=`<div class="panel plCard"><h2>ცვლები</h2>${shifts.length?`<div class="stShifts">${shifts.map(s=>{const E=shiftExpected(s);const diff=s.closedAt?r2(s.closeCash-E):null;return `<div><span><b>${esc(s.user?s.user.name:'?')}</b> ${s.closedAt?'<span class="chip">დახურული</span>':'<span class="chip good">ღია</span>'}<small>${dtShort(s.openedAt)} → ${s.closedAt?dtShort(s.closedAt):'…'} · გახსნა ${gel(s.openCash)}${(s.moves||[]).length?' · '+s.moves.length+' მოძრაობა':''}</small></span><b class="num">${s.closedAt?gel(s.closeCash):gel(E)}<small class="${s.closedAt&&Math.abs(diff)>=0.01?(diff<0?'neg':''):'muted'}">${s.closedAt?(Math.abs(diff)<0.01?'ემთხვევა':(diff>0?'+':'−')+gel(Math.abs(diff))):'მოსალოდნელი'}</small></b></div>`}).join('')}</div>`:'<div class="muted small">ამ დღეს ცვლა არ ყოფილა.</div>'}</div>`;
+  const sales=`<div class="panel plCard"><h2>გაყიდვები <small class="muted" style="font-weight:500;font-size:12px">${all.length?all.length+' ჩეკი':''}</small></h2>${all.length?`<div class="olist">${all.map(o=>storeOrderRow(o)).join('')}</div>`:`<div class="empty"><b>${isT?'დღეს ჯერ გაყიდვა არ არის':'ამ დღეს სალაროში გაყიდვა არ არის'}</b></div>`}</div>`;
+  const dayBar=`<div class="stDay"><button class="btn sm" data-act="st_day" data-d="${addDay(d,-1)}" aria-label="წინა დღე">‹</button><span><i class="dot"></i><b>${isT?'დღეს':(+d.slice(8))+' '+kaM(d.slice(0,7))}</b> <small>${KA_DAYS[new Date(d+'T12:00').getDay()]}${isT?' · '+(+d.slice(8))+' '+kaM(d.slice(0,7)):''}</small></span><button class="btn sm" data-act="st_day" data-d="${addDay(d,1)}" ${isT?'disabled':''} aria-label="შემდეგი დღე">›</button>${isT?'':`<button class="btn sm" data-act="st_day" data-d="${t}">დღეს</button>`}<span class="spacer"></span><button class="btn sm" data-act="st_refresh" title="სალარო მოწმდება ყოველ 30 წამში">↻ განახლება</button></div>`;
+  return `${setup?`<div class="banner">სალარო ჯერ არ არის მომართული: <a href="#store" data-act="st_tab" data-v="setup">სალაროს პარამეტრები</a>.</div>`:''}
+  <div class="plBoard novbox stBoard">${dayBar}${tiles}<div class="plCharts">${donut}${hours}</div>
+  <div class="plCharts stLists">${prods||sales}<div class="stack">${cons}${shiftP}${storeReconPanel(d)}</div></div>${prods?sales:''}</div>`;
 }
 function dtShort(iso){if(!iso)return '—';const d=new Date(iso);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function tOf(iso){const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function shiftExpected(s){let cash=0;S.pos.forEach(o=>{if(o.shift===s.id&&o.status!=='void')payParts(o).forEach(([k,v])=>{if(k==='cash')cash+=v})});const mv=(s.moves||[]).reduce((a,m)=>a+(m.kind==='in'?1:-1)*(+m.gel||0),0);return r2((+s.openCash||0)+cash+mv)}
-function storeOrderRow(o){return `<div class="orow click ${o.status==='void'?'void':''}" data-act="st_order" data-id="${esc(o.id)}" style="cursor:pointer"><span class="ob"><span class="op">${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${tOf(o.at)} · №${o.no||''} · ${esc(o.user?o.user.name:'?')}${o.status==='void'?' · <b style="color:var(--bad)">voided</b>':''}${o.note?' · '+esc(o.note):''}</small></span><span class="chip">${esc(payLabel(o))}</span><b class="num">${gel(o.total,o.total%1?2:0)}</b></div>`}
+function storeOrderRow(o){return `<div class="orow click ${o.status==='void'?'void':''}" data-act="st_order" data-id="${esc(o.id)}" style="cursor:pointer"><span class="ob"><span class="op">${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</span><small>${tOf(o.at)} · №${o.no||''} · ${esc(o.user?o.user.name:'?')}${o.status==='void'?' · <b style="color:var(--bad)">გაუქმებული</b>':''}${o.note?' · '+esc(o.note):''}</small></span><span class="chip">${esc(KA_PAY[o.pay]||payLabel(o))}</span><b class="num">${gel(o.total,o.total%1?2:0)}</b></div>`}
 function storeOrderModal(id){
   const o=S.pos.get(id);if(!o)return;
   modal(`<h3>Receipt №${o.no||''} · ${gel(o.total,2)}</h3><p class="sub">${dtShort(o.at)} · ${esc(o.user?o.user.name:'?')} · ${esc(payLabel(o))}${o.pay==='cash'?' · given '+gel(o.cash,2)+', change '+gel(o.change,2):''}${o.note?' · '+esc(o.note):''}</p>
@@ -7568,7 +7608,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-17-home-v25';
+const BUILD='2026-12-17-store-v26';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
