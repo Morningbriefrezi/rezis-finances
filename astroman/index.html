@@ -2489,6 +2489,29 @@ html,body,.content,#main{background:var(--bg)!important}
  .plDonut{gap:12px}.plDonut svg{width:118px;height:118px}.plLeg>div{grid-template-columns:10px 1fr auto;font-size:12.5px}.plLeg small{display:none}
  .plWf .wr,.plBars>div{grid-template-columns:1fr auto;grid-template-areas:'l v' 't t';gap:3px 8px;font-size:12.5px}.plWf .wr>span,.plBars>div>span{grid-area:l}.plWf b,.plBars b{grid-area:v;min-width:0}.plWf .wt,.plBars .wt{grid-area:t}.plWf .wt{height:12px}.plWf,.plBars{gap:10px}
  .plGrid.cash .plt.hero{grid-column:span 1}.plt.hero>b{font-size:24px}}
+
+/* Imports board: reuses the P&L tiles */
+.impBoard{margin-bottom:12px}
+button.plt{font:inherit;text-align:left;cursor:pointer;color:inherit}
+button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.plt>b small{font-size:.6em;font-weight:600;color:var(--muted)}
+.impTrk{display:flex;flex-direction:column;gap:12px}
+.impTrk>div{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:baseline;cursor:pointer}
+.impTrk>div>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.impTrk em,.plBars em{font-style:normal;color:var(--muted);font-size:12px;font-weight:400}
+.impTrk .wt{grid-column:1/-1;display:flex;height:12px;background:var(--surface-2);border-radius:5px;overflow:hidden;gap:1px}
+.impTrk .wt i{display:block;height:100%}
+.impKey{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.impKey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.impMon{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:170px;align-items:end}
+.impMon>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;min-width:0}
+.impMon i{display:block;width:100%;max-width:30px;min-height:2px;background:#0EA5A4;border-radius:4px 4px 2px 2px}
+.impMon em{font-style:normal;font-size:10.5px;color:var(--ink-2)}
+.impMon span{font-size:10.5px;color:var(--muted)}
+#main .impBoard .plDonut svg circle{animation:none!important;transform:none!important}
+.impBoard .plBars>div{grid-template-columns:minmax(0,15em) 1fr auto}
+.tabs button[aria-selected=true] .muted,.seg button[aria-pressed=true] .muted{color:inherit;opacity:.8}
+@media (max-width:520px){.impMon{gap:3px;height:140px}.impMon em{font-size:9px}}
 </style>
 
 <div class="app">
@@ -4488,12 +4511,12 @@ const SHIP_LINE=/^\s*(ship+ing|delivery|freight|internal)/i;
 const MARKUP=3;
 const shipList=()=>[...S.ships.values()].filter(d=>!isOrder(d));
 const orderList=()=>[...S.ships.values()].filter(isOrder);
-const SHIP_ST=[['collecting','At the agent'],['transit','გზაში'],['customs','In customs'],['arrived','ჩამოსული']];
+const SHIP_ST=[['collecting','აგენტთან'],['transit','გზაში'],['customs','საბაჟოზე'],['arrived','ჩამოსული']];
 const shipSt=s=>SHIP_ST.some(x=>x[0]===s.status)?s.status:'collecting';
 const stLabel=st=>(SHIP_ST.find(x=>x[0]===st)||SHIP_ST[0])[1];
 const stIdx=st=>SHIP_ST.findIndex(x=>x[0]===st);
 const stChip=st=>`<span class="chip ${st==='arrived'?'good':st==='collecting'?'':'warn'}">${stLabel(st)}</span>`;
-const MODES=[['land','Land'],['air','Air'],['sea','Sea']];
+const MODES=[['land','სახმელეთო'],['air','საჰაერო'],['sea','საზღვაო']];
 const modeLabel=m=>(MODES.find(x=>x[0]===m)||['',''])[1];
 const CURS=['USD','EUR','CNY','GEL'];
 const CSYM={USD:'$',EUR:'€',CNY:'¥',GEL:''};
@@ -4586,8 +4609,28 @@ const shortSup=v=>{const t=String(v||'Supplier?');const p=(t.match(/\(([^)]{1,20
 const TRUCK='M14 17V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1M14 17h-4M18 17h3v-4l-3-4h-4M6 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4M16 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4';
 function impView(k){const I=impState();if(!I.view){let v={};try{v=JSON.parse(lsGet('af.impView')||'{}')}catch(e){}I.view={ships:v.ships||'cards',orders:v.orders||'cards'}}return I.view[k]}
 const viewSeg=k=>`<div class="seg vseg" role="group" aria-label="View">${[['list','სია','M4 6h16M4 12h16M4 18h16'],['cards','ბარათები','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z']].map(([v,t,ic])=>`<button data-act="impView" data-k="${k}" data-v="${v}" aria-pressed="${impView(k)===v}" title="${t}">${svg(ic,15)}<span>${t}</span></button>`).join('')}</div>`;
-function shipWhen(s,C){const st=C.st;return st==='arrived'?'Arrived '+shortD(s.arrivedAt)+(C.days!=null&&s.shippedAt?' · '+C.days+' days on the way':''):st==='collecting'?'Loading at the agent since '+shortD(s.date):(st==='customs'?'In customs · shipped ':'Shipped ')+shortD(s.shippedAt||s.date)+(C.days!=null?' · day '+C.days:'')}
+function shipWhen(s,C){const st=C.st;return st==='arrived'?'ჩამოვიდა '+shortD(s.arrivedAt)+(C.days!=null&&s.shippedAt?' · '+C.days+' დღე გზაში':''):st==='collecting'?'იტვირთება აგენტთან '+shortD(s.date)+'-დან':(st==='customs'?'საბაჟოზე · გამოიგზავნა ':'გამოიგზავნა ')+shortD(s.shippedAt||s.date)+(C.days!=null?' · '+C.days+' დღე':'')}
 
+function impCharts(ships,trucks,y){
+  const yr=ships.filter(s=>!s.personal&&shipYear(s)===y).map(s=>({s,C:shipCalc(s)}));
+  const K=[['საქონელი','var(--s1)',C=>C.goods+C.fee],['ტრანსპორტი','#0EA5A4',C=>C.freight],['ადგილობრივი','#8E97A9',C=>C.local+C.other],['საბაჟო','var(--s2)',C=>C.duty],['დღგ','#7C3AED',C=>C.vIn?C.vat:0]];
+  const parts=K.map(([k,c,f])=>[k,c,yr.reduce((a,x)=>a+f(x.C),0)]).filter(x=>x[2]>0);const tot=parts.reduce((a,x)=>a+x[2],0)||1;
+  const goods=yr.reduce((a,x)=>a+x.C.goods,0),extra=yr.reduce((a,x)=>a+x.C.landed-x.C.goods,0);
+  const R=52,L=2*Math.PI*R;let off=0;
+  const arcs=parts.map(([k,c,v])=>{const len=v/tot*L;const g=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${Math.max(0,len-1.5)} ${L}" stroke-dashoffset="${-off}"><title>${k} ${gel(v)}</title></circle>`;off+=len;return g}).join('');
+  const donut=yr.length?`<div class="panel plCard"><h2>რაში მიდის იმპორტის ფული · ${y}</h2><div class="plDonut"><svg viewBox="0 0 140 140" role="img" aria-label="Import cost split"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--surface-2)" stroke-width="22"/><g transform="rotate(-90 70 70)">${arcs}</g><text x="70" y="66" text-anchor="middle" class="dk">${goods?'+'+Math.round(extra/goods*100)+'%':'—'}</text><text x="70" y="84" text-anchor="middle" class="dl">დანამატი</text></svg>
+    <div class="plLeg">${parts.map(([k,c,v])=>`<div style="--c:${c}"><i></i><span>${k}</span><b class="num">${gel(v)}</b><small>${Math.round(v/tot*100)}%</small></div>`).join('')}</div></div></div>`:'';
+  const tk=trucks.map(s=>({s,C:shipCalc(s)}));const tm=Math.max(1,...tk.map(x=>x.C.landed));
+  const way=tk.length?`<div class="panel plCard"><h2>სატვირთოები გზაში</h2><div class="impTrk">${tk.map(({s,C})=>`<div class="click" data-shipview="${s.id}" role="button" tabindex="0"><span><b>${esc(s.forwarder||'გადამზიდი არ წერია')}</b> <em>${esc(stLabel(C.st))} · ${fmt(C.units)} ც${C.days!=null?' · '+C.days+' დღე':''}</em></span><b class="num">${gel(C.landed)}</b><div class="wt"><i style="width:${C.goods/tm*100}%;background:var(--s1)"></i><i style="width:${Math.max(0,C.landed-C.goods)/tm*100}%;background:#0EA5A4"></i></div></div>`).join('')}</div><div class="impKey"><span><i style="background:var(--s1)"></i>საქონელი</span><span><i style="background:#0EA5A4"></i>ტრანსპორტი, საბაჟო და სხვა</span></div></div>`:'';
+  const mon=Array.from({length:12},(_,i)=>y+'-'+String(i+1).padStart(2,'0'));
+  const by=mon.map(m=>yr.filter(x=>x.C.st==='arrived'&&String(x.s.arrivedAt||x.s.date||'').startsWith(m)).reduce((a,x)=>a+x.C.landed,0));const bm=Math.max(1,...by);
+  const months=by.some(v=>v)?`<div class="panel plCard"><h2>ჩამოსული თვეების მიხედვით · ${y}</h2><div class="impMon">${by.map((v,i)=>`<div title="${esc(mLabel(mon[i]))} ${gel(v)}"><em class="num">${v?fmt(v/1000,1)+'k':''}</em><i style="height:${v/bm*100}%"></i><span>${esc(mShort(mon[i]))}</span></div>`).join('')}</div></div>`:'';
+  const fw=new Map();yr.forEach(({s,C})=>{const k=s.forwarder||'—';const r=fw.get(k)||{n:0,g:0,l:0};r.n++;r.g+=C.goods;r.l+=C.landed;fw.set(k,r)});
+  const fl=[...fw].sort((a,b)=>b[1].l-a[1].l);const fm=Math.max(1,...fl.map(x=>x[1].l));
+  const fws=fl.length?`<div class="panel plCard"><h2>გადამზიდები · ${y}</h2><div class="plBars">${fl.map(([k,r])=>`<div><span>${esc(k)} <em>${r.n} სატვ.${r.g?' · +'+Math.round((r.l-r.g)/r.g*100)+'%':''}</em></span><div class="wt"><i style="width:${r.l/fm*100}%;background:#0EA5A4"></i></div><b class="num">${gel(r.l)}</b></div>`).join('')}</div></div>`:'';
+  const all=[way,donut,months,fws].filter(Boolean);
+  return all.length?`<div class="plCharts">${all.join('')}</div>`:'';
+}
 function vImports(){
   const I=impState();
   if(I.ship){const s=S.ships.get(I.ship);if(s&&!isOrder(s))return loadingOr(vShipView(s));I.ship=null}
@@ -4597,20 +4640,25 @@ function vImports(){
   const waiting=biz.filter(o=>!shipOf(o));
   const trucks=ships.filter(s=>!s.personal&&shipSt(s)!=='arrived');const loading=trucks.filter(s=>shipSt(s)==='collecting').length;
   const done=ships.filter(s=>!s.personal&&shipSt(s)==='arrived'&&shipYear(s)===yNow);
-  const sO=a=>DG(a.reduce((x,o)=>x+orderUsd(o),0),a.reduce((x,o)=>x+orderCalc(o).gelTotal,0));
-  const sS=a=>DG(a.reduce((x,s)=>{const C=shipCalc(s);return x+C.landed/C.usdRate},0),a.reduce((x,s)=>x+shipCalc(s).landed,0));
   const rem=o=>{const c=orderCalc(o);return Math.max(0,c.total-c.paid)};
-  const payV=DG(toPay.reduce((x,o)=>{const c=orderCalc(o);return x+(c.cur==='USD'?rem(o):rem(o)*c.rate/fx())},0),toPay.reduce((x,o)=>x+rem(o)*orderCalc(o).rate,0));
-  const stg=(k,lbl,col,n,v,sub)=>`<button class="stage" data-act="impStage" data-v="${k}"><div class="lbl"><i class="sdot" style="background:${col}"></i>${lbl}</div><div class="n">${cu(n)}</div><div class="v">${v}</div><div class="hint">${sub}</div></button>`;
-  const pipe=`<div class="pipe">
-   ${stg('pay','გადასახდელი შეკვეთები','var(--bad)',toPay.length,payV,'ბოლომდე გადაუხდელი')}
-   ${stg('wait','სატვირთოს ელოდება','var(--s1)',waiting.length,sO(waiting),'orders not in a shipment')}
-   ${stg('way','გზაში','var(--accent)',trucks.length,sS(trucks),trucks.length?loading+' loading · '+(trucks.length-loading)+' გზაში':'გზაში არაფერია')}
-   ${stg('done','ჩამოსული '+yNow,'var(--good)',done.length,sS(done),'მაღაზიაშია')}</div>`;
+  const sumO=a=>[a.reduce((x,o)=>x+orderUsd(o),0),a.reduce((x,o)=>x+orderCalc(o).gelTotal,0)];
+  const sumS=a=>a.reduce((x,s)=>{const C=shipCalc(s);x[0]+=C.landed/C.usdRate;x[1]+=C.landed;return x},[0,0]);
+  const payG=toPay.reduce((x,o)=>x+rem(o)*orderCalc(o).rate,0),payU=toPay.reduce((x,o)=>{const c=orderCalc(o);return x+(c.cur==='USD'?rem(o):rem(o)*c.rate/fx())},0);
+  const ST=(k,lbl,c,n,[u,g],sub)=>`<button class="plt click" data-act="impStage" data-v="${k}" style="--c:${c}"><span><i></i>${lbl}</span><b class="num">${cu(n)} <small>· ${gel(g)}</small></b><small>$${fmt(u)} · ${sub}</small></button>`;
   const inc=incoming().map(r=>{const L=lineSell({sku:r.sku,unit:r.qty?r.land/r.qty:0});return {...L,q:+r.qty||0,land:+r.land||0}});const IT=sellTotals(inc);
-  const coming=inc.length?`<div class="panel row" style="gap:10px;flex-wrap:wrap;margin-bottom:16px"><div><div class="eyebrow">გზაში · ჯერ არ არის მარაგში</div><div style="font-size:24px;font-weight:600;margin-top:2px" class="num"><span style="color:var(--accent)">${gel(IT.v)}</span> <small class="muted" style="font-size:13px;font-weight:400">გასაყიდი ღირებულება</small></div><div class="small muted">${fmt(IT.q)} pcs · ${gel(IT.land)} landed cost · ${gel(IT.v-IT.land)} profit · 300% of cost would be ${gel(IT.v3)}${IT.np?' · '+IT.np+(IT.np===1?' line':' lines')+' without a price':''}</div></div><span class="spacer"></span><span class="small muted hint" style="max-width:340px">Costs follow the freight, customs and transport you enter. Selling prices are the store prices you set; tap a product in a shipment to change one.</span></div>`:'';
+  const T=(lbl,v,c,sub,cls='')=>`<div class="plt ${cls}" style="--c:${c}"><span><i></i>${lbl}</span><b class="num">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  const pipe=`<div class="plBoard novbox impBoard"><div class="plGrid">
+   ${ST('pay','გადასახდელი','var(--bad)',toPay.length,[payU,payG],'ბოლომდე გადაუხდელი')}
+   ${ST('wait','სატვირთოს ელოდება','var(--s1)',waiting.length,sumO(waiting),'შეკვეთა სატვირთოს გარეშე')}
+   ${ST('way','გზაში','#0EA5A4',trucks.length,sumS(trucks),trucks.length?loading+' იტვირთება · '+(trucks.length-loading)+' გზაში':'გზაში არაფერია')}
+   ${ST('done','ჩამოსული '+yNow,'var(--good)',done.length,sumS(done),'მაღაზიაშია')}
+  </div>${inc.length?`<h2 class="plH">გზაში მყოფი მარაგი <small>ჯერ არ არის მაღაზიაში</small></h2><div class="plGrid">
+   ${T('ცალი',fmt(IT.q),'var(--ink)',inc.length+' პოზიცია'+(IT.np?' · '+IT.np+' ფასის გარეშე':''))}
+   ${T('თვითღირებულება ადგილზე',gel(IT.land),'#8E97A9','ტრანსპორტი, საბაჟო და დღგ ჩათვლით')}
+   ${T('გასაყიდი ღირებულება',gel(IT.v),'#0EA5A4','მოსალოდნელი მოგება '+gel(IT.v-IT.land)+(IT.land?' · +'+Math.round((IT.v-IT.land)/IT.land*100)+'%':''),'hero')}
+  </div>`:''}${impCharts(ships,trucks,yNow)}</div>`;
   const nAct=trucks.length;
-  const tabs=`<div class="tabs" role="tablist">${[['ships','სატვირთოები',nAct?nAct+' coming':''],['orders','Orders',orders.length||''],['products','თვითღირებულებები','']].map(([k,t,n])=>`<button role="tab" aria-selected="${I.tab===k}" data-act="impTab" data-v="${k}">${t}${n?` <span class="muted">${n}</span>`:''}</button>`).join('')}</div>`;
+  const tabs=`<div class="tabs" role="tablist">${[['ships','სატვირთოები',nAct||''],['orders','შეკვეთები',orders.length||''],['products','თვითღირებულებები','']].map(([k,t,n])=>`<button role="tab" aria-selected="${I.tab===k}" data-act="impTab" data-v="${k}">${t}${n?` <span class="muted">${n}</span>`:''}</button>`).join('')}</div>`;
   const fws=[...new Set(ships.map(s=>s.forwarder).filter(Boolean))].sort();
   const fwSel=`<select class="input" id="impFw" aria-label="Forwarder"><option value="">ყველა გადამზიდი</option>${fws.map(f=>`<option ${I.fw===f?'selected':''}>${esc(f)}</option>`).join('')}</select>`;
   const vatNote=`<p class="hint mt">Dollars at the rate each shipment was paid at, lari in brackets. Product cost ${vatInCost()?'includes':'leaves out'} import VAT. <button class="linkbtn" data-act="impVat">${vatInCost()?'VAT is reclaimed? Leave it out':'Count VAT in the cost'}</button> · <button class="linkbtn" data-act="impPack">იმპორტის ფაილი</button></p>`;
@@ -4619,7 +4667,7 @@ function vImports(){
   if(I.tab==='orders')body=impOrders(orders,fwSel);
   else if(I.tab==='products')body=impProducts(ships,fwSel);
   else body=impShips(ships,fwSel);
-  return loadingOr(head+pipe+coming+tabs+body+vatNote);
+  return loadingOr(head+pipe+tabs+body+vatNote);
 }
 function impShips(ships,fwSel){
   const I=impState();const q=(I.q||'').toLowerCase();const st0=I.st||(ships.some(s=>shipSt(s)!=='arrived')?'active':'all');
@@ -4629,7 +4677,7 @@ function impShips(ships,fwSel){
     if(q){const C=shipCalc(s);const hay=[s.forwarder,s.track,s.note,s.origin,s.item,...C.orders.map(o=>o.supplier+' '+(o.ref||'')),...C.lines.map(l=>l.n)].join(' ').toLowerCase();if(!hay.includes(q))return false}return true});
   fl.sort((a,b)=>{const x=shipSt(a)==='arrived',y=shipSt(b)==='arrived';if(x!==y)return x?1:-1;return x?(b.arrivedAt||b.date||'').localeCompare(a.arrivedAt||a.date||''):(stIdx(shipSt(b))-stIdx(shipSt(a)))||(b.date||'').localeCompare(a.date||'')});
   const cnt=k=>ships.filter(s=>k==='all'||(k==='done')===(shipSt(s)==='arrived')).length;
-  const bar=`<div class="toolbar"><input class="input grow" id="impQ" placeholder="Search forwarder, supplier, product, tracking…" value="${esc(I.q||'')}">${fwSel}
+  const bar=`<div class="toolbar"><input class="input grow" id="impQ" placeholder="ძებნა: გადამზიდი, მომწოდებელი, პროდუქტი, თრექინგი…" value="${esc(I.q||'')}">${fwSel}
    ${st0!=='active'&&years.length?`<select class="input" id="impY" aria-label="Year"><option value="">All years</option>${years.map(y=>`<option ${I.y===y?'selected':''}>${y}</option>`).join('')}</select>`:''}
    <div class="seg" role="group" aria-label="Show">${[['active','გზაში'],['done','ჩამოსული'],['all','ყველა']].map(([k,t])=>`<button data-act="impSt" data-v="${k}" aria-pressed="${st0===k}">${t} <span class="muted">${cnt(k)}</span></button>`).join('')}</div>${viewSeg('ships')}</div>`;
   if(!fl.length)return bar+`<div class="panel empty"><b>${ships.length?(st0==='active'?'No trucks on the way':'No shipments match'):'No shipments yet'}</b>${ships.length?(st0==='active'?'Combine waiting orders into a shipment on the Orders tab.':'Try another filter.'):'Add your supplier orders first, then combine them into a shipment with its forwarder.'}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="impTab" data-v="orders">Orders</button><button class="btn" data-act="newShip">${svg(TRUCK,15)} სატვირთო</button></div></div>`;
@@ -4639,13 +4687,13 @@ function impShips(ships,fwSel){
 function stepsBar(st){const i=stIdx(st);return `<div class="trackbar" aria-label="${stLabel(st)}">${SHIP_ST.map((x,j)=>`<i class="${j<i||st==='arrived'?'done':j===i?'on':''}"></i>`).join('')}</div>`}
 function shipCard(s){
   const C=shipCalc(s);const st=C.st;const R=C.usdRate;
-  const meta=[modeLabel(s.mode),s.origin,C.units?fmt(C.units)+' pcs':'',C.kg?fmt(C.kg,C.kg<10?1:0)+' kg':''].filter(Boolean).join(' · ');
+  const meta=[modeLabel(s.mode),s.origin,C.units?fmt(C.units)+' ც':'',C.kg?fmt(C.kg,C.kg<10?1:0)+' kg':''].filter(Boolean).join(' · ');
   const ords=C.orders.map(o=>{const c=orderCalc(o);return `<div class="sco" data-order="${o.id}"><span>${esc(shortSup(o.supplier))}${o.personal?' <i class="muted">· not Astroman</i>':''}</span><b class="num">${money(c.total,c.cur,0)}</b></div>`}).join('')
-    ||(+s.usd>0?`<div class="sco"><span>${esc(s.item||'Goods')}</span><b class="num">$${fmt(s.usd)}</b></div>`:'<div class="small muted">No orders yet</div>');
+    ||(+s.usd>0?`<div class="sco"><span>${esc(s.item||'Goods')}</span><b class="num">$${fmt(s.usd)}</b></div>`:'<div class="small muted">შეკვეთები ჯერ არ არის</div>');
   return `<div class="shipcard click" data-shipview="${s.id}" role="button" tabindex="0">
-   <div class="top"><div style="min-width:0"><h3><span class="tk">${svg(TRUCK,17)}</span>${esc(s.forwarder||'Forwarder not set')}${s.personal?' <span class="chip below">not Astroman</span>':''}</h3><div class="small muted">${esc(meta)||'Empty'}</div></div>${stChip(st)}</div>
+   <div class="top"><div style="min-width:0"><h3><span class="tk">${svg(TRUCK,17)}</span>${esc(s.forwarder||'Forwarder not set')}${s.personal?' <span class="chip below">not Astroman</span>':''}</h3><div class="small muted">${esc(meta)||'ცარიელი'}</div></div>${stChip(st)}</div>
    ${stepsBar(st)}
-   <div class="scorders"><div class="lbl">${C.orders.length?C.orders.length+' order'+(C.orders.length>1?'s':'')+' inside':'Inside'}</div>${ords}</div>
+   <div class="scorders"><div class="lbl">${C.orders.length?C.orders.length+' შეკვეთა':'შიგნით'}</div>${ords}</div>
    <div class="nums3"><div><span>საქონელი</span><b>${D$(C.goods,R)}</b><em>(${fmt(C.goods)} ₾)</em></div><div><span>ადგილზე</span><b>${D$(C.landed,R)}</b><em>(${fmt(C.landed)} ₾)</em></div><div><span>დანამატი</span><b>${C.addPct==null?'—':'+'+Math.round(C.addPct*100)+'%'}</b><em>${C.goods?D$(C.extra,R):''}</em></div></div>
    <div class="row small muted" style="gap:6px">${esc(shipWhen(s,C))}${C.miss.map(m=>`<span class="chip warn">${esc(m)}</span>`).join('')}</div></div>`;
 }
@@ -4668,7 +4716,7 @@ function impOrders(orders,fwSel){
   const fl=orders.filter(o=>{const t=tag(o);if(I.of&&!t[I.of])return false;if(I.fw&&(!t.s||t.s.forwarder!==I.fw))return false;if(q&&!hay(o).includes(q))return false;return true}).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const legF=legs.filter(l=>(!I.of||I.of==='shipped')&&(!I.fw||l.forwarder===I.fw)&&(!q||hay(l).includes(q)));
   const cnt=k=>orders.filter(o=>!k||tag(o)[k]).length;
-  const bar=`<div class="toolbar"><input class="input grow" id="impQ" placeholder="Search supplier, order no., product…" value="${esc(I.q||'')}">${fwSel}
+  const bar=`<div class="toolbar"><input class="input grow" id="impQ" placeholder="ძებნა: მომწოდებელი, შეკვეთის №, პროდუქტი…" value="${esc(I.q||'')}">${fwSel}
    <div class="seg" role="group" aria-label="Show">${[['','ყველა'],['loose','სატვირთოს ელოდება'],['shipped','In a truck'],['pay','To pay']].map(([k,t])=>`<button data-act="impOf" data-v="${k}" aria-pressed="${(I.of||'')===k}">${t} <span class="muted">${cnt(k)}</span></button>`).join('')}</div>${viewSeg('orders')}</div>`;
   if(!fl.length&&!legF.length)return bar+`<div class="panel empty"><b>${orders.length||legs.length?'No orders match':'No orders yet'}</b>${orders.length||legs.length?'Try another filter.':'Upload a supplier invoice and every position on it becomes a line of one order.'}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="newOrder">+ Order</button><button class="btn amber" data-act="invOrder">ინვოისი</button></div></div>`;
   [...I.sel].forEach(id=>{if(!S.ships.get(id))I.sel.delete(id)});
@@ -7414,7 +7462,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-17-pl-tiles-v17';
+const BUILD='2026-12-17-imports-v18';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
