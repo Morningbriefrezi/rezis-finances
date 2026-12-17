@@ -2536,6 +2536,25 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 @media (max-width:520px){.impStrip{gap:6px}.impSt{padding:8px 10px 7px 12px}.impSt>b{font-size:18px}.impSt>span{font-size:11px}.impSt>small{font-size:11px}
  .impWayG{gap:6px}.impWayG>div{padding:8px 9px}.impWayG b{font-size:15px}.impWayG span{font-size:10.5px}.impWayG small{display:none}
  .impMon{height:110px}.impBoard .plDonut svg{width:104px;height:104px}.impBoard .plLeg{gap:6px}}
+
+/* Home: stats on the left, orders and everything else on the right */
+@media (min-width:1100px){
+ #main .mgDash .mgCols{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:16px;align-items:start}
+ #main .mgDash .mgLeft{position:sticky;top:72px}
+ #main .mgDash .mgLeft .mgKpis{display:flex!important;flex-direction:column;gap:12px;margin:0!important}
+ #main .mgDash .mgLeft .marsCard{min-height:0!important}
+ #main .mgDash .mgRight{display:flex;flex-direction:column;gap:16px;min-width:0}
+ #main .mgDash .mgRight .marsCard{margin:0!important}
+ #main .mgDash .mgRight .mgSections{margin:0!important}
+}
+/* order filters at normal size */
+#main .mgDash .mgDayChips{gap:6px;margin:4px 0 10px}
+#main .mgDash .mgDayChips button{height:30px!important;padding:0 6px 0 11px!important;font-size:12.5px!important;font-weight:600}
+#main .mgDash .mgDayChips button b{min-width:18px;height:18px;font-size:11px!important;line-height:18px}
+#main .mgDash .mgOrderStats{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 10px!important}
+#main .mgDash .mgOrderStats .mgStat{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;height:30px;min-height:0!important;padding:0 11px!important;border-radius:999px!important;width:auto;flex:none}
+#main .mgDash .mgOrderStats .mgStat b{font-size:13px!important;line-height:1}
+#main .mgDash .mgOrderStats .mgStat small{font-size:12.5px!important;line-height:1;margin:0!important}
 </style>
 
 <div class="app">
@@ -3494,7 +3513,7 @@ function vOverview(){
  const section=(icon,label,tone)=>`<h2>${marsGlassLabel(icon,label,tone)}</h2>`;
  const state=(entry,label)=>`<span class="mgState ${entry}">${label}</span>`;
  const more=(label,attr)=>`<button type="button" class="mgTextBtn" ${attr}>${label} <span aria-hidden="true">›</span></button>`;
- const overview=`<section class="marsDash mgDash">
+ const overview=`<section class="marsDash mgDash"><div class="mgCols"><aside class="mgLeft">
   <div class="mgKpis">
    <article class="marsCard mgDay">
     <h1>${marsGlassLabel(IC.sales,d===today()?'დღეს':(+d.slice(8))+' '+kaM(m),'violet')}</h1>
@@ -3515,7 +3534,7 @@ function vOverview(){
     <div class="mgStageLine">${loaded('ships')?['collecting','transit','customs'].map((k,i)=>`<span><i class="${['violet','blue','teal'][i]}"></i>${G.names[k]} <b>${G.stages[i]}</b></span>`).join(''):'იტვირთება…'}</div>
     ${more('იმპორტი','data-mars="imports"')}
    </article>
-  </div>
+  </div></aside><div class="mgRight">
   <article class="marsCard mgOrders" id="marsCurrent">
    <div class="mgSectionHead">${section(IC.orders,'მიმდინარე შეკვეთები','gold')}
     </div>
@@ -3552,7 +3571,7 @@ function vOverview(){
     ${more('მოგება და ზარალი','data-go="pl"')}
    </article>
   </div>
- </section>`;
+ </div></div></section>`;
  return loadingOr(overview);
 }
 
@@ -7512,7 +7531,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-17-costs-v21';
+const BUILD='2026-12-17-home-v22';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
