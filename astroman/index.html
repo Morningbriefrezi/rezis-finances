@@ -2568,6 +2568,11 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 #main .mgDash .mgSections>.marsCard{height:auto!important;align-self:start}
 #main .mgDash .mgKpis .marsCard{min-height:0!important}
 #main .mgDash .mgDayCompare{padding-top:8px!important;margin-top:6px!important}
+#main .mgDash .mgProfit{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap;margin:5px 0 4px;padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--mgT) 9%,transparent);color:var(--mgSoft);font-size:12px;line-height:1.4}
+#main .mgDash .mgProfit b{font-size:14px;color:var(--mgT);white-space:nowrap}
+#main .mgDash .mgProfit.loss{background:color-mix(in srgb,var(--mgRed) 10%,transparent)}
+#main .mgDash .mgProfit.loss b{color:var(--mgRed)}
+#main .mgDash .mgProfit.neutral b{color:var(--mgText)}
 #main .mgDash .mgShiftRow{margin-bottom:8px!important}
 #main .mgDash .mgTextBtn{margin-top:6px!important}
 @media (min-width:1100px){
@@ -3590,8 +3595,31 @@ function shipRowHome(s){const st=shipSt(s),C=shipCalc(s),L=(C.lines||[]).filter(
   const what=L.length?L.slice(0,2).map(l=>l.n).join(', ')+(L.length>2?' +'+(L.length-2):''):(s.note||s.item||'');
   const pcs=L.reduce((a,l)=>a+(+l.q||0),0);
   return `<button class="mgShip sh-${st}" data-act="rv_ship" data-id="${esc(s.id)}"><span class="mgShipN"><b>${esc(s.forwarder||s.item||'სატვირთო')}</b><small>${esc(what)}</small><small class="num">${pcs?pcs+' ც · ':''}${days!=null?(st==='collecting'?'შეკვეთა ':'გამოგზავნა ')+(+String(since).slice(8))+' '+kaMs(String(since).slice(0,7))+' · '+days+' დღე':''}${s.track?' · '+esc(s.track):''}</small></span><span class="mgShipR"><span class="shp ${st}"><i></i>${SHIP_KA[st]}</span>${C.landed?`<b class="num">${marsMoney(Math.round(C.landed))}</b>`:''}</span></button>`}
+// Read-only daily gross profit using the same sales rows and item cost basis as P&L.
+function marsDayGross(day,M,virtual){
+ const knownCost=r=>r.k!=null&&r.k!==''&&Number.isFinite(+r.k)&&+r.k>=0;
+ const exactRows=!virtual&&M.src==='sheet'&&M.rows.every(knownCost);
+ if(!day.rows.length)return {value:0};
+ if(exactRows)return {value:day.a-day.rows.reduce((sum,r)=>sum+Number(r.k),0)};
+ if(!virtual)return day.a===0?{value:0}:M.missing||!M.sales?{}:{value:day.a*(1-M.cogs/M.sales),estimated:true};
+ const known=itemCogs(day.rows), uncovered=Math.max(0,day.a-known.rev);
+ if(uncovered<=.01)return {value:day.a-known.cost};
+ if(M.missing)return {};
+ const monthKnown=itemCogs(M.rows), monthUncovered=M.sales-monthKnown.rev;
+ if(monthUncovered<=.01)return {};
+ return {value:day.a-known.cost-uncovered*Math.max(0,M.cogs-monthKnown.cost)/monthUncovered,estimated:true};
+}
+function marsGrossLine({value,estimated,loading}){
+ const n=value==null?null:Math.round(value*100)/100;
+ const hint=loading?'იტვირთება…':n==null?'თვითღირებულება აკლია':estimated?'შეფასება · გაყიდვები − საქონლის თვითღირებულება':'გაყიდვები − საქონლის თვითღირებულება';
+ const display=loading?'—':n==null?'—':(estimated?'≈ ':'')+marsMoney(n);
+ return `<div class="mgProfit ${n==null||n===0?'neutral':n<0?'loss':''}" title="${hint}"><span>მთლიანი მოგება</span><b class="num" aria-label="${display} · ${hint}">${display}</b></div>`;
+}
 function vOverview(){
  const X=marsModel(), {m,pm,M,P,d}=X, G=marsGlassBuild(X);
+ const profitReady=['sales','cfg','pos','catalog','items','itemsYear'].every(k=>S.loaded[k]);
+ const dayGross=profitReady?marsDayGross(X.day,M,!!S.sales.get(m)?.virtual):{loading:true};
+ const monthGross=!profitReady?{loading:true}:M.missing?{}:{value:M.gross,estimated:M.est};
  const target=DAY_TARGET*daysIn(m), progress=Math.round(M.sales/target*100), fill=Math.max(0,Math.min(100,progress));
  const scope=X.orders.filter(o=>!marsOrderDate||X.orderDay(o)===marsOrderDate);
  const toPack=o=>!X.packed(o)&&openDl(o), needsPay=o=>unpaid(o);
@@ -3616,11 +3644,13 @@ function vOverview(){
    <article class="marsCard mgDay">
     <h1>${marsGlassLabel(IC.sales,d===today()?'დღეს':(+d.slice(8))+' '+kaM(m),'violet')}</h1>
     <div class="mgDayMain"><div class="mgSum mgDaySum num">${marsMoney(X.day.a)}</div>${marsGlassSpark(d)}</div>
+    ${marsGrossLine(dayGross)}
     <div class="mgDayCompare"><span>წინა დღე <b class="num">${marsMoney(X.yesterday.a)}</b> ${marsBadge(X.day.a,X.yesterday.a)}</span><span>წინა თვის იგივე დღე <b class="num">${marsMoney(X.last.a)}</b></span></div>
    </article>
    <article class="marsCard mgSales">
     ${section(marsGlassCal,kaM(m),'blue')}
     <div class="mgSum num">${marsMoney(M.sales)}</div>
+    ${marsGrossLine(monthGross)}
     <div class="mgMonthPrev"><small>${X.cmpLab}</small> <b class="num">${marsMoney(X.cmp)}</b> ${marsBadge(M.sales,X.cmp)}</div>
     <div class="mgGoal"><span>გეგმა</span><b>${progress}%</b></div>
     <div class="mgBar" role="meter" aria-label="თვის გეგმა" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fill}" aria-valuetext="${progress}%"><i class="blue" style="width:${fill}%"></i></div>
