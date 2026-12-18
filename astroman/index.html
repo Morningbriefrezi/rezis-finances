@@ -2568,7 +2568,8 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 #main .mgDash .mgSections>.marsCard{height:auto!important;align-self:start}
 #main .mgDash .mgKpis .marsCard{min-height:0!important}
 #main .mgDash .mgDayCompare{padding-top:8px!important;margin-top:6px!important}
-#main .mgDash .mgProfit{--profitTone:var(--mgT);display:flex;align-items:center;justify-content:space-between;gap:2px 10px;flex-wrap:wrap;margin:5px 0 4px;padding:0 2px;color:var(--mgSoft);font-size:12px;line-height:1.4}
+:root[data-theme="light"]{--marsProfitGreen:#066132}
+#main .mgDash .mgProfit{--profitTone:var(--marsProfitGreen,#75e6a1);display:flex;align-items:center;justify-content:space-between;gap:2px 10px;flex-wrap:wrap;margin:5px 0 4px;padding:0 2px;color:var(--mgSoft);font-size:12px;line-height:1.4}
 #main .mgDash .mgProfit>span{display:inline-flex;align-items:center;gap:6px;font-weight:650}
 #main .mgDash .mgProfit>span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--profitTone)}
 #main .mgDash .mgProfit b{padding:2px 8px;border-radius:7px;background:color-mix(in srgb,var(--profitTone) 12%,transparent);border:1px solid color-mix(in srgb,var(--profitTone) 24%,transparent);font-size:14px;color:var(--profitTone);white-space:nowrap}
