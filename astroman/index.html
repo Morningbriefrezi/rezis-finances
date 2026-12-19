@@ -2665,6 +2665,21 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 #main .mgDaySplit span{display:inline-flex;align-items:center;gap:6px}#main .mgDaySplit i{width:8px;height:8px;border-radius:50%;display:inline-block}
 #main .mgDaySplit b{color:var(--ink);font-weight:700}
 #main .mgDayOrders .mgLi{box-shadow:inset 3px 0 0 var(--sc,transparent)}
+
+#main .mcList{display:flex;flex-direction:column;gap:12px}
+#main .mcRow{display:flex;flex-direction:column;gap:10px;margin:0}
+#main .mcHead{display:flex;gap:12px;align-items:center}#main .mcN{display:flex;flex-direction:column;min-width:0}#main .mcN b{font-size:15px}#main .mcN small{color:var(--muted);font-size:12.5px}
+#main .mcOpts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#main .mcOpt{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;color:inherit;font:inherit}
+#main .mcOpt.on{border-color:var(--brand,#3a5cff);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand,#3a5cff) 25%,transparent)}
+#main .mcOn{display:flex;flex-direction:column;min-width:0}#main .mcOn b{font-size:13px;font-weight:600}#main .mcOn small{font-size:11.5px;color:var(--muted)}
+#main .mcOc{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}#main .mcOc small{font-size:11px;color:var(--muted)}#main .mcOc small.bad{color:#d1344b;font-weight:700}#main .mcOc small.warn{color:#b26b00}
+#main .mcSave{display:flex;gap:8px}#main .mcSave .input{max-width:200px}
+
+.cashBad{color:#fff!important;background:#d1344b;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11.5px;margin-left:6px;display:inline-block}
+#cashAlert{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;width:min(720px,calc(100vw - 20px))}
+.cashAlertRow{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#d1344b;color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;box-shadow:0 10px 30px -10px rgba(209,52,75,.7)}
+.cashAlertRow button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;flex:none}
 </style>
 
 <div class="app">
@@ -2766,7 +2781,7 @@ const DEFAULT_RULES=[
  ['ხაზინ','gezi','Treasury'],['treasury','gezi','Treasury'],
 ];
 const IC={owner:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',orders:'M4 7h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8zM8 7V5a4 4 0 0 1 8 0v2',tools:'M3 12V4h8l9 9-8 8zM7.5 7.5h.01',count:'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 14l2 2 4-4',store:'M3 9l1.2-5h15.6L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6',overview:'M3 13h4v8H3zM10 3h4v18h-4zM17 9h4v12h-4z',recap:'M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.4l-5.3 2.9 1.1-5.9L3.4 9.3l6-.8z',sales:'M3 17l6-6 4 4 8-8M15 7h6v6',products:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',expenses:'M4 6h16M4 12h16M4 18h10',bank:'M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5',pl:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',imports:'M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7',settings:'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 12h2M18 12h2M12 4v2M12 18v2',more:'M5 12h.01M12 12h.01M19 12h.01',optimo:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4',worth:'M12 3v9h9M12 3a9 9 0 1 0 9 9M14.5 3.4A9 9 0 0 1 20.6 9.5',loan:'M3 6h18v12H3zM12 9.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M6.5 9v6M17.5 9v6'};
-const PAGES=[{id:'overview',t:'Overview'},{id:'recap',t:'Recap'},{id:'sales',t:'Sales'},{id:'orders',t:'Orders'},{id:'products',t:'Products'},{id:'expenses',t:'Expenses'},{id:'bank',t:'Bank import'},{id:'pl',t:'Profit & loss'},{id:'imports',t:'Imports'},{id:'owner',t:'რეზის მოძრაობა'},{id:'loan',t:'Loan'},{id:'optimo',t:'Optimo'},{id:'store',t:'Store sales'},{id:'count',t:'Stock count'},{id:'tools',t:'Tools'},{id:'worth',t:'Net worth'},{id:'settings',t:'Settings'}];
+const PAGES=[{id:'overview',t:'Overview'},{id:'recap',t:'Recap'},{id:'sales',t:'Sales'},{id:'orders',t:'Orders'},{id:'products',t:'Products'},{id:'expenses',t:'Expenses'},{id:'bank',t:'Bank import'},{id:'pl',t:'Profit & loss'},{id:'imports',t:'Imports'},{id:'owner',t:'რეზის მოძრაობა'},{id:'loan',t:'Loan'},{id:'optimo',t:'Optimo'},{id:'store',t:'Store sales'},{id:'count',t:'Stock count'},{id:'tools',t:'Tools'},{id:'costs',t:'Missing costs'},{id:'worth',t:'Net worth'},{id:'settings',t:'Settings'}];
 const DEFAULT_FIXED=[
  {id:'rent',label:'Rent',cat:'rent',gel:1500,account:'bog',match:'',from:'2026-09'},
  {id:'accountant',label:'Accountant',cat:'accounting',gel:200,account:'bog',match:'',from:'2026-09'},
@@ -3049,9 +3064,9 @@ function backendDB(u,k){
     orders:async sheetId=>{const r=await gasCall(u,k,{action:'orders',sheetId});if(!Array.isArray(r.sheets))throw {message:'Google sent an incomplete answer — try again'};return r},
     importAll:async(docs,onStep)=>{busy=true;try{await writeOps(u,k,docs.map(x=>({op:'set',c:x.c,id:String(x.id),d:x.d})),onStep)}finally{busy=false}await load(true)},
   };
-  // keep fresh: pick up changes when the app comes back to the foreground, and every 2 minutes while open
+  // keep fresh: pick up changes when the app comes back to the foreground, and every 10 seconds while open, so a register sale shows at once
   const refresh=()=>{if(document.hidden)return;flush();if(!busy)load().catch(()=>{})};
-  document.addEventListener('visibilitychange',refresh);setInterval(refresh,120000);
+  document.addEventListener('visibilitychange',refresh);setInterval(refresh,10000);
   addEventListener('online',()=>{fails=0;flush()});
   addEventListener('beforeunload',e=>{if(outbox.length){e.preventDefault();e.returnValue=''}});
   return api;
@@ -3077,7 +3092,7 @@ function vConnect(){
 }
 async function connectBackend(c){
   S.backend=backendDB(c.u,c.k);S.db=S.backend;S.canWrite=true;S.mcp=null;
-  const sub=(path,key)=>S.db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));S[key]=m;S.loaded[key]=true;schedule()});
+  const sub=(path,key)=>S.db.collection(path).onSnapshot(snap=>{const m=new Map();snap.docs.forEach(d=>m.set(d.id,{id:d.id,...d.data()}));if(S.loaded[key]&&(key==='pos'||key==='shift'))liveAlerts(key,S[key],m);S[key]=m;S.loaded[key]=true;schedule()});
   sub('tx','tx');sub('sales','sales');sub('ships','ships');sub('rules','rules');sub('items','items');sub('itemsYear','itemsYear');sub('optimo','optimo');sub('loan','loan');sub('catalog','catalog');sub('counts','counts');sub('pos','pos');sub('shift','shift');sub('site','site');sub('bankin','bankin');sub('nw','nw');
   S.db.doc('cfg/main').onSnapshot(d=>{S.cfg=d.exists?{...d.data()}:{};S.loaded.cfg=true;$('#fxTxt').textContent='1 USD = '+fx().toFixed(2)+' ₾';schedule()});
   await S.backend.fromCache();
@@ -3132,7 +3147,9 @@ function mergeRegisterSales(){
     S.sales.set(m,{id:m,rows,source:'Register',virtual:true,locked:true,syncedAt:Date.now()});
   }
 }
-function schedule(){try{mergeRegisterSales()}catch(e){console.warn(e)}S.mc=new Map();if(rq)return;rq=requestAnimationFrame(()=>{rq=0;S.mc=new Map();fillMonthSel();if(S.view==='count'&&document.activeElement&&(document.activeElement.id==='wcQ'||document.activeElement.id==='scQ')){S.wcLate=true;return}if(S.view!=='add'||!S.renderedOnce)render()})}
+function schedule(){try{mergeRegisterSales()}catch(e){console.warn(e)}S.mc=new Map();if(rq)return;rq=requestAnimationFrame(()=>{rq=0;S.mc=new Map();fillMonthSel();if(S.view==='count'&&document.activeElement&&(document.activeElement.id==='wcQ'||document.activeElement.id==='scQ')){S.wcLate=true;return}const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest('#main')){S.lateRender=true;return}if(S.view!=='add'||!S.renderedOnce)render()})}
+document.addEventListener('focusout',e=>{if(S.lateRender&&e.target.closest&&e.target.closest('#main'))setTimeout(()=>{const ae=document.activeElement;if(S.lateRender&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest('#main'))){S.lateRender=false;schedule()}},150)});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id&&t.id.startsWith('mcIn'))(S.costPick||(S.costPick={}))[t.dataset.b]=t.value});
 async function saveTx(t){
   if(!S.db)throw {message:'Not connected — open this page in Claude while signed in'};
   const id=t.id&&!String(t.id).startsWith('fx-')?t.id:uid('t');const body={...t};delete body.id;delete body.virtual;
@@ -3466,7 +3483,7 @@ function render(){
   S.renderedOnce=true;S.mc=new Map();
   document.querySelectorAll('#menu button,#tabbar button,#moreInner button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===S.view?'page':'false'));
   if(!['overview','expenses','add','orders'].includes(S.view))$('#tabbar [data-go=more]').setAttribute('aria-current','page');
-  const v={owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
+  const v={owner:vOwner,connect:vConnect,overview:vOverview,sales:vSales,orders:vOrders,products:vProducts,expenses:vExpenses,bank:vBank,pl:vPL,imports:vImports,loan:vLoan,optimo:vOptimo,store:vStore,count:vCount,tools:vTools,costs:vCosts,worth:vWorth,settings:vSettings,add:vAdd}[S.view]||vOverview;
   const main=$('#main');const y=window.scrollY;
   document.body.classList.toggle('marsHome',S.view==='overview'&&!!S.db);document.body.dataset.view=S.view;main.innerHTML=banner()+v(); improveView(main); styleMarsPages(main); emojiHeads(main); hxActions(main); hxHead();
   const anim=S.animate&&!reduced();main.classList.toggle('anim',anim);
@@ -3717,7 +3734,7 @@ function vOverview(){
    <article class="marsCard mgShift">
     <div class="mgSectionHead">${section(marsGlassClock,'სალაროს ცვლები','teal')}<span class="mgContext">${d.slice(5)}</span></div>
     ${!loaded('shift')?'<div class="marsEmpty">იტვირთება…</div>':G.shifts.length?G.shifts.slice(0,3).map(s=>`<div class="mgShiftRow">
-      <div class="mgShiftWho"><b>${esc(s.user?.name||'სალარო')}</b>${state(s.closedAt?'closed':'open',s.closedAt?'დახურული':'ღია')}</div>
+      <div class="mgShiftWho"><b>${esc(s.user?.name||'სალარო')}</b>${state(s.closedAt?'closed':'open',s.closedAt?'დახურული':'ღია')}${s.closedAt&&Math.abs(cashDiff(s))>=0.01?`<span class="cashBad">სხვაობა ${cashDiff(s)>0?'+':'−'}${marsMoney(Math.abs(cashDiff(s)))}</span>`:''}${!s.closedAt&&String(s.day||s.openedAt||'').slice(0,10)<today()?'<span class="cashBad">არ დახურულა</span>':''}</div>
       <div class="mgShiftTrack"><div><small>გახსნა · ${dtShort(s.openedAt)}</small><b class="num">${marsMoney(s.openCash)}</b></div><span aria-hidden="true">→</span><div><small>${s.closedAt?'დახურვა · '+dtShort(s.closedAt):'ჯერ არ დახურულა'}</small><b class="num">${s.closedAt?marsMoney(s.closeCash):'—'}</b></div></div></div>`).join(''):'<div class="marsEmpty">ამ დღეს ცვლა არ არის</div>'}
     ${more('სალარო','data-mars="shifts"')}
    </article>
@@ -6168,7 +6185,7 @@ function storeLive(){
   // top products
   const tm=Math.max(1,...top.map(x=>x.a));
   const prods=top.length?`<div class="panel plCard"><h2>${isT?'დღეს გაყიდული':'გაყიდული'}</h2><div class="plBars stTop">${top.map(it=>`<div><span>${thumb(it,22)}${esc(it.n)} <em>×${fmt(it.q)}</em></span><div class="wt"><i style="width:${it.a/tm*100}%;background:var(--good)"></i></div><b class="num">${gel(it.a)}</b></div>`).join('')}</div></div>`:'';
-  const shiftP=`<div class="panel plCard"><h2>ცვლები</h2>${shifts.length?`<div class="stShifts">${shifts.map(s=>{const E=shiftExpected(s);const diff=s.closedAt?r2(s.closeCash-E):null;return `<div><span><b>${esc(s.user?s.user.name:'?')}</b> ${s.closedAt?'<span class="chip">დახურული</span>':'<span class="chip good">ღია</span>'}<small>${dtShort(s.openedAt)} → ${s.closedAt?dtShort(s.closedAt):'…'} · გახსნა ${gel(s.openCash)}${(s.moves||[]).length?' · '+s.moves.length+' მოძრაობა':''}</small></span><b class="num">${s.closedAt?gel(s.closeCash):gel(E)}<small class="${s.closedAt&&Math.abs(diff)>=0.01?(diff<0?'neg':''):'muted'}">${s.closedAt?(Math.abs(diff)<0.01?'ემთხვევა':(diff>0?'+':'−')+gel(Math.abs(diff))):'მოსალოდნელი'}</small></b></div>`}).join('')}</div>`:'<div class="muted small">ამ დღეს ცვლა არ ყოფილა.</div>'}</div>`;
+  const shiftP=`<div class="panel plCard"><h2>ცვლები</h2>${shifts.length?`<div class="stShifts">${shifts.map(s=>{const E=shiftExpected(s);const diff=s.closedAt?r2(s.closeCash-E):null;return `<div><span><b>${esc(s.user?s.user.name:'?')}</b> ${s.closedAt?'<span class="chip">დახურული</span>':'<span class="chip good">ღია</span>'}<small>${dtShort(s.openedAt)} → ${s.closedAt?dtShort(s.closedAt):'…'} · გახსნა ${gel(s.openCash)}${(s.moves||[]).length?' · '+s.moves.length+' მოძრაობა':''}</small></span><b class="num">${s.closedAt?gel(s.closeCash):gel(E)}<small class="${s.closedAt&&Math.abs(diff)>=0.01?'cashBad':'muted'}">${s.closedAt?(Math.abs(diff)<0.01?'ემთხვევა':'სხვაობა '+(diff>0?'+':'−')+gel(Math.abs(diff))):'მოსალოდნელი'}</small>${s.diffNote?`<small class="cashBad">„${esc(s.diffNote)}“</small>`:''}</b></div>`}).join('')}</div>`:'<div class="muted small">ამ დღეს ცვლა არ ყოფილა.</div>'}</div>`;
   const sales=`<div class="panel plCard"><h2>გაყიდვები <small class="muted" style="font-weight:500;font-size:12px">${all.length?all.length+' ჩეკი':''}</small></h2>${all.length?`<div class="olist">${all.map(o=>storeOrderRow(o)).join('')}</div>`:`<div class="empty"><b>${isT?'დღეს ჯერ გაყიდვა არ არის':'ამ დღეს სალაროში გაყიდვა არ არის'}</b></div>`}</div>`;
   const dayBar=`<div class="stDay"><button class="btn sm" data-act="st_day" data-d="${addDay(d,-1)}" aria-label="წინა დღე">‹</button><span><i class="dot"></i><b>${isT?'დღეს':(+d.slice(8))+' '+kaM(d.slice(0,7))}</b> <small>${KA_DAYS[new Date(d+'T12:00').getDay()]}${isT?' · '+(+d.slice(8))+' '+kaM(d.slice(0,7)):''}</small></span><button class="btn sm" data-act="st_day" data-d="${addDay(d,1)}" ${isT?'disabled':''} aria-label="შემდეგი დღე">›</button>${isT?'':`<button class="btn sm" data-act="st_day" data-d="${t}">დღეს</button>`}<span class="spacer"></span><button class="btn sm" data-act="st_refresh" title="სალარო მოწმდება ყოველ 30 წამში">↻ განახლება</button></div>`;
   return `${setup?`<div class="banner">სალარო ჯერ არ არის მომართული: <a href="#store" data-act="st_tab" data-v="setup">სალაროს პარამეტრები</a>.</div>`:''}
@@ -7459,6 +7476,57 @@ async function orderXlsx(){await xlsxReady();const rows=[['Supplier','Product','
   orderRows().sort((a,b)=>String(a.buy?a.buy.sup:'~').localeCompare(String(b.buy?b.buy.sup:'~'))||(a.lasts??0)-(b.lasts??0)).forEach(o=>rows.push([o.buy?o.buy.sup:'',o.x.n,o.x.b,ST[o.status],r2(o.rate),o.st,o.wh,o.co,o.lasts==null?'':r2(o.lasts),o.qty||'',o.buy?o.buy.p:'',o.buy?o.buy.cur:'',o.buy?o.buy.date:'']));
   const wb=XLSX.utils.book_new();const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:24},{wch:40},{wch:14},{wch:12}];XLSX.utils.book_append_sheet(wb,ws,'Next order');XLSX.writeFile(wb,'astroman-next-order-'+today()+'.xlsx')}
 
+/* ---- products with no cost: candidates from the Optimo lists, the yearly product reports and the imports;
+   Rezi checks each one and confirms it (nothing is written until he presses დადასტურება) ---- */
+const costNorm=s=>String(s||'').toLowerCase().replace(/[^0-9a-zა-ჰ]+/g,' ').trim();
+function costSim(a,b){a=costNorm(a);b=costNorm(b);if(!a||!b)return 0;if(a===b)return 1;
+  const g=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m};
+  const A=g(a),B=g(b);let n=0;A.forEach((v,k)=>{n+=Math.min(v,B.get(k)||0)});const sim=2*n/Math.max(1,a.length+b.length-2);
+  // model numbers must agree: NexStar 6SLT is not NexStar 90SLT, 76/700 is not 90/900
+  const num=s=>new Set(s.split(' ').filter(t=>/\d/.test(t))),na=num(a),nb=num(b);
+  if(!na.size||!nb.size)return na.size||nb.size?sim*.85:sim;
+  const hit=[...na].filter(t=>nb.has(t)).length;return hit?sim*(hit===na.size&&hit===nb.size?1:.9):sim*.4}
+function costSources(){let L=S.mc.get('#csrc');if(L)return L;L=[];
+  (opDocs().stock?.items||[]).forEach(x=>{if(+x[5]>0)L.push({src:'Optimo · მარაგის სია',b:String(x[0]),n:x[1],c:+x[5]})});
+  opDocs().sales.forEach(d=>(d.rows||[]).forEach(r=>{if(+r[2]>0&&+r[3]>0)L.push({src:'Optimo · გაყიდვები '+String(d.from).slice(0,7)+' – '+String(d.to).slice(0,7),b:String(r[0]),n:r[1],c:r[3]/r[2]})}));
+  [...S.itemsYear.values(),...S.items.values()].forEach(d=>(d.rows||[]).forEach(r=>{if(+r.q>0&&+r.k>0)L.push({src:'Optimo · '+(d.month||String(d.from||'').slice(0,4)),b:String(r.c||''),n:r.n,c:r.k/r.q})}));
+  shipList().forEach(s=>{if(s.personal)return;shipCalc(s).lines.forEach(l=>{if(!l.personal&&l.q>0&&l.landed>0)L.push({src:'იმპორტი · '+(s.forwarder||s.item||'სატვირთო')+' · '+String(s.shippedAt||s.date||'').slice(0,10)+' (მიწოდებით)',b:String(l.sku||''),n:l.n,c:l.landed/l.q,imp:1})})});
+  orderList().forEach(o=>{if(o.personal||o.shipId)return;const c=orderCalc(o);c.lines.forEach(l=>{if(l.q>0&&l.p>0)L.push({src:'შეკვეთა · '+(o.supplier||'')+' · '+String(o.date||'').slice(0,10)+' (მიწოდების გარეშე)',b:String(l.sku||''),n:l.n,c:l.p*c.rate,imp:1})})});
+  S.mc.set('#csrc',L);return L}
+function costMissing(){return [...S.catalog.values()].filter(x=>x&&x.b&&!x.hidden&&!catGone(x.b)&&!(+x.cost>0)).sort((a,b)=>(+b.price||0)-(+a.price||0))}
+// one option per product and price; the lists it was found in are named together
+function costCands(x){const by=new Map();
+  costSources().map(s=>({...s,sc:s.b&&s.b===String(x.b)?1.01:costSim(x.n,s.n)})).filter(s=>s.sc>=.55).sort((a,b)=>b.sc-a.sc||(b.imp||0)-(a.imp||0))
+    .forEach(s=>{const k=costNorm(s.n)+'|'+r2(s.c),o=by.get(k);if(o){if(!o.srcs.includes(s.src))o.srcs.push(s.src)}else by.set(k,{...s,srcs:[s.src]})});
+  return [...by.values()].slice(0,5).map(o=>({...o,src:o.srcs.slice(0,3).join(' · ')+(o.srcs.length>3?' +'+(o.srcs.length-3):'')}))}
+function vCosts(){
+  const L=costMissing(),pick=S.costPick||(S.costPick={});
+  const head=`<div class="pagehead"><div><div class="eyebrow">პროდუქცია · თვითღირებულება</div><h1>თვითღირებულება აკლია · ${L.length}</h1><p>თითოეულ პროდუქტს ქვემოთ აქვს ვარიანტები Optimo-ს ძველი სიებიდან და იმპორტებიდან. აირჩიე სწორი ან ჩაწერე ხელით და დააჭირე „დადასტურება“. დადასტურებამდე არაფერი ინახება.</p></div></div>`;
+  if(!L.length)return loadingOr(head+'<div class="panel empty"><b>ყველა პროდუქტს აქვს თვითღირებულება</b></div>');
+  return loadingOr(head+`<div class="mcList">${L.map((x,i)=>{const C=costCands(x),v=pick[x.b]!=null?pick[x.b]:'',pr=+x.sale||+x.price||0;
+    const mg=c=>pr>0?Math.round((pr-c)/pr*100):null;
+    return `<div class="panel mcRow"><div class="mcHead">${thumb(x,52)}<div class="mcN"><b>${esc(x.n)}</b><small class="num">${esc(x.b)} · ფასი ${gel(pr)} · მაღაზია ${fmt(catLive(x))} · საწყობი ${fmt(+x.qw||0)}</small></div></div>
+      ${C.length?`<div class="mcOpts">${C.map(c=>{const m=mg(c.c);return `<button type="button" class="mcOpt ${v!==''&&Math.abs(v-r2(c.c))<.005?'on':''}" data-act="mc_pick" data-b="${esc(x.b)}" data-v="${r2(c.c)}"><span class="mcOn"><b>${esc(c.n)}</b><small>${esc(c.src)} · ${c.sc>1?'იგივე კოდი':'მსგავსება '+Math.round(c.sc*100)+'%'}</small></span><span class="mcOc"><b class="num">${gel(c.c,2)}</b>${m==null?'':`<small class="${m<0?'bad':m<20?'warn':''}">მარჟა ${m}%</small>`}</span></button>`}).join('')}</div>`:'<div class="muted small">ძველ სიებში და იმპორტებში ვერაფერი ვიპოვე — ჩაწერე ხელით.</div>'}
+      <div class="mcSave"><input class="input num" id="mcIn${i}" data-b="${esc(x.b)}" inputmode="decimal" placeholder="თვითღირებულება ₾" value="${v}"><button type="button" class="btn primary" data-act="mc_save" data-i="${i}" data-b="${esc(x.b)}">დადასტურება</button></div></div>`}).join('')}</div>`);
+}
+async function costsAct(a,b){const bc=b.dataset.b,pick=S.costPick||(S.costPick={});
+  if(a==='mc_pick'){pick[bc]=+b.dataset.v;const box=b.closest('.mcRow');box.querySelectorAll('.mcOpt').forEach(x=>x.classList.toggle('on',x===b));const inp=box.querySelector('input');if(inp)inp.value=b.dataset.v;return}
+  if(a==='mc_save'){const inp=$('#mcIn'+b.dataset.i);const v=parseFloat(String(inp&&inp.value||'').replace(',','.'));if(!(v>0)){if(inp)inp.focus();return toast('ჩაწერე თვითღირებულება')}
+    const x=S.catalog.get(bc);if(!x)return;const src=costCands(x).find(c=>Math.abs(r2(c.c)-v)<.005);
+    b.disabled=true;await saveCat(bc,{cost:r2(v),costEdited:true,costFrom:src?src.src+' · '+src.n:'ხელით',costAt:new Date().toISOString()});delete pick[bc];toast(x.n+' · '+gel(v,2));return}
+}
+// A new sale on the register or the website, and a shift closed with a cash difference, show on every open Mars at once.
+const cashDiff=s=>s&&s.closedAt&&!s.kind?r2((+s.closeCash||0)-shiftExpected(s)):0;
+function liveAlerts(key,prev,next){
+  if(key==='pos'){const fresh=[...next.values()].filter(o=>o&&o.lines&&o.status!=='void'&&o.device!=='mars'&&!prev.has(o.id)&&Date.now()-Date.parse(o.at||0)<6*36e5);
+    if(!fresh.length)return;const o=fresh[fresh.length-1],web=o.device==='web';
+    toast((web?'🌐 ახალი ონლაინ შეკვეთა · ':'🛒 ახალი გაყიდვა · '+(o.user&&o.user.name?o.user.name+' · ':''))+gel(+o.total||0)+' · '+o.lines.map(l=>l.n).join(', ').slice(0,60)+(fresh.length>1?' (+'+(fresh.length-1)+')':''),7000);marsBeep();return}
+  const bad=[...next.values()].filter(s=>s&&!s.kind&&s.closedAt&&!(prev.get(s.id)||{}).closedAt&&Math.abs(cashDiff(s))>=0.01);
+  bad.forEach(s=>cashAlert(s));
+}
+function marsBeep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.2,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.25);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.26)}catch(e){}}
+function cashAlert(s){const d=cashDiff(s);let el=$('#cashAlert');if(!el){el=document.createElement('div');el.id='cashAlert';document.body.appendChild(el)}
+  el.innerHTML+=`<div class="cashAlertRow" role="alert"><span>⚠️ სალაროში სხვაობა · <b>${esc(s.user?s.user.name:'')}</b> · ${esc(dtShort(s.closedAt))} · დათვლილი ${gel(+s.closeCash||0)}, მოსალოდნელი ${gel(shiftExpected(s))} · <b>${d>0?'+':'−'}${gel(Math.abs(d))}</b>${s.diffNote?' · „'+esc(s.diffNote)+'“':''}</span><button type="button" aria-label="დახურვა" onclick="this.parentNode.remove()">✕</button></div>`;marsBeep()}
 async function toolsAct(a,b){const T=S.tools;const v=b&&b.dataset.v,bc=b&&b.dataset.b;
   if(a==='tl_tab'){T.tab=v;lsSet('af.toolsTab',v);S.animate=true;render();window.scrollTo({top:0});return}
   if(a==='tl_sf'){T.sf=v;T.sfull=false;return render()}
@@ -7557,7 +7625,7 @@ async function act(a,b){
   if(a==='nw_bank')return nwSaveBank();
   if(a==='nw_add')return nwModal(null,b.dataset.kind);
   if(a.startsWith('wc_'))return wcAct(a,b);
-  if(a.startsWith('tl_'))return toolsAct(a,b);
+  if(a.startsWith('tl_'))return toolsAct(a,b);   if(a.startsWith('mc_'))return costsAct(a,b);
   if(a.startsWith('rc_'))return rcAct(a,b);
   if(a.startsWith('rv_'))return rvAct(a,b);
   if(a.startsWith('st_')||a.startsWith('si_')){const r=await storeAct(a,b);if(r!==false)return}
@@ -7723,7 +7791,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-19-day-orders-v28';
+const BUILD='2026-12-19-costs-shifts-v29';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
