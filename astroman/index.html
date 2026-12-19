@@ -2660,6 +2660,11 @@ button.plt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
  #main .fgrp{width:100%}
  #main .fl{min-width:52px}
 }
+
+#main .mgDaySplit{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
+#main .mgDaySplit span{display:inline-flex;align-items:center;gap:6px}#main .mgDaySplit i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#main .mgDaySplit b{color:var(--ink);font-weight:700}
+#main .mgDayOrders .mgLi{box-shadow:inset 3px 0 0 var(--sc,transparent)}
 </style>
 
 <div class="app">
@@ -3632,6 +3637,22 @@ function marsHomeOrderScope(X,focus,day){
  .sort((a,b)=>X.orderDay(b).localeCompare(X.orderDay(a))||String(b.at||'').localeCompare(String(a.at||'')));
  return {scope,visible,toPack,needsPay};
 }
+// Every order of the chosen day in one list: website and delivery apps next to the shop register, newest first.
+function marsDayOrders(X){
+ const rows=[...S.pos.values()].filter(o=>o&&o.lines&&o.status!=='void'&&X.orderDay(o)===X.d).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+ const on=rows.filter(o=>chOf(o)!=='shop'),shop=rows.filter(o=>chOf(o)==='shop'),sum=L=>L.reduce((a,o)=>a+(+o.total||0),0);
+ const li=o=>{const c=chOf(o),cu=custOf(o)||{},t=new Date(o.at),tm=isNaN(t)?'':String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  const who=c==='shop'?'მაღაზია'+(o.user?.name?' · '+o.user.name:''):(cu.name||CHN[c]||c);
+  const chT=c==='shop'?'მაღაზია':o.device==='web'?'საიტი':CHN[c]||c,payT=(unpaid(o)?'გადაუხდელი · ':'')+(PAY_KA[o.pay]||o.pay||'');
+  const tags=[...(c==='shop'?[]:[['new',chT]]),...(payT&&payT!==chT?[[unpaid(o)?'due':'',payT]]:[])];
+  return `<button class="mgLi" style="--sc:${CH_DOT[c]||'transparent'}" data-act="or_open" data-id="${esc(o.id)}"><span class="mgLiN"><b>${esc(who)}</b><small>${tm?tm+' · ':''}${esc(o.lines.map(l=>(l.q>1?l.q+'× ':'')+l.n).join(', '))}</small></span><span class="mgLiT">${tags.map(([cls,x])=>`<span class="marsOrderTag ${cls}">${esc(x)}</span>`).join('')}</span><b class="num mgLiA">${marsMoney(o.total)}</b></button>`};
+ const part=(col,label,L)=>`<span><i style="background:${col}"></i>${label} <b class="num">${L.length} · ${marsMoney(sum(L))}</b></span>`;
+ return `<article class="marsCard mgDayOrders">
+   <div class="mgSectionHead"><h2>${marsGlassLabel(IC.orders,'დღის შეკვეთები · ონლაინ + მაღაზია','violet')}</h2><span class="mgContext">${X.d===today()?'დღეს':(+X.d.slice(8))+' '+kaM(X.d.slice(0,7))}</span></div>
+   <div class="mgDaySplit">${part('#8b5cf6','ონლაინ',on)}${part('#3a5cff','მაღაზია',shop)}${part('var(--ink)','სულ',rows)}</div>
+   <div class="mgOrderList">${!S.loaded.pos?'<div class="marsEmpty">იტვირთება…</div>':rows.length?rows.map(li).join(''):'<div class="marsEmpty">ამ დღეს შეკვეთა არ არის</div>'}</div>
+  </article>`;
+}
 function vOverview(){
  const X=marsModel(), {m,pm,M,P,d}=X, G=marsGlassBuild(X);
  const profitReady=['sales','cfg','pos','catalog','items','itemsYear'].every(k=>S.loaded[k]);
@@ -3686,6 +3707,7 @@ function vOverview(){
    <div class="mgOrderList">${loaded('pos')?marsOrderList(visible,X):'<div class="marsEmpty">იტვირთება…</div>'}</div>
    <div class="mgLinks">${more(marsOrderFocus!=='all'||marsOrderDate?'ფილტრით გახსნა':'ყველა შეკვეთა','data-mars="openOrders"')}</div>
   </article>
+  ${marsDayOrders(X)}
   <div class="mgSections">
    <article class="marsCard mgImportDetail">
     <div class="mgSectionHead">${section(TRUCK,'სატვირთოები','teal')}<span class="mgContext">${G.shipments.length}</span></div>
@@ -7701,7 +7723,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ib],[data-
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tidy()})}).observe(document.getElementById('main'),{childList:true,subtree:true})}
 
 // a new version of Mars: checked every 5 minutes and when the tab comes back; reloads by itself when nothing is open or being typed
-const BUILD='2026-12-17-orderfilters-v27';
+const BUILD='2026-12-19-day-orders-v28';
 async function checkUpdate(){if(location.protocol!=='https:')return;try{const t=await fetch('./index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const BUILD='([^']+)'/);if(!m||m[1]===BUILD)return;
   const idle=()=>!$('#modalRoot').innerHTML.trim()&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
   const go=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()};
